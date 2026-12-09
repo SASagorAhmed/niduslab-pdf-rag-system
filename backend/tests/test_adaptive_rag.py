@@ -171,3 +171,74 @@ def test_daily_quota_per_day_with_space_fast_fails_without_retries(monkeypatch):
         service.decide_intent("What is overfitting?", ())
     assert intent_exc.value.status == 429 and sdk.models.generate_content.call_count == 1
     assert not wait.called
+
+
+def test_p03_demonstrative_reference_inherits_prior_facet():
+    question = "Can learning accidental peculiarities of the training sample hurt performance on new data, and what is this problem called?"
+    first, second = QueryUnderstanding(PARENTS).plan(question)
+    assert first.search.startswith("Can learning accidental peculiarities")
+    assert second.question == "what is this problem called?"
+    assert second.search == question
+
+
+def test_t01_single_parent_direct_evidence_prevents_split_coverage_rejection():
+    p8 = record(
+        "p8",
+        "Parameter. A parameter is an internal setting of a model whose value is learned automatically from the training data.\n\n"
+        "Definition 1.6.1 (Hyperparameter). A hyperparameter is a setting chosen by the practitioner before training begins.",
+        8,
+    )
+    p14 = record("p14", "Chapter Summary\n\nLearning is optimisation: choose model settings that minimise an objective.", 14)
+
+    class Retriever:
+        parents = {"p8": p8, "p14": p14}
+
+        def retrieve(self, question, *, top_k=5):
+            if "chosen before training" in question:
+                return [RetrievalHit({"id": "c8", "text": p8["text"]}, p8, {"original_record_id": "p8"}, 0.2, 0.2)]
+            return [RetrievalHit({"id": "c14", "text": p14["text"]}, p14, {"original_record_id": "p14"}, 0.2, 0.2)]
+
+    gemini = Mock()
+
+    def draft(question, evidence):
+        assert [e["source_id"] for e in evidence] == ["p8"]
+        eid = next(iter(evidence[0]["excerpts"]))
+        return json.dumps({"status": "answered", "claims": [
+            {"text": "Parameters are learned from training data; hyperparameters are chosen before training.",
+             "facet_ids": [1], "evidence": [{"source_id": "p8", "excerpt_id": eid}]}
+        ]})
+
+    gemini.generate.side_effect = draft
+    result = GroundedAnswerGenerator(Retriever(), gemini).answer(
+        "Which settings are learned from the data and which are chosen before training?"
+    )
+    assert result.status == "answered"
+    assert [s["page"] for s in result.sources] == [8]
+
+
+def test_t06_excerpt_schema_enum_and_malformed_draft_retry(monkeypatch):
+    monkeypatch.setattr("app.answer_generator.sleep", lambda _: None)
+    evidence = [{
+        "source_id": "overfit",
+        "text": PARENTS["overfit"]["text"],
+        "facets": {1: {"question": "What changes when a model memorises quirks?", "interpretation": None}},
+        "excerpts": {"e-abc123": PARENTS["overfit"]["text"]},
+    }]
+    good = json.dumps({"status": "answered", "claims": [
+        {"text": "It hurts generalization.", "facet_ids": [1],
+         "evidence": [{"source_id": "overfit", "excerpt_id": "e-abc123"}]}
+    ]})
+    bad = json.dumps({"status": "answered", "claims": [
+        {"text": "It hurts generalization.", "facet_ids": [1],
+         "evidence": [{"source_id": "overfit", "excerpt_id": "e-wrong"}]}
+    ]})
+    sdk = Mock()
+    sdk.models.generate_content.side_effect = [SimpleNamespace(text=bad), SimpleNamespace(text=good)]
+    service = GeminiClient(sdk, "gemini-test")
+    reply = service.generate("What changes?", evidence)
+    assert reply == good and sdk.models.generate_content.call_count == 2
+    schema = sdk.models.generate_content.call_args_list[0].kwargs["config"].response_json_schema
+    ref_props = schema["$defs"]["ExcerptReference"]["properties"]
+    assert ref_props["source_id"]["enum"] == ["overfit"]
+    assert ref_props["excerpt_id"]["enum"] == ["e-abc123"]
+    assert schema["$defs"]["ExcerptClaim"]["properties"]["facet_ids"]["items"]["enum"] == [1]

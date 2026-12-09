@@ -17,6 +17,13 @@ ACRONYM = re.compile(r"\b[A-Z]{2,5}\b")
 HEADING = re.compile(r"(?m)(?:^|\n\n)([A-Z][A-Za-z -]{2,39})\.\s")
 COMPARE = re.compile(r"^(?:compare\s+)?(?P<left>[A-Za-z -]+?)\s+(?:versus|vs\.?|with)\s+(?P<right>[A-Za-z -]+?)[?.]?$", re.I)
 ABBREVIATION_QUESTION = re.compile(r"^(?:what\s+(?:is|are|does)|define|explain|expand)\b", re.I)
+DEPENDENT_REF = re.compile(
+    r"\b(?:it|its|they|their|those|the former|the latter|"
+    r"(?:this|that)\s+(?:problem|issue|effect|phenomenon|method|concept|term|result|property|failure|setting|model|process|technique|approach)|"
+    r"these\s+(?:settings|values|methods|terms|models))\b"
+    r"|^(?:which|what)\s+(?:is|are)\s+(?:chosen|learned|used|called|affected)\b",
+    re.I,
+)
 MAX_FACETS = 5
 
 
@@ -78,7 +85,7 @@ class QueryUnderstanding:
             facet = self.expand(part)
             # A dependent follow-up inherits the preceding request's subject
             # and numeric constraints. The original question remains intact.
-            if planned and re.search(r"\b(?:it|its|they|their|those|that result|the former|the latter)\b", part, re.I):
+            if planned and DEPENDENT_REF.search(part):
                 facet = Facet(part, planned[-1].search.rstrip("?") + ", and " + part)
             planned.append(facet)
         return tuple(planned)
