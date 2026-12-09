@@ -72,7 +72,7 @@ class DeferredGemini:
                 try:
                     self.client = self.resources.enter_context(self.factory())
                 except (ValueError, ProviderError, OSError) as exc:
-                    raise ProviderError(getattr(exc, "status", None)) from None
+                    raise ProviderError(getattr(exc, "status", None), daily_quota=getattr(exc, "daily_quota", False)) from None
         return self.client
 
     def generate(self, question, evidence, **options):
@@ -119,6 +119,8 @@ def verified_references(result, parents):
 
 def project_answer(result, parents):
     if result.status == "gemini_api_error":
+        if result.daily_quota:
+            raise HTTPException(502, "Today's Gemini daily quota has been reached. Please try again after the quota resets.")
         raise HTTPException(502, "The answer provider is temporarily unavailable.")
     if result.status in {"invalid_model_response", "unverified_citation", "calculation_source_unverified"}:
         raise CitationError()

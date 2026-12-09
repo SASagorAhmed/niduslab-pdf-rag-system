@@ -45,6 +45,9 @@ export async function ask(question: string, saved?: { conversation: string; turn
       if (failure?.detail === 'The answer could not be verified.') {
         throw new Error('The assistant could not verify this answer against the book. Try rephrasing the question.')
       }
+      if (failure?.detail === "Today's Gemini daily quota has been reached. Please try again after the quota resets.") {
+        throw new Error("Today's Gemini daily quota has been reached. Local calculations and table lookups still work; please try again after the quota resets.")
+      }
       throw new Error('The answer provider is temporarily unavailable. Please try again.')
     }
     throw new Error(response.status === 422 ? 'Check your question and try a shorter version.' : 'The assistant is temporarily unavailable. Please try again.')

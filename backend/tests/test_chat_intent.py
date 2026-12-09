@@ -247,3 +247,18 @@ def test_standalone_unsupported_detail_skips_intent_provider():
     assert body["insufficient"] is True and body["sources"] == []
     gemini.decide_intent.assert_not_called()
     gemini.generate.assert_not_called()
+
+
+def test_daily_quota_error_surfaces_clear_user_notice(chat):
+    client, generator, _ = chat
+    generator.gemini.decide_intent.side_effect = ProviderError(429, daily_quota=True)
+    response = client.post("/ui/ask", json={"question": "What is overfitting?"})
+    assert response.status_code == 502
+    assert response.json() == {"detail": "Today's Gemini daily quota has been reached. Please try again after the quota resets."}
+
+    generator.gemini.decide_intent.side_effect = None
+    generator.gemini.decide_intent.return_value = ChatIntent(route="BOOK_RELATED", book_query="What is overfitting?")
+    generator.answer.return_value = AnswerResult("", [], "gemini_api_error", True, 0.1, 429, daily_quota=True)
+    response = client.post("/ui/ask", json={"question": "What is overfitting?"})
+    assert response.status_code == 502
+    assert response.json() == {"detail": "Today's Gemini daily quota has been reached. Please try again after the quota resets."}

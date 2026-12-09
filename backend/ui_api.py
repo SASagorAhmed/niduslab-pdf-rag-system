@@ -212,7 +212,9 @@ def create_ui_app(**options):
                         "asset_reference": f"/reference/Machine_Learning_Essentials.pdf#page={ref.page}",
                     }
             return answer, list(figures.values())
-        except ProviderError:
+        except ProviderError as exc:
+            if exc.daily_quota:
+                raise HTTPException(502, "Today's Gemini daily quota has been reached. Please try again after the quota resets.") from None
             raise HTTPException(502, "The conversation provider could not determine how to respond.") from None
         except CitationError:
             log.warning("UI answer rejected by citation validation")

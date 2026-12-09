@@ -99,6 +99,19 @@ test('unsupported and failed API responses have no false references', async ({ p
   expect(requests).toBe(2)
 })
 
+test('Gemini daily quota exhaustion shows a clear notice in chat', async ({ page }) => {
+  await page.route('**/ui/ask', route => route.fulfill({
+    status: 502,
+    json: { detail: "Today's Gemini daily quota has been reached. Please try again after the quota resets." },
+  }))
+  await page.goto('/')
+  const input = page.getByRole('textbox', { name: 'Question' })
+  await input.fill('What is overfitting?')
+  await input.press('Enter')
+  await expect(page.getByRole('alert')).toContainText("Today's Gemini daily quota has been reached")
+  await expect(page.getByText(/View References/)).toHaveCount(0)
+})
+
 test('PDF failure is visible', async ({ page }) => {
   await page.context().route(/Machine_Learning_Essentials\.pdf/, route => route.abort())
   await page.goto('/')

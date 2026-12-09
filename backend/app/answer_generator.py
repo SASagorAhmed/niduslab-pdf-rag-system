@@ -129,9 +129,10 @@ class ExcerptAnswer(BaseModel):
 
 
 class ProviderError(Exception):
-    def __init__(self, status):
+    def __init__(self, status, *, daily_quota=False):
         super().__init__("Gemini request failed.")
         self.status = status
+        self.daily_quota = daily_quota
 
 
 @dataclass(frozen=True)
@@ -251,8 +252,9 @@ class GeminiClient:
                 sleep(0.35)
             except Exception as exc:
                 status = getattr(exc, "code", None)
-                if status not in (429, 500, 503, 504) or is_permanent_quota_limit(exc, status) or attempt == 2:
-                    raise ProviderError(status) from None
+                daily = is_permanent_quota_limit(exc, status)
+                if status not in (429, 500, 503, 504) or daily or attempt == 2:
+                    raise ProviderError(status, daily_quota=daily) from None
                 sleep(0.5 * 2 ** attempt)
         raise ProviderError(status)
 
@@ -300,8 +302,9 @@ class GeminiClient:
             except Exception as exc:
                 status = getattr(exc, "code", None)
                 # A daily or zero-quota limit cannot recover in this request.
-                if status not in (429, 503, 504) or is_permanent_quota_limit(exc, status) or attempt == 2:
-                    raise ProviderError(status) from None
+                daily = is_permanent_quota_limit(exc, status)
+                if status not in (429, 503, 504) or daily or attempt == 2:
+                    raise ProviderError(status, daily_quota=daily) from None
                 sleep(0.5 * 2 ** attempt)
         raise ProviderError(None)
 
@@ -327,6 +330,7 @@ class AnswerResult:
     provider_status: int | None = None
     verified_quotes: tuple[dict, ...] = ()
     calculation: dict | None = None
+    daily_quota: bool = False
 
 
 def normalize(text):
@@ -738,7 +742,8 @@ class GroundedAnswerGenerator:
                 options = {"conversation": conversation} if conversation is not None else {}
                 raw = self.gemini.generate(question, evidence, **options)
         except ProviderError as exc:
-            return AnswerResult(UNKNOWN, [], "gemini_api_error", True, perf_counter() - started, exc.status)
+            return AnswerResult(UNKNOWN, [], "gemini_api_error", True, perf_counter() - started, exc.status,
+                                daily_quota=exc.daily_quota)
         return verified_answer(raw, question, allowed, perf_counter() - started, excerpts=lookup, coverage=coverage)
 
 def build_ranker(retriever):
