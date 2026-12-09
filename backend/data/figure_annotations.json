@@ -1,0 +1,282 @@
+{
+  "Figure 1.5.1": {
+    "description": "The iterative workflow starts with defining the problem, collecting and cleaning data, engineering features, and training a model. Evaluation uses the validation set. Hyperparameter tuning can send the process back to training. After tuning, the final test-set check comes before deployment and monitoring. A dashed new-data arrow returns from deployment to data collection.",
+    "labels_and_legend": [
+      "Define problem",
+      "Collect & clean data",
+      "Engineer features",
+      "Train model",
+      "Evaluate on validation set",
+      "Tune hyperparameters",
+      "Final test set check",
+      "Deploy & monitor",
+      "new data"
+    ],
+    "axes": [],
+    "relationships": [
+      "Define → collect and clean → engineer → train → evaluate → tune → final test → deploy.",
+      "Tune → train is a feedback arrow. Deploy → collect and clean is dashed and labelled new data."
+    ],
+    "manual_review": []
+  },
+  "Figure 2.2.1": {
+    "description": "The univariate panel compares three Gaussian densities. At mean 0, the standard-deviation-2 curve is wider and lower than the standard-deviation-1 curve. The standard-deviation-0.7 curve is narrow and peaks at mean 2. The bivariate panel, labelled ρ = 0.7, has nested elliptical contours tilted from lower left to upper right.",
+    "labels_and_legend": [
+      "Univariate Gaussian densities",
+      "Blue: μ = 0, σ = 1",
+      "Orange: μ = 0, σ = 2",
+      "Green: μ = 2, σ = 0.7",
+      "Bivariate Gaussian, ρ = 0.7"
+    ],
+    "axes": [
+      "Left: x ticks −6 to 6, step 2. Unlabelled density axis ticks 0.0 to 0.5, step 0.1.",
+      "Right: x₁ ticks −2, 0, 2. x₂ ticks −3 to 3, step 1."
+    ],
+    "relationships": [],
+    "manual_review": []
+  },
+  "Figure 2.3.1": {
+    "description": "Two contour plots show gradient descent on the same narrow valley. With learning rate η = 0.1 the orange steps approach the red star smoothly. With η = 0.6 the steps zigzag across the valley before approaching the star.",
+    "labels_and_legend": [
+      "Learning rate η = 0.1",
+      "Learning rate η = 0.6",
+      "Red star: minimum",
+      "Orange path: descent iterates"
+    ],
+    "axes": [
+      "Both panels: w₁ horizontal and w₂ vertical, with ticks from −3 to 3 in steps of 1.",
+      "The red minimum marker is at (0, 0)."
+    ],
+    "relationships": [],
+    "manual_review": []
+  },
+  "Figure 3.2.1": {
+    "description": "Blue observation points scatter around the upward-sloping orange least-squares fit ŷ = 1.91x + 3.43. The dotted vertical segments show the residuals between observations and the line. The caption identifies 30 observations and describes minimizing the sum of squared residuals.",
+    "labels_and_legend": [
+      "Observations",
+      "Fit: ŷ = 1.91x + 3.43",
+      "Dotted segments: residuals"
+    ],
+    "axes": [
+      "Feature x: 0, 2, 4, 6, 8, 10.",
+      "Target y: 5, 10, 15, 20, 25."
+    ],
+    "relationships": [],
+    "manual_review": []
+  },
+  "Figure 3.3.1": {
+    "description": "Three polynomial fits use the same noisy observations. Degree 1 is a straight line that misses the wave, degree 3 follows the broad shape, and degree 12 oscillates sharply. The dashed gray curve is the true underlying pattern.",
+    "labels_and_legend": [
+      "Degree 1 (underfit)",
+      "Degree 3 (good fit)",
+      "Degree 12 (overfit)",
+      "Blue points: observations",
+      "Orange: fitted curve",
+      "Dashed gray: underlying pattern"
+    ],
+    "axes": [
+      "All panels: x ticks 0.0, 0.5, 1.0. Shared y ticks −1, 0, 1 are labelled on the left."
+    ],
+    "relationships": [],
+    "manual_review": []
+  },
+  "Figure 3.4.1": {
+    "description": "As model complexity increases, bias squared falls and variance rises. The expected test error is U-shaped. Its minimum is marked by a vertical dashed line labelled sweet spot. Irreducible noise appears as a horizontal dotted line.",
+    "labels_and_legend": [
+      "Bias²",
+      "Variance",
+      "Expected test error",
+      "Irreducible noise",
+      "sweet spot"
+    ],
+    "axes": [
+      "Model complexity increases to the right, with no numeric ticks.",
+      "Error ticks run from 0.0 to 1.4 in steps of 0.2."
+    ],
+    "relationships": [],
+    "manual_review": [
+      "The sweet-spot annotation overlaps the legend. The figure gives no numeric complexity coordinate."
+    ]
+  },
+  "Figure 4.1.1": {
+    "description": "The left panel shows the sigmoid rising from near zero to near one and passing through 0.5 at z = 0. The right panel shows probability of class 1 over two groups of points. The black diagonal line marks the probability-0.5 decision boundary, with bluer shading to its lower left and redder shading to its upper right.",
+    "labels_and_legend": [
+      "Sigmoid σ(z) = 1/(1 + e⁻ᶻ)",
+      "Logistic regression: P(y = 1 | x)",
+      "Black line: probability-0.5 boundary"
+    ],
+    "axes": [
+      "Left: z ticks −5, 0, 5. Output ticks 0.0 to 1.0 in steps of 0.2.",
+      "Right: x₁ and x₂ ticks −4, −2, 0, 2, 4. Probability scale has ticks from 0.00 to 0.90 in steps of 0.15."
+    ],
+    "relationships": [],
+    "manual_review": []
+  },
+  "Figure 5.2.1": {
+    "description": "Five cross-validation rounds use the same five folds. In round n, fold n is orange for validation and the other four folds are blue-gray for training. Each round produces a score. The cross-validation score is the average of the five scores.",
+    "labels_and_legend": [
+      "training fold",
+      "validation fold",
+      "Round 1–5",
+      "score 1–5",
+      "Cross-validation score = average of the five scores"
+    ],
+    "axes": [],
+    "relationships": [
+      "The held-out fold shifts one column right on every successive row."
+    ],
+    "manual_review": []
+  },
+  "Figure 5.3.1": {
+    "description": "On the same test data, the orange k-nearest neighbours ROC curve (k = 15, AUC = 0.95) lies above the blue logistic regression ROC curve (AUC = 0.86) for much of the plot. The dashed diagonal is the random-guess reference.",
+    "labels_and_legend": [
+      "Logistic regression (AUC=0.86)",
+      "k-NN (k=15) (AUC=0.95)",
+      "Random guess"
+    ],
+    "axes": [
+      "False positive rate (horizontal) and true positive rate (vertical), both 0.0 to 1.0 in steps of 0.2."
+    ],
+    "relationships": [],
+    "manual_review": []
+  },
+  "Figure 5.5.1": {
+    "description": "Training loss and validation loss initially fall with epoch. Training loss keeps falling, but validation loss levels off and then rises slightly. A dashed early-stop marker stands just before the epoch-80 tick. The caption links the widening gap to overfitting.",
+    "labels_and_legend": [
+      "Training loss",
+      "Validation loss",
+      "early stop"
+    ],
+    "axes": [
+      "Epoch ticks: 0, 20, 40, 60, 80, 100.",
+      "Loss ticks: 0.0 to 1.2 in steps of 0.2."
+    ],
+    "relationships": [],
+    "manual_review": [
+      "The exact early-stop epoch is not printed. The dashed line reads visually as roughly epoch 76."
+    ]
+  },
+  "Figure 6.1.1": {
+    "description": "The same two interleaved crescents are shown with k-NN decision regions for k = 1, 15, and 75. With k = 1 the boundary is jagged and has small isolated pockets. At k = 15 it is smoother. At k = 75 it is broad and oversmoothed, with less detail in the overlap region.",
+    "labels_and_legend": [
+      "k = 1",
+      "k = 15",
+      "k = 75",
+      "Blue and red sample points, with pale blue and pale red decision regions"
+    ],
+    "axes": [
+      "Axes have no printed tick values or variable names."
+    ],
+    "relationships": [],
+    "manual_review": []
+  },
+  "Figure 7.1.1": {
+    "description": "The root asks whether income is above 40k. The no branch checks for a guarantor. A guarantor leads to Approve and no guarantor leads to Reject. The yes branch checks whether debt ratio is above 0.45. A ratio above 0.45 leads to Reject and the no branch leads to Approve.",
+    "labels_and_legend": [
+      "Income above 40k?",
+      "Has guarantor?",
+      "Debt ratio above 0.45?",
+      "yes",
+      "no",
+      "Approve",
+      "Reject"
+    ],
+    "axes": [],
+    "relationships": [
+      "See the original verified branch paths retained in this record."
+    ],
+    "manual_review": []
+  },
+  "Figure 7.1.2": {
+    "description": "All three impurity measures are zero at p = 0 and p = 1. At p = 0.5, entropy in bits and twice the Gini index peak at 1.0. The piecewise-linear misclassification curve peaks at 0.5.",
+    "labels_and_legend": [
+      "Entropy (bits)",
+      "Gini ×2",
+      "Misclassification"
+    ],
+    "axes": [
+      "Proportion of class 1, p (horizontal) and Impurity (vertical), both ticked 0.0 to 1.0 in steps of 0.2."
+    ],
+    "relationships": [],
+    "manual_review": []
+  },
+  "Figure 7.3.1": {
+    "description": "The maximum-margin panel shows a solid linear SVM separator, two parallel dashed margins, and three circled support vectors, one blue and two red. The RBF-kernel panel shows a curved boundary weaving between red and blue crescents and shading the two decision regions.",
+    "labels_and_legend": [
+      "Maximum-margin hyperplane",
+      "RBF kernel boundary",
+      "Left dashed lines: margins",
+      "Left circled points: support vectors"
+    ],
+    "axes": [
+      "Left: x₁ ticks −4, −2, 0, 2, 4 and x₂ ticks −4 to 4, step 1.",
+      "Right: x₁ ticks −1, 0, 1, 2. Vertical ticks −1.0 to 1.5, step 0.5."
+    ],
+    "relationships": [],
+    "manual_review": []
+  },
+  "Figure 8.1.1": {
+    "description": "A fully connected feed-forward network has three input nodes, four nodes in Hidden 1, four in Hidden 2, and two outputs. Arrows run from every node in one layer to every node in the next. The caption gives 46 parameters including biases.",
+    "labels_and_legend": [
+      "Input",
+      "Hidden 1",
+      "Hidden 2",
+      "Output"
+    ],
+    "axes": [],
+    "relationships": [
+      "Input (3) → Hidden 1 (4) → Hidden 2 (4) → Output (2). Adjacent layers are fully connected."
+    ],
+    "manual_review": []
+  },
+  "Figure 8.2.1": {
+    "description": "The plot compares sigmoid, tanh, ReLU, and Leaky ReLU. Sigmoid approaches 0 and 1 and passes through about 0.5 at z = 0. Tanh approaches −1 and 1 and crosses zero. ReLU is flat at zero for negative z, while the dashed Leaky ReLU retains a shallow slope there. The ReLU curves coincide on the positive side.",
+    "labels_and_legend": [
+      "Sigmoid",
+      "tanh",
+      "ReLU",
+      "Leaky ReLU"
+    ],
+    "axes": [
+      "z ticks −4 through 4 in steps of 1.",
+      "Unlabelled output axis ticks −1 through 3 in steps of 1."
+    ],
+    "relationships": [],
+    "manual_review": [
+      "The negative-side Leaky ReLU slope is not explicitly labelled."
+    ]
+  },
+  "Figure 9.1.1": {
+    "description": "Three panels show k-means after 1, 2 and 10 iterations. Black crosses mark the centroids. Their positions shift as they move toward the gray upper, lime lower-left and teal lower-right point clusters.",
+    "labels_and_legend": [
+      "After 1 iteration",
+      "After 2 iterations",
+      "After 10 iterations",
+      "Black crosses: centroids"
+    ],
+    "axes": [
+      "Axes have no printed tick values or variable names."
+    ],
+    "relationships": [],
+    "manual_review": []
+  },
+  "Figure 9.3.1": {
+    "description": "The principal-directions panel shows a positively correlated point cloud. PC1 lies along its long diagonal and PC2 points across that direction. The scree plot for 8×8 digit images shows declining individual variance contributions as blue bars and a rising orange cumulative curve. A dotted 0.9 guide intersects the cumulative curve at about 20 components out of 64, as the caption states.",
+    "labels_and_legend": [
+      "Principal directions",
+      "PC1",
+      "PC2",
+      "Scree plot (8×8 digit images)",
+      "Cumulative",
+      "Individual"
+    ],
+    "axes": [
+      "Left: x₁ ticks −4, −2, 0, 2, 4, 6 and x₂ ticks −2, 0, 2, 4.",
+      "Right: Component ticks 0 to 60 in steps of 10. Explained variance ratio ticks 0.0 to 1.0 in steps of 0.2."
+    ],
+    "relationships": [],
+    "manual_review": [
+      "The 90% crossing is approximate. The plot does not print the exact value of each individual bar."
+    ]
+  }
+}
