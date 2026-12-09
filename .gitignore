@@ -1,0 +1,18 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+chroma_db/
+extracted/
+*.pdf
+/backend/.venv-phase2-backup/
+/backend/chunked/
+/backend/.models/
+/backend/embeddings/
+/backend/versions/
+*.pem
+/backend/ca certificate/
+tmp/
