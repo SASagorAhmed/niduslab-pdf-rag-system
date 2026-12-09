@@ -1,0 +1,40 @@
+{
+  "name": "niduslab-frontend",
+  "version": "1.0.0",
+  "description": "The future React application goes here. Set this folder as the Vercel project root when deploying the frontend. Keep API keys in the backend environment.",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "katex": "^0.19.1",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-pdf": "^11.1.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "rollup": "npm:@rollup/wasm-node@^4.70.1",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6"
+  },
+  "overrides": {
+    "rollup": "$rollup"
+  }
+}
