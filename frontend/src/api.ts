@@ -1,0 +1,104 @@
+export const PDF_URL = '/reference/Machine_Learning_Essentials.pdf'
+export type Source = { section: string; page: number; type: 'text' | 'table' | 'figure' | 'formula'; label: string }
+export type RelatedTopic = { title: string; source_index: number }
+export type SuggestedQuestion = { question: string; source_index: number }
+export type Figure = { figure_number: string; caption: string; pdf_page: number; asset_reference: string }
+export type Answer = { answer: string; sources: Source[]; evidence?: string[][]; book_passages?: string[];
+  related_topics?: RelatedTopic[]; suggested_questions?: SuggestedQuestion[]; figures?: Figure[];
+  clarification?: string | null; search_interpretation?: string | null; insufficient?: boolean;
+  route?: string | null; conversational_reply?: string | null }
+export type Turn = { id: string; question: string; answer?: Answer; error?: string; created_at?: string; answered_at?: string }
+export type ChatSummary = { id: string; title: string; created_at?: string; updated_at?: string }
+export type Chat = ChatSummary & { turns: Turn[]; draft?: boolean }
+
+function isSource(value: unknown): value is Source {
+  if (!value || typeof value !== 'object') return false
+  const s = value as Source
+  return Object.keys(s).length === 4 && typeof s.section === 'string' && !!s.section.trim()
+    && Number.isInteger(s.page) && s.page >= 1 && s.page <= 48
+    && ['text', 'table', 'figure', 'formula'].includes(s.type)
+    && typeof s.label === 'string' && (s.type === 'figure' || s.type === 'table' ? !!s.label.trim() : !s.label)
+}
+
+export async function ask(question: string, saved?: { conversation: string; turn: string }, history: Turn[] = []): Promise<Answer> {
+  let response: Response
+  try {
+    const options = { method: saved ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question }), signal: AbortSignal.timeout(45000) }
+    const context = history.filter(turn => turn.answer).slice(-5).map(turn => ({
+      question: turn.question.slice(0, 4096),
+      answer: [turn.answer!.conversational_reply, turn.answer!.answer].filter(Boolean).join('\n').slice(0, 4096),
+      clarification: turn.answer!.clarification,
+    }))
+    const uiOptions = !saved && context.length ? { ...options, body: JSON.stringify({ question, context }) } : options
+    response = await fetch(saved ? '/ui/history/' + saved.conversation + '/turns/' + saved.turn : '/ui/ask', uiOptions)
+    if (!saved && (response.status === 404 || response.status === 405)) response = await fetch('/ask', options)
+  } catch {
+    throw new Error('Could not reach the assistant. Check the backend and try again.')
+  }
+  if (!response.ok) {
+    if (saved && [401, 404, 409, 503].includes(response.status)) {
+      throw new Error('The question could not be saved to chat history. Reload the page and try again.')
+    }
+    if (response.status === 502) {
+      const failure = await response.json().catch(() => null)
+      if (failure?.detail === 'The answer could not be verified.') {
+        throw new Error('The assistant could not verify this answer against the book. Try rephrasing the question.')
+      }
+      throw new Error('The answer provider is temporarily unavailable. Please try again.')
+    }
+    throw new Error(response.status === 422 ? 'Check your question and try a shorter version.' : 'The assistant is temporarily unavailable. Please try again.')
+  }
+  const data: unknown = await response.json().catch(() => null)
+  if (!data || typeof data !== 'object' || typeof (data as Answer).answer !== 'string'
+      || !Array.isArray((data as Answer).sources) || !(data as Answer).sources.every(isSource)) {
+    throw new Error('The assistant returned an invalid response. Please try again.')
+  }
+  const { answer, sources, evidence } = data as Answer
+  const valid = Array.isArray(evidence) && evidence.length === sources.length
+    && evidence.every(quotes => Array.isArray(quotes) && quotes.every(q => typeof q === 'string' && q.trim()))
+  const { book_passages, related_topics, suggested_questions } = data as Answer
+  const { clarification, search_interpretation, insufficient } = data as Answer
+  const { route, conversational_reply } = data as Answer
+  function linked<T extends { source_index: number }>(items: T[] | undefined, label: (item: T) => unknown) {
+    return Array.isArray(items) ? items.filter(item => item && Number.isInteger(item.source_index)
+      && item.source_index >= 0 && item.source_index < sources.length && typeof label(item) === 'string').slice(0, 3) : []
+  }
+  return { answer, sources, figures: (data as Answer).figures, evidence: valid ? evidence : undefined,
+    clarification: typeof clarification === 'string' ? clarification : undefined,
+    search_interpretation: typeof search_interpretation === 'string' ? search_interpretation : undefined,
+    insufficient: insufficient === true,
+    route, conversational_reply,
+    book_passages: sources.length && Array.isArray(book_passages)
+      ? book_passages.filter(p => typeof p === 'string' && valid && evidence.some(quotes => quotes.includes(p))) : [],
+    related_topics: linked(related_topics, item => item.title),
+    suggested_questions: linked(suggested_questions, item => item.question) }
+}
+
+async function historyRequest<T>(path = '', method = 'GET', body?: object): Promise<T> {
+  const response = await fetch('/ui/history' + path, {
+    method, cache: 'no-store', signal: AbortSignal.timeout(6000),
+    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  })
+  if (!response.ok) throw new Error('Chat history is temporarily unavailable.')
+  return response.status === 204 ? undefined as T : await response.json() as T
+}
+
+export const history = {
+  list: (query = '') => historyRequest<ChatSummary[]>('?q=' + encodeURIComponent(query)),
+  restore: (id: string) => historyRequest<Chat>('/' + id),
+  create: (id: string) => historyRequest<void>('/' + id, 'PUT'),
+  rename: (id: string, title: string) => historyRequest<void>('/' + id, 'PATCH', { title }),
+  delete: (id: string) => historyRequest<void>('/' + id, 'DELETE'),
+  clear: () => historyRequest<void>('', 'DELETE'),
+  async pdf(id: string): Promise<Blob> {
+    const response = await fetch('/ui/history/' + id + '/export.pdf', {
+      cache: 'no-store', signal: AbortSignal.timeout(30000),
+    })
+    if (!response.ok || !response.headers.get('Content-Type')?.startsWith('application/pdf')) {
+      throw new Error('The conversation PDF could not be downloaded.')
+    }
+    return response.blob()
+  },
+}

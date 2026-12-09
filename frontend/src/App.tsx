@@ -1,0 +1,387 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, Copy, Download, Ellipsis, FileText, FlaskConical, FunctionSquare, Image as ImageIcon, Menu, MessageSquare, Pencil, Plus, Settings, Table2, Trash2, X } from 'lucide-react'
+import { flushSync } from 'react-dom'
+import ReactMarkdown from 'react-markdown'
+import remarkMath from 'remark-math'
+import rehypeKatex from 'rehype-katex'
+import book from './page-labels.json'
+import { ask, history, PDF_URL } from './api'
+import type { Answer, Chat, Source, Turn } from './api'
+import { conversationJson, conversationText, download, formattedDate } from './chatExport'
+import HistoryDialog from './HistoryDialog'
+import BookVisual from './BookVisual'
+
+type Selection = { key: string; source: Source; quotes: string[] }
+type HistoryAction = { kind: 'rename' | 'delete'; target: Chat } | { kind: 'clear' }
+type ExportAction = 'pdf' | 'txt' | 'json' | 'copy' | 'print'
+const Reader = lazy(() => import("./Reader"))
+const id = () => crypto.randomUUID()
+const blank = (): Chat => ({ id: id(), title: 'New conversation', created_at: new Date().toISOString(), turns: [], draft: true })
+const prompts = [
+  { icon: FlaskConical, title: 'Explore a concept', question: 'What is overfitting?' },
+  { icon: ImageIcon, title: 'Read a figure', question: 'Loan tree: income above 40k, debt ratio 0.5. Approve?' },
+  { icon: FunctionSquare, title: 'Work a calculation', question: 'House-price model: 70 m², 5 years old. Price?' },
+]
+const sourceIcons = { text: FileText, table: Table2, figure: ImageIcon, formula: FunctionSquare }
+
+function showBookSections(answer: Answer) {
+  const passages = answer.book_passages ?? []
+  const prose = answer.answer.trim()
+  if (!passages.some(passage => passage.trim() !== prose)) return false
+  if (answer.sources.some(source => source.type === 'formula')) return true
+  return passages.length > 1 && (prose.length >= 400 || prose.split(/\n\s*\n/).length > 1)
+}
+function restore(): Chat[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem('nidus-chats-v1') ?? '[]') as Chat[]
+    if (Array.isArray(saved) && saved.length) return saved.map(c => ({ ...c, turns: c.turns.filter(t => t.answer || t.error) }))
+  } catch { /* Start a fresh local conversation when storage is unavailable. */ }
+  return [blank()]
+}
+
+export default function App() {
+  const [chats, setChats] = useState(() => [blank()])
+  const [active, setActive] = useState(chats[0].id)
+  const [mode, setMode] = useState<'loading' | 'server' | 'local'>('loading')
+  const [historyNotice, setHistoryNotice] = useState('')
+  const [historyBusy, setHistoryBusy] = useState(false)
+  const [action, setAction] = useState<HistoryAction>()
+  const [actionError, setActionError] = useState('')
+  const [titleInput, setTitleInput] = useState('')
+  const [notification, setNotification] = useState<{ text: string; error?: boolean }>()
+  const [printText, setPrintText] = useState('')
+  const [search, setSearch] = useState('')
+  const [matches, setMatches] = useState<string[]>()
+  const [searchVersion, setSearchVersion] = useState(0)
+  const [input, setInput] = useState('')
+  const [pending, setPending] = useState(false)
+  const [reader, setReader] = useState(false)
+  const [page, setPage] = useState(1)
+  const [labels, setLabels] = useState<string[]>(book.labels)
+  const [selected, setSelected] = useState<Selection>()
+  const [nav, setNav] = useState(false)
+  const [settings, setSettings] = useState(false)
+  const [expand, setExpand] = useState(() => localStorage.getItem('nidus-expand') === 'true')
+  const [copy, setCopy] = useState('')
+  const inFlight = useRef(false)
+  const scroll = useRef<HTMLDivElement>(null)
+  const textarea = useRef<HTMLTextAreaElement>(null)
+  const chat = chats.find(c => c.id === active) ?? chats[0]
+
+  useEffect(() => {
+    let cancelled = false
+    async function initialize() {
+      let entries: Awaited<ReturnType<typeof history.list>>
+      try { entries = await history.list() }
+      catch {
+        if (cancelled) return
+        const local = restore()
+        setChats(local); setActive(local[0].id); setMode('local')
+        setHistoryNotice('Server history unavailable. New messages stay in this browser.')
+        return
+      }
+      if (cancelled) return
+      const first = entries[0]
+      if (first) {
+        let initial: Chat
+        try { initial = await history.restore(first.id) }
+        catch {
+          initial = { ...first, turns: [] }
+          if (!cancelled) setHistoryNotice('Could not open the latest conversation. Select it to retry.')
+        }
+        if (cancelled) return
+        setChats([initial, ...entries.slice(1).map(c => ({ ...c, turns: [] }))])
+        setActive(first.id)
+      }
+      setMode('server')
+    }
+    void initialize()
+    return () => { cancelled = true }
+  }, [])
+  useEffect(() => {
+    if (mode !== 'local') return
+    try { localStorage.setItem('nidus-chats-v1', JSON.stringify(chats)) } catch { /* Storage quota is browser-managed. */ }
+  }, [chats, mode])
+  useEffect(() => {
+    const query = search.trim()
+    setMatches(undefined)
+    if (mode !== 'server' || !query) return
+    let cancelled = false
+    const timer = setTimeout(() => {
+      void history.list(query).then(results => {
+        if (!cancelled) setMatches(results.map(c => c.id))
+      }).catch(() => {
+        if (!cancelled) setHistoryNotice('Could not search chat history.')
+      })
+    }, 200)
+    return () => { cancelled = true; clearTimeout(timer) }
+  }, [search, mode, searchVersion])
+  useEffect(() => { scroll.current?.scrollTo(0, scroll.current.scrollHeight) }, [chat])
+  useEffect(() => {
+    const clearPrint = () => setPrintText('')
+    window.addEventListener('afterprint', clearPrint)
+    return () => window.removeEventListener('afterprint', clearPrint)
+  }, [])
+  useEffect(() => { if (textarea.current) { textarea.current.style.height = 'auto'; textarea.current.style.height = Math.min(textarea.current.scrollHeight, 130) + 'px' } }, [input])
+
+  function switchChat(next: string) {
+    setActive(next); setInput(''); setNav(false); setSelected(undefined); setReader(false); setPrintText('')
+  }
+  async function selectChat(next: string) {
+    if (mode === 'local') return switchChat(next)
+    setHistoryBusy(true)
+    try {
+      const restored = await history.restore(next)
+      setChats(cs => cs.map(c => c.id === next ? restored : c))
+      switchChat(next)
+      setHistoryNotice('')
+    } catch { setHistoryNotice('Could not restore this conversation.') }
+    finally { setHistoryBusy(false) }
+  }
+  async function newChat() {
+    const next = blank()
+    if (mode === 'server') {
+      setHistoryBusy(true)
+      try { await history.create(next.id); next.draft = false }
+      catch { setHistoryNotice('Could not create a conversation.'); return }
+      finally { setHistoryBusy(false) }
+    }
+    setChats(cs => [next, ...cs])
+    switchChat(next.id)
+    textarea.current?.focus()
+  }
+  function openAction(next: HistoryAction) {
+    setActionError('')
+    if (next.kind === 'rename') setTitleInput(next.target.title)
+    setAction(next)
+  }
+  async function manageHistory() {
+    if (!action || historyBusy) return
+    const title = titleInput.trim()
+    if (action.kind === 'rename' && !title) return
+    setActionError('')
+    setHistoryBusy(true)
+    try {
+      if (action.kind === 'rename') {
+        const target = action.target
+        if (mode === 'server') await history.rename(target.id, title)
+        setChats(cs => cs.map(c => c.id === target.id ? { ...c, title, updated_at: new Date().toISOString() } : c))
+        setNotification({ text: 'Conversation renamed.' })
+      } else if (action.kind === 'clear') {
+        if (mode === 'server') await history.clear()
+        else localStorage.removeItem('nidus-chats-v1')
+        const fresh = blank()
+        setChats([fresh])
+        switchChat(fresh.id)
+        setSearch('')
+        setNotification({ text: 'All chats cleared.' })
+      } else {
+        const target = action.target
+        if (mode === 'server') await history.delete(target.id)
+        if (target.id === active) {
+          const fresh = blank()
+          setChats(cs => [fresh, ...cs.filter(c => c.id !== target.id)])
+          switchChat(fresh.id)
+        } else setChats(cs => cs.filter(c => c.id !== target.id))
+        setNotification({ text: 'Conversation deleted.' })
+      }
+      setSearchVersion(v => v + 1)
+      setAction(undefined)
+    } catch {
+      setActionError('Could not save this change. Try again.')
+    }
+    finally { setHistoryBusy(false) }
+  }
+  async function exportConversation(format: ExportAction) {
+    setHistoryBusy(true)
+    try {
+      if (format === 'pdf') download(await history.pdf(chat.id), chat, format)
+      else {
+        const snapshot = mode === 'server' ? await history.restore(chat.id) : chat
+        if (format === 'json') download(new Blob([conversationJson(snapshot)], { type: 'application/json' }), snapshot, format)
+        else {
+          const content = conversationText(snapshot)
+          if (format === 'txt') download(new Blob([content], { type: 'text/plain;charset=utf-8' }), snapshot, format)
+          if (format === 'copy') await navigator.clipboard.writeText(content)
+          if (format === 'print') {
+            flushSync(() => setPrintText(content))
+            window.print()
+          }
+        }
+      }
+      if (format === 'copy') setNotification({ text: 'Conversation copied.' })
+      if (format === 'pdf' || format === 'txt' || format === 'json') setNotification({ text: format.toUpperCase() + ' download started.' })
+    } catch { setNotification({ text: 'Could not ' + (format === 'copy' || format === 'print' ? format + ' this conversation.' : 'download this conversation.'), error: true }) }
+    finally { setHistoryBusy(false) }
+  }
+  async function send(value: string) {
+    const question = value.trim()
+    if (!question || inFlight.current || historyBusy || mode === 'loading') return
+    inFlight.current = true
+    setPending(true)
+    setInput('')
+    const turn = { id: id(), question, created_at: new Date().toISOString() }
+    const target = chat.id
+    setChats(cs => cs.map(c => c.id === target ? { ...c, title: c.turns.length || c.title !== 'New conversation' ? c.title : question.slice(0, 255), turns: [...c.turns, turn] } : c))
+    let result: Pick<Turn, 'answer' | 'error'>
+    try {
+      if (mode === 'server' && chat.draft) {
+        await history.create(target)
+        setChats(cs => cs.map(c => c.id === target ? { ...c, draft: false } : c))
+      }
+      result = { answer: await ask(question, mode === 'server' ? { conversation: target, turn: turn.id } : undefined, chat.turns) }
+      setSearchVersion(v => v + 1)
+    }
+    catch (error) { result = { error: error instanceof Error ? error.message : 'The question could not be sent.' } }
+    setChats(cs => cs.map(c => c.id === target ? { ...c, turns: c.turns.map(t => t.id === turn.id ? { ...t, ...result } : t) } : c))
+    inFlight.current = false
+    setPending(false)
+  }
+  function openSource(key: string, source: Source, quotes: string[]) {
+    setSelected({ key, source, quotes }); setPage(source.page); setReader(true)
+  }
+  async function copyAnswer(turn: Turn) {
+    try { await navigator.clipboard.writeText(turn.answer!.answer); setCopy(turn.id) }
+    catch { setCopy(turn.id + '-error') }
+  }
+
+  const busy = pending || historyBusy || mode === 'loading'
+  const canExport = mode === 'server' ? !chat.draft : chat.turns.length > 0
+  const historyEntries = chats.filter(c => mode === 'server' ? !c.draft : c.turns.length)
+  const visibleHistory = historyEntries.filter(c => !search.trim() || (mode === 'server' && matches
+    ? matches.includes(c.id)
+    : [c.title, ...c.turns.map(t => t.question)].some(value => value.toLowerCase().includes(search.trim().toLowerCase()))))
+
+  return <div className={'app ' + (reader ? 'with-reader ' : '') + (printText ? 'printing-conversation' : '')}>
+    {nav && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setNav(false)}/>}
+    <aside className={'sidebar ' + (nav ? 'sidebar-open' : '')} aria-label="Navigation">
+      <div className="brand"><span className="brand-icon"><BookOpen size={21}/></span><div>NidusLab<small>AI Assistant</small></div></div>
+      <button className="new-chat" disabled={busy} onClick={() => void newChat()}><Plus size={17}/> New chat</button>
+      <nav><button className="nav-item" onClick={() => { setSelected(undefined); setPage(1); setReader(true); setNav(false) }}><BookOpen size={16}/> Reference book</button></nav>
+      <div className="history"><h2>Chat history</h2>
+        <input className="history-search" type="search" aria-label="Search conversations" placeholder="Search conversations" maxLength={255} value={search} onChange={e => setSearch(e.target.value)}/>
+        <p aria-live="polite" hidden={!historyNotice}>{historyNotice}</p>
+        {!visibleHistory.length && <p>{search.trim() ? 'No matching conversations.' : 'Your conversations will appear here.'}</p>}
+        {visibleHistory.map(c => <div className="history-row" key={c.id}>
+          <button className={'history-item ' + (c.id === active ? 'active' : '')} disabled={busy} aria-label={c.title} title={c.title} onClick={() => void selectChat(c.id)}><MessageSquare size={15}/><span>{c.title}{c.created_at && <time dateTime={c.created_at}>{formattedDate(c.created_at)}</time>}</span></button>
+          <details className="history-menu">
+            <summary className="icon" aria-label={'Actions for ' + c.title}><Ellipsis size={18}/></summary>
+            <div className="history-menu-items">
+              <button disabled={busy} onClick={e => { e.currentTarget.closest('details')!.open = false; openAction({ kind: 'rename', target: c }) }}><Pencil size={14}/> Rename</button>
+              <button disabled={busy} className="danger-text" onClick={e => { e.currentTarget.closest('details')!.open = false; openAction({ kind: 'delete', target: c }) }}><Trash2 size={14}/> Delete</button>
+            </div>
+          </details>
+        </div>)}
+      </div>
+      <button className="nav-item settings" onClick={() => { setSettings(true); setNav(false) }}><Settings size={17}/> Settings</button>
+    </aside>
+
+    <main className="chat">
+      <header className="topbar"><button className="icon mobile-menu" aria-label="Open navigation" onClick={() => setNav(true)}><Menu size={21}/></button><span>Research workspace</span>
+        {canExport && <details className="export-menu">
+          <summary className="book-toggle"><Download size={16}/> Export</summary>
+          <div className="history-menu-items">
+            {([['pdf', 'Download PDF'], ['txt', 'Download TXT'], ['json', 'Download JSON'], ['copy', 'Copy conversation'], ['print', 'Print conversation']] as const).map(([format, label]) =>
+              <button key={format} disabled={busy || (format === 'pdf' && mode !== 'server')} onClick={e => { e.currentTarget.closest('details')!.open = false; void exportConversation(format) }}>{label}</button>)}
+          </div>
+        </details>}
+        <button className="book-toggle" onClick={() => { if (reader) setReader(false); else { setPage(selected?.source.page ?? 1); setReader(true) } }}><BookOpen size={16}/><span>{reader ? 'Close reader' : 'Open book'}</span></button></header>
+      <div className="conversation" ref={scroll} aria-label="Conversation">
+        {chat.turns.length === 0 ? <section className="welcome">
+          <div className="welcome-icon"><BookOpen strokeWidth={1.65} size={36}/></div>
+          <h1>Ask the book.</h1>
+          <p>Explore <em>Machine Learning Essentials</em> with answers you can trace back to the original page.</p>
+          <div className="prompts">{prompts.map(({ icon: Icon, title, question }) => <button key={title} disabled={busy} onClick={() => void send(question)}><Icon size={17}/><span><strong>{title}</strong><small>{question}</small></span><ArrowRight className="prompt-arrow" size={15}/></button>)}</div>
+        </section> : <div className="messages">
+          {chat.turns.map(turn => <article key={turn.id} className="turn">
+            <div className="question">{turn.question}</div>
+            <section className="reply" aria-label="Assistant answer">
+              <div className="reply-icon"><BookOpen size={17}/></div>
+              <div className="reply-body">
+                {turn.error ? <div className="reply-error" role="alert">{turn.error} <button disabled={pending} onClick={() => setInput(turn.question)}>Edit question</button></div> : turn.answer ? <>
+                  {turn.answer.conversational_reply && <p>{turn.answer.conversational_reply}</p>}
+                  {turn.answer.search_interpretation && <small className="search-interpretation">Searched for: {turn.answer.search_interpretation}</small>}
+                  {showBookSections(turn.answer) && <>
+                    <section className="book-followups" aria-label="WHAT THE BOOK SAYS">
+                      <h3>WHAT THE BOOK SAYS</h3>
+                      {turn.answer.book_passages?.map(passage => <blockquote key={passage}>{passage}</blockquote>)}
+                    </section>
+                    <h3 className="book-followup-heading">NIDUSLAB EXPLANATION</h3>
+                  </>}
+                  <div className="markdown"><ReactMarkdown allowedElements={['p','br','strong','em','code','pre','ul','ol','li','blockquote','h1','h2','h3','span','div','math','semantics','mrow','mi','mn','mo','mtext','msup','msub','msubsup','mfrac','msqrt','mroot','munder','mover','munderover','mtable','mtr','mtd','mstyle','mpadded','mspace','mphantom','annotation','svg','path']} unwrapDisallowed remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>{turn.answer.answer.replace(/\n(?=Substitute:|Step \d+:|Result:)/g, '\n\n')}</ReactMarkdown></div>
+                  {turn.answer.sources.some(source => source.type === 'figure' || source.type === 'table') &&
+                    <div className="book-visuals" aria-label="Original book visuals">
+                      {turn.answer.sources.map((source, index) => {
+                        if (source.type !== 'figure' && source.type !== 'table') return null
+                        const key = turn.id + '-' + index
+                        return <BookVisual key={key} source={source} open={() => openSource(key, source, turn.answer?.evidence?.[index] ?? [])}/>
+                      })}
+                    </div>}
+                  {turn.answer.sources.length > 0 && <details className="references" ref={node => { if (node && !node.dataset.initialized) { node.open = expand; node.dataset.initialized = "true" } }}>
+                    <summary><BookOpen size={17}/> View References ({turn.answer.sources.length}) <ChevronDown size={16} className="reference-chevron"/></summary>
+                    {!showBookSections(turn.answer) && !!turn.answer.book_passages?.length &&
+                      <div className="book-followups" aria-label="Supporting passages">
+                        {turn.answer.book_passages.map(passage => <blockquote key={passage}>{passage}</blockquote>)}
+                      </div>}
+                    <div className="reference-list">{turn.answer.sources.map((source, i) => {
+                      const key = turn.id + '-' + i, Icon = sourceIcons[source.type], printed = labels[source.page - 1]
+                      return <div key={key} className={'reference ' + (selected?.key === key ? 'selected' : '')}>
+                        <span className="reference-icon"><Icon size={17}/></span><div><strong>{source.section}</strong><small>{source.type} · PDF page {source.page}{printed && printed !== String(source.page) ? ' · Printed ' + printed : ''}{source.label ? ' · ' + source.label : ''}</small></div>
+                        <button onClick={() => openSource(key, source, turn.answer?.evidence?.[i] ?? [])} aria-pressed={selected?.key === key}>View Page <ArrowRight size={14}/></button>
+                      </div>
+                    })}</div>
+                  </details>}
+                  {!!turn.answer.related_topics?.length && <section className="book-followups" aria-label="Related Topics">
+                    <h3>Related Topics</h3>
+                    <div className="book-followup-links">{turn.answer.related_topics.map(topic => <button key={topic.title}
+                      type="button" disabled={pending} onClick={() => void send("What does the book say about " + topic.title + "?")}
+                      title={turn.answer?.sources[topic.source_index]?.section}>{topic.title}</button>)}</div>
+                  </section>}
+                  {!!turn.answer.suggested_questions?.length && <section className="book-followups" aria-label="Suggested Questions">
+                    <h3>Suggested Questions</h3>
+                    <div className="book-followup-links">{turn.answer.suggested_questions.map(item => <button key={item.question}
+                      type="button" disabled={pending} onClick={() => { setInput(item.question); textarea.current?.focus() }}
+                      title={turn.answer?.sources[item.source_index]?.section}>{item.question}</button>)}</div>
+                  </section>}
+                  <button className="icon copy" aria-label="Copy answer" title="Copy answer" onClick={() => void copyAnswer(turn)}>{copy === turn.id ? <Check size={16}/> : <Copy size={16}/>}</button>{copy === turn.id + '-error' && <small role="status">Clipboard unavailable.</small>}
+                </> : pending ? <div className="thinking" role="status"><i/><i/><i/> Looking up the book</div>
+                  : <div className="reply-error">No answer was saved. <button onClick={() => setInput(turn.question)}>Edit question</button></div>}
+              </div>
+            </section>
+          </article>)}
+        </div>}
+      </div>
+      <footer className="composer-wrap">
+        <form className="composer" onSubmit={e => { e.preventDefault(); void send(input) }}><textarea ref={textarea} aria-label="Question" placeholder="Ask a question about the book…" rows={1} maxLength={4096} disabled={mode === 'loading'} value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => {
+          if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(input) }
+        }}/><button type="submit" aria-label="Send question" disabled={busy || !input.trim()}><ArrowUp size={21}/></button></form>
+        <small>Answers use Machine Learning Essentials. Open a reference to check the source.</small>
+      </footer>
+    </main>
+
+    {reader && <Suspense fallback={<aside className="reader"><p className="loading-text">Opening reference reader…</p></aside>}><Reader url={PDF_URL} page={page} setPage={setPage} selection={selected} close={() => setReader(false)} setLabels={setLabels}/></Suspense>}
+    {settings && <div className="modal-backdrop" onClick={() => setSettings(false)}><section className="settings-modal" role="dialog" aria-modal="true" aria-label="Settings" onClick={e => e.stopPropagation()}><header><h2>Settings</h2><button className="icon" aria-label="Close settings" onClick={() => setSettings(false)}><X size={18}/></button></header><label><input type="checkbox" checked={expand} onChange={e => { setExpand(e.target.checked); localStorage.setItem('nidus-expand', String(e.target.checked)) }}/> Expand references by default</label><p>{mode === 'server' ? 'Saved conversations are linked to this browser.' : 'Local history is saved in this browser.'}</p>
+      <button className="danger-text clear-history" disabled={busy} onClick={() => { setSettings(false); openAction({ kind: 'clear' }) }}>Clear All Chats</button>
+    </section></div>}
+    {action && <HistoryDialog title={action.kind === 'rename' ? 'Rename conversation' : action.kind === 'delete' ? 'Delete conversation?' : 'Clear all chat history?'} close={() => { if (!historyBusy) setAction(undefined) }}>
+      <form onSubmit={e => { e.preventDefault(); void manageHistory() }}>
+        {action.kind === 'rename'
+          ? <label className="rename-field">Conversation title<input autoFocus value={titleInput} onChange={e => setTitleInput(e.target.value)} maxLength={255} disabled={historyBusy}/></label>
+          : <p>{action.kind === 'delete'
+            ? <>“{action.target.title}” and its messages, citations, and figure metadata will be permanently deleted.</>
+            : <>All {mode === 'local' ? 'locally stored' : 'saved'} conversations for this browser, their messages, citations, and figures will be permanently deleted.</>}</p>}
+        {actionError && <p className="danger-text" role="alert">{actionError}</p>}
+        <div className="history-dialog-actions">
+          <button type="button" autoFocus={action.kind !== 'rename'} disabled={historyBusy} onClick={() => setAction(undefined)}>Cancel</button>
+          <button type="submit" className={action.kind === 'rename' ? 'history-primary' : 'history-danger'} disabled={historyBusy || (action.kind === 'rename' && !titleInput.trim())}>
+            {action.kind === 'rename' ? 'Save name' : action.kind === 'delete' ? 'Delete conversation' : 'Delete all chats'}
+          </button>
+        </div>
+      </form>
+    </HistoryDialog>}
+    {notification && <div className={'history-toast' + (notification.error ? ' danger-text' : '')}>
+      <span aria-live="polite">{notification.text}</span><button className="icon" aria-label="Dismiss notification" onClick={() => setNotification(undefined)}><X size={16}/></button>
+    </div>}
+    <div className="print-conversation">{printText}</div>
+  </div>
+}
