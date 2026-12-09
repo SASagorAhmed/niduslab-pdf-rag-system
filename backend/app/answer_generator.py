@@ -152,24 +152,6 @@ def settings_from_env():
     return Settings(key, model.removeprefix("models/"))
 
 
-def excerpt_response_schema(evidence):
-    """Constrain Gemini's structured output to supplied source/excerpt/facet IDs."""
-    schema = ExcerptAnswer.model_json_schema()
-    defs = schema.get("$defs", {})
-    source_ids = [item["source_id"] for item in evidence if item.get("source_id")]
-    excerpt_ids = [eid for item in evidence for eid in item.get("excerpts", {})]
-    facet_nums = sorted({int(k) for item in evidence for k in item.get("facets", {})})
-    ref_props = defs.get("ExcerptReference", {}).get("properties", {})
-    if source_ids and "source_id" in ref_props:
-        ref_props["source_id"]["enum"] = source_ids
-    if excerpt_ids and len(excerpt_ids) <= 200 and "excerpt_id" in ref_props:
-        ref_props["excerpt_id"]["enum"] = excerpt_ids
-    claim_props = defs.get("ExcerptClaim", {}).get("properties", {})
-    if facet_nums and "facet_ids" in claim_props and "items" in claim_props["facet_ids"]:
-        claim_props["facet_ids"]["items"]["enum"] = facet_nums
-    return schema
-
-
 def valid_excerpt_draft(raw, evidence):
     try:
         parsed = ExcerptAnswer.model_validate_json(raw)
@@ -280,7 +262,7 @@ class GeminiClient:
         config = types.GenerateContentConfig(
             system_instruction=instructions,
             response_mime_type="application/json",
-            response_json_schema=(excerpt_response_schema(evidence) if use_excerpts else ModelAnswer.model_json_schema()),
+            response_json_schema=(ExcerptAnswer if use_excerpts else ModelAnswer).model_json_schema(),
             temperature=0.0, max_output_tokens=2048,
             thinking_config=(types.ThinkingConfig(thinking_level="minimal")
                              if self.model.startswith("gemini-3.") else None),

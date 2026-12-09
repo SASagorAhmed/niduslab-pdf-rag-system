@@ -239,6 +239,4 @@ def test_t06_excerpt_schema_enum_and_malformed_draft_retry(monkeypatch):
     assert reply == good and sdk.models.generate_content.call_count == 2
     schema = sdk.models.generate_content.call_args_list[0].kwargs["config"].response_json_schema
     ref_props = schema["$defs"]["ExcerptReference"]["properties"]
-    assert ref_props["source_id"]["enum"] == ["overfit"]
-    assert ref_props["excerpt_id"]["enum"] == ["e-abc123"]
-    assert schema["$defs"]["ExcerptClaim"]["properties"]["facet_ids"]["items"]["enum"] == [1]
+    assert "enum" not in ref_props["source_id"] and "enum" not in ref_props["excerpt_id"]
