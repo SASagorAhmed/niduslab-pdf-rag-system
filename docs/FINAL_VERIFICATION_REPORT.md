@@ -141,3 +141,13 @@ The final post-fix integration compared 252 protected hashes before and after. T
 ## Current Approval Status
 
 Phase 13 awaits explicit user approval. Deployment remains pending.
+
+## Post-Audit Remediation Supplement (10 December 2026)
+
+Following the authoritative Antigravity live audit ([ANTIGRAVITY_FINAL_LIVE_TEST_REPORT.md](ANTIGRAVITY_FINAL_LIVE_TEST_REPORT.md), 41/89 live passes and 41/46 pre-quota passes vs. 18/89 previously), all six identified defects plus the `TB03`/`P07` improvements were remediated across three logical commits (`6195819`, `453af38`, `e619c87`) without weakening citation validation or altering the corpus/index:
+
+- **Offline backend `pytest`:** **172 passed, 11 skipped, 0 failed** (`60.54 s`, `+14` new regression tests).
+- **Frontend production build & Playwright Chromium:** Build passed (`10.54 s`); **16 / 16** real-backend Playwright tests passed.
+- **Live Aiven MySQL (`test_history_aiven.py`):** **6 / 6 passed** (`227.64 s`); existing Aiven row counts verified unchanged (`2` users, `1` conversation, `21` messages).
+- **Local integration & integrity:** `T01` (`facets=1, p.8`), `P03` (`facets=1, p.16`), and `TB03` (`Table 3.5.1` anchored first on p.18) verified; `/ui/ask` now blocks **31/40** out-of-book questions locally with 0 Gemini calls under a 429 outage (up from 0/40); **252/252** protected file hashes unchanged.
+- **Focused live probes:** `TB02` (`5.2 ms`), `W01` (`689 ms`), `P09` (`678 ms`), `O05` (`696 ms`), `ask-W01` (`484 ms`), and `ask-O05` (`463 ms`) all returned HTTP 200 with `0` Gemini calls; the 10 Gemini-dependent probes confirmed Google AI Studio Free Tier's 500 RPD quota remained exhausted and fast-failed cleanly in `201–1,164 ms` (down from ~35 s). Live Gemini re-grading of those 10 prompts awaits quota reset. See [ANTIGRAVITY_REMEDIATION_VERIFICATION_REPORT.md](ANTIGRAVITY_REMEDIATION_VERIFICATION_REPORT.md).
