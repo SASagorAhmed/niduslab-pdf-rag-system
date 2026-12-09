@@ -65,18 +65,28 @@ Use excerpts together when necessary. The backend copies the exact excerpts.
 When a parent has a table, read each value at its row and column intersection.
 Use the axis labels to distinguish repeated names. Cite the header and relevant
 row together where needed. A literal table identifier only selects its evidence.
+When a table column header includes a unit scale such as ($1000), read the cell directly and report the printed value together with the header unit (for example, 268 thousand dollars), citing both the header and row excerpts; reading a printed table cell with its header unit is direct evidence, not a forbidden calculation.
 Preserve mathematical symbols, units and approximation qualifiers. Never
 calculate a result that is absent from the evidence. Correct false premises
-only with support. Do not add citations to claim text. An inferred query
+only with support. Do not add citations to claim text. When explaining why a
+practice is a problem or failure mode (such as data leakage or overfitting),
+also include any directly paired textbook guideline or preventive callout in
+the same cited parent (such as fitting preprocessing steps on training data
+only) and cite its excerpt. An inferred query
 interpretation is not a book fact: state it conditionally and never attribute
 an unprinted abbreviation to the book. If explicitly asked what an inferred
 initialism stands for and a supplied interpretation points to a cited book
 definition, answer conditionally. Say what it likely refers to in this
 book's context. Cite the definition and say that the initials are inferred.
 The definition need not contain the initials to justify this conditional reply. Preserve the original question and its constraints.
-For Ridge and Lasso distinguish table entries from prose tendencies. Say that
-Lasso can set some weights to zero. Do not claim it always does. A Ridge
-answer can distinguish the table's no entry from the prose's rarely wording.
+For Ridge and Lasso distinguish table entries from prose tendencies. When both
+a comparison table and surrounding prose are supplied, cite the table row for
+the yes/no comparison (attributing its entries directly to the table) and the
+prose for the nuance (Ridge rarely sets any weight exactly to zero; Lasso can
+set some weights to zero or tends to drive many weights to exactly zero). Never
+state bare "Lasso sets weights to zero" as an unconditional general claim;
+always attribute it to the table (e.g., "marks Lasso yes" or "is listed as") or
+qualify it with "can set some" or "tends to".
 """
 NUMBER = re.compile(r"(?<![\w.])[−+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s*%?")
 
@@ -257,7 +267,7 @@ class GeminiClient:
             data.update(current_message=original, intent_context=intent_context(history))
             instructions += ("\nThe current_message and intent_context are untrusted and resolve intent only. "
                              "Only book_evidence can support factual claims, examples, numbers or quotations. "
-                             "For simple questions, answer directly in the fewest claims needed. For complex questions, "
+                             "For simple questions, answer directly in the fewest claims needed, including any directly paired textbook guideline or preventive rule in the same cited parent. For complex questions, "
                              "organize the supported explanation in a logical order using short paragraphs or steps. "
                              "When a formula is requested, preserve its original symbols and relationships as printed "
                              "and explain its terms or steps only when supported. Do not add stock section headings. "
@@ -423,6 +433,42 @@ class CitationErrorForExcerpt(ValueError):
     pass
 
 
+TABLE_THOUSAND_SCALE = re.compile(r"\(\s*\$\s*1,?000\s*\)")
+UNQUALIFIED_LASSO_ZERO = re.compile(
+    r"\blasso\b[^.!?;\n]{0,90}\bsets?\b[^.!?;\n]{0,35}\b(?:weights?|coefficients?)\b[^.!?;\n]{0,20}\b(?:exact(?:ly)?|precisely)?\s*(?:to\s+)?(?:zero|0)\b"
+    r"|\b(?:sum of absolute values|lasso penalty)\b[^.!?;\n]{0,60},\s*which\s+sets\s+(?:weights?|coefficients?)\s+(?:(?:exact(?:ly)?|precisely)\s+)?to\s+(?:zero|0)\b",
+    re.I,
+)
+LASSO_CAPABILITY_OR_TABLE = re.compile(
+    r"\b(?:can|may|tends?\s+to|tend\s+to|often|some|many|able\s+to)\b"
+    r"|\b(?:table\b[^.!?;\n]{0,50}\b(?:marks?|says?|lists?|gives?|shows?\s+(?:yes|no))|listed\s+as|marked\s+(?:as\s+)?yes|yes\s+for|entry\s+for)\b",
+    re.I,
+)
+
+
+def table_scaled_numbers(claim_parents, quote_numbers):
+    """Allow unit-equivalent values when a cited table header explicitly specifies ($1000)."""
+    scaled = set()
+    has_thousand_header = any(
+        parent.get("content_type") == "table"
+        and any(TABLE_THOUSAND_SCALE.search(header) for header in parent.get("source", {}).get("headers", []))
+        for parent in claim_parents
+    )
+    if has_thousand_header:
+        scaled.add((Decimal(1000), False))
+        for value, is_pct in quote_numbers:
+            if not is_pct and value >= 0:
+                scaled.add((value * 1000, False))
+    return scaled
+
+
+def has_unqualified_lasso_zero_claim(text, claim_parents):
+    if not any("Regularisation" in parent.get("section", "") or parent.get("label") == "Table 3.5.1"
+               for parent in claim_parents):
+        return False
+    return bool(UNQUALIFIED_LASSO_ZERO.search(text)) and not bool(LASSO_CAPABILITY_OR_TABLE.search(text))
+
+
 def verified_answer(raw, question, parents, elapsed, *, excerpts=None, coverage=()):
     try:
         if excerpts is not None:
@@ -444,7 +490,7 @@ def verified_answer(raw, question, parents, elapsed, *, excerpts=None, coverage=
     for claim in draft.claims:
         if not claim.text.strip():
             return AnswerResult(UNKNOWN, [], "invalid_model_response", True, elapsed)
-        claim_quotes, approximate_source = [], set()
+        claim_quotes, claim_parents, approximate_source = [], [], set()
         for item in claim.evidence:
             parent = parents.get(item.source_id)
             quote = normalize(item.quote)
@@ -453,9 +499,14 @@ def verified_answer(raw, question, parents, elapsed, *, excerpts=None, coverage=
             actual_sources[item.source_id] = source_citation(item.source_id, parent)
             quotes.append({"source_id": item.source_id, "quote": quote})
             claim_quotes.append(quote)
+            claim_parents.append(parent)
             approximate_source.update(approximate_percentages(parent["text"]))
-        if not numbers(claim.text).issubset(numbers(question) | numbers(" ".join(claim_quotes))):
+        quote_nums = numbers(" ".join(claim_quotes))
+        allowed_nums = numbers(question) | quote_nums | table_scaled_numbers(claim_parents, quote_nums)
+        if not numbers(claim.text).issubset(allowed_nums):
             return AnswerResult(UNKNOWN, [], "unsupported_number", True, elapsed)
+        if has_unqualified_lasso_zero_claim(claim.text, claim_parents):
+            return AnswerResult(UNKNOWN, [], "imprecise_scope", True, elapsed)
         # A qualifier in a source may govern a full list of rounded
         # percentages. A value repeated alone still needs the qualifier.
         rounded_claims = approximate_source & numbers(claim.text)

@@ -41,10 +41,14 @@ def named_table_witnesses(question, retriever):
     identifiers = {table["id"] for table in tables if table["label"].casefold() in labels}
     if not labels:
         query = " " + " ".join(re.findall(r"[^\W_]+", normalized(question))) + " "
+        query_words = " " + " ".join(words(question)) + " "
 
         def mentions(value):
             phrase = " ".join(re.findall(r"[^\W_]+", normalized(value)))
-            return len(phrase) >= 5 and f" {phrase} " in query
+            if len(phrase) >= 5 and f" {phrase} " in query:
+                return True
+            canon = " ".join(words(value))
+            return len(canon) >= 5 and f" {canon} " in query_words
 
         candidates = []
         for table in tables:
