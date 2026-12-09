@@ -214,4 +214,36 @@ def test_standalone_calculator_survives_intent_provider_failure(chat):
     generator.answer.return_value = AnswerResult("179,500", [], "calculation_missing_input", False)
     response = client.post("/ui/ask", json={"question": question})
     assert response.status_code == 200
+    generator.gemini.decide_intent.assert_not_called()
     generator.answer.assert_called_once_with(question, expand_search=True, conversation=(question, ()))
+
+
+def test_standalone_unsupported_detail_skips_intent_provider():
+    from app.answer_generator import GroundedAnswerGenerator
+    from app.retriever import RetrievalHit
+
+    parent = {
+        "id": "p", "pdf_page": 30, "printed_page_label": "26", "section": "6.1 k-Nearest Neighbours",
+        "content_type": "text", "citation_type": "text", "label": "",
+        "text": "A bank stores past customers described by scaled income and scaled credit history.",
+    }
+
+    class LocalRetriever:
+        parents = {"p": parent}
+        segments = {"s": {"id": "s", "original_record_id": "p", "text": parent["text"],
+                          "citation_type": "text", "label": ""}}
+
+        def retrieve(self, question, *, top_k=5, strategy="hybrid"):
+            return [RetrievalHit(self.segments["s"], parent, {"original_record_id": "p"}, 0.2, 0.2)]
+
+    gemini = Mock()
+    gemini.decide_intent.side_effect = ProviderError(429)
+    app = create_ui_app()
+    app.state.generator = GroundedAnswerGenerator(LocalRetriever(), gemini)
+    client = TestClient(app)
+    response = client.post("/ui/ask", json={"question": "Give the exact annual salaries of the customers in the bank example."})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["insufficient"] is True and body["sources"] == []
+    gemini.decide_intent.assert_not_called()
+    gemini.generate.assert_not_called()

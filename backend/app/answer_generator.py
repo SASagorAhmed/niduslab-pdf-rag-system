@@ -141,6 +141,15 @@ def settings_from_env():
     return Settings(key, model.removeprefix("models/"))
 
 
+def is_permanent_quota_limit(exc, status):
+    if status != 429:
+        return False
+    detail = " ".join(str(part) for part in (
+        getattr(exc, "details", ""), getattr(exc, "message", ""), exc,
+    )).lower()
+    return any(term in detail for term in ("perday", "per_day", "per day", "limit: 0", "limit': 0", "daily"))
+
+
 class GeminiClient:
     def __init__(self, client, model):
         self.client = client
@@ -187,19 +196,23 @@ class GeminiClient:
             thinking_config=(types.ThinkingConfig(thinking_level="minimal")
                              if self.model.startswith("gemini-3.") else None),
         )
-        for attempt in range(2):
+        schema_retries = 0
+        for attempt in range(3):
             try:
                 result = self.client.models.generate_content(model=self.model, contents=payload, config=config)
                 return ChatIntent.model_validate_json(result.text or "")
             except ValueError:
                 status = None
+                if schema_retries >= 1:
+                    raise ProviderError(status) from None
+                schema_retries += 1
                 config.system_instruction = INSTRUCTIONS + "\nThe previous response failed validation. Use only fields allowed for the chosen route; omit inactive fields."
+                sleep(0.35)
             except Exception as exc:
                 status = getattr(exc, "code", None)
-                if status not in (429, 500, 503, 504):
+                if status not in (429, 500, 503, 504) or is_permanent_quota_limit(exc, status) or attempt == 2:
                     raise ProviderError(status) from None
-            if attempt == 0:
-                sleep(0.35)
+                sleep(0.5 * 2 ** attempt)
         raise ProviderError(status)
 
     def generate(self, question, evidence, *, conversation=None):
@@ -236,9 +249,7 @@ class GeminiClient:
             except Exception as exc:
                 status = getattr(exc, "code", None)
                 # A daily or zero-quota limit cannot recover in this request.
-                detail = str(getattr(exc, "details", "")).lower() if status == 429 else ""
-                permanent_limit = any(term in detail for term in ("perday", "per_day", "limit: 0", "limit': 0"))
-                if status not in (429, 503, 504) or permanent_limit or attempt == 2:
+                if status not in (429, 503, 504) or is_permanent_quota_limit(exc, status) or attempt == 2:
                     raise ProviderError(status) from None
                 sleep(0.5 * 2 ** attempt)
 
@@ -247,7 +258,7 @@ def open_gemini():
     settings = settings_from_env()
     with genai.Client(
         api_key=settings.api_key,
-        http_options=types.HttpOptions(timeout=12000, retry_options=types.HttpRetryOptions(attempts=1)),
+        http_options=types.HttpOptions(timeout=25000, retry_options=types.HttpRetryOptions(attempts=1)),
     ) as client:
         service = GeminiClient(client, settings.model)
         service.verify_model()

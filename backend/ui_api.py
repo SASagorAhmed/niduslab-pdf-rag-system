@@ -7,10 +7,14 @@ from pydantic import BaseModel, Field
 
 from app.book_followups import book_followups
 from app.book_visuals import attach_book_visuals
-from app.answer_generator import AnswerResult, ProviderError, normalize, numbers, source_citation, structured_table_answer
+from app.answer_generator import (
+    AnswerResult, GroundedAnswerGenerator, ProviderError, normalize, numbers, source_citation, structured_table_answer,
+)
 from app.chat_intent import ChatIntent
 from app.calculator import calculation_intent
 from app.conversation_context import ContextTurn, INSUFFICIENT, WINDOW_SIZE, catalog_visual
+from app.evidence_evaluation import CURVE_REQUESTS, FIELDS
+from app.evidence_sufficiency import required_fields
 from app.history_api import attach_history
 
 from app.main import (
@@ -85,12 +89,29 @@ def create_ui_app(**options):
             hints = variants(body.question, generator.query_understanding)
             exact_table = structured_table_answer(body.question, parents)
             intent = calculation_intent(body.question)
-            try:
-                decision = generator.gemini.decide_intent(body.question, history, normalization_hints=hints)
-            except ProviderError:
-                if exact_table is None and (history or intent not in {"house_price", "roc_auc_difference"}):
-                    raise
+            standalone_detail_request = (
+                not history and exact_table is None and intent is None
+                and isinstance(generator, GroundedAnswerGenerator)
+                and (
+                    bool(required_fields(body.question))
+                    or any(re.search(req, body.question, re.I) for req, _ in (*FIELDS.values(), *CURVE_REQUESTS.values()))
+                )
+            )
+            if standalone_detail_request:
+                _, detail_failure = generator.evidence_plan(body.question, None, expand_search=True)
+                if detail_failure == "requested_detail_unsupported":
+                    return ConversationAnswer(
+                        answer=INSUFFICIENT, sources=[], evidence=[], insufficient=True, route="BOOK_RELATED",
+                    ), []
+            if not history and (exact_table is not None or intent in {"house_price", "roc_auc_difference"}):
                 decision = ChatIntent(route="BOOK_RELATED", book_query=body.question)
+            else:
+                try:
+                    decision = generator.gemini.decide_intent(body.question, history, normalization_hints=hints)
+                except ProviderError:
+                    if exact_table is None and (history or intent not in {"house_price", "roc_auc_difference"}):
+                        raise
+                    decision = ChatIntent(route="BOOK_RELATED", book_query=body.question)
             pending = bool(history and history[-1].clarification)
             route = decision.route
             if route == "GENERAL":

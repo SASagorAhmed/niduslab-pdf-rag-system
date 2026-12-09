@@ -151,3 +151,23 @@ def test_dependent_probability_facet_retains_class_scores():
     assert first.search.startswith("Which animal wins")
     assert second.question == "what probability does it get?"
     assert second.search == question
+
+
+def test_daily_quota_per_day_with_space_fast_fails_without_retries(monkeypatch):
+    wait = Mock()
+    monkeypatch.setattr("app.answer_generator.sleep", wait)
+    sdk = Mock()
+    sdk.models.generate_content.side_effect = FakeProviderError(
+        429, "Generate content requests per day limit exceeded on Free Tier."
+    )
+    service = GeminiClient(sdk, "gemini-test")
+    with pytest.raises(ProviderError) as gen_exc:
+        service.generate("question", [])
+    assert gen_exc.value.status == 429 and sdk.models.generate_content.call_count == 1
+    assert not wait.called
+
+    sdk.models.generate_content.reset_mock()
+    with pytest.raises(ProviderError) as intent_exc:
+        service.decide_intent("What is overfitting?", ())
+    assert intent_exc.value.status == 429 and sdk.models.generate_content.call_count == 1
+    assert not wait.called
