@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "embeddings_and_chroma_records": 177,
+  "dimensions": 384,
+  "independently_regenerated_bitwise_equal_rows": 177,
+  "max_independent_regeneration_delta": 0.0,
+  "max_chroma_search_vector_delta": 1.4901161193847656e-08,
+  "chroma_exact_original_vector_bytes": 177,
+  "exact_documents_metadata_and_resolved_parent_links": 177,
+  "nonfinite_values": 0,
+  "model_input_word_pieces": [
+    8,
+    255
+  ],
+  "existing_files_sha256_unchanged": 172,
+  "chroma_opened_from": "temporary copy of persistent files",
+  "generation": "offline CPU"
+}

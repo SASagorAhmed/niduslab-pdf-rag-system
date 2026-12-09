@@ -1,0 +1,2123 @@
+{
+  "status": "FAIL",
+  "source_pdf_sha256": "0ad5b52fa4b2788ce6e1d288882eab3b000ba5b307be7e7d0881de3834ab954e",
+  "pdf_pages": 48,
+  "complete_records": 162,
+  "searchable_segments": 177,
+  "text_record_status": {
+    "PASS": 111,
+    "FAIL": 1
+  },
+  "structured_status": {
+    "FAIL": 2,
+    "PASS": 44,
+    "NEEDS MANUAL REVIEW": 4
+  },
+  "table_cells_checked": 321,
+  "content_source_blocks": 724,
+  "uncovered_content_blocks": 0,
+  "metadata_and_parent_checks": 177,
+  "excluded_headers_and_folios": [
+    {
+      "pdf_page": 2,
+      "printed_page": "ii",
+      "text": "ii",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 3,
+      "printed_page": "iii",
+      "text": "iii",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 4,
+      "printed_page": "iv",
+      "text": "iv\nCONTENTS",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 5,
+      "printed_page": "1",
+      "text": "1",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 6,
+      "printed_page": "2",
+      "text": "2\nCHAPTER 1 WHAT IS MACHINE LEARNING?",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 7,
+      "printed_page": "3",
+      "text": "1.4 LEARNING AND GENERALISATION\n3",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 8,
+      "printed_page": "4",
+      "text": "4\nCHAPTER 1 WHAT IS MACHINE LEARNING?",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 9,
+      "printed_page": "5",
+      "text": "1.6 PARAMETERS AND HYPERPARAMETERS\n5",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 10,
+      "printed_page": "6",
+      "text": "6",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 11,
+      "printed_page": "7",
+      "text": "2.2 PROBABILITY AND UNCERTAINTY\n7",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 12,
+      "printed_page": "8",
+      "text": "8\nCHAPTER 2 FOUNDATIONS: DATA, PROBABILITY AND OPTIMISATION",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 13,
+      "printed_page": "9",
+      "text": "2.3 OPTIMISATION\n9",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 14,
+      "printed_page": "10",
+      "text": "10\nCHAPTER 2 FOUNDATIONS: DATA, PROBABILITY AND OPTIMISATION",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 15,
+      "printed_page": "11",
+      "text": "11",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 16,
+      "printed_page": "12",
+      "text": "12\nCHAPTER 3 LINEAR MODELS FOR REGRESSION",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 17,
+      "printed_page": "13",
+      "text": "3.4 THE BIAS–VARIANCE TRADE-OFF\n13",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 18,
+      "printed_page": "14",
+      "text": "14\nCHAPTER 3 LINEAR MODELS FOR REGRESSION",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 19,
+      "printed_page": "15",
+      "text": "3.6 MEASURING REGRESSION QUALITY\n15",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 20,
+      "printed_page": "16",
+      "text": "16",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 21,
+      "printed_page": "17",
+      "text": "4.2 TRAINING A CLASSIFIER\n17",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 22,
+      "printed_page": "18",
+      "text": "18\nCHAPTER 4 LINEAR MODELS FOR CLASSIFICATION",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 23,
+      "printed_page": "19",
+      "text": "4.4 GENERATIVE AND DISCRIMINATIVE APPROACHES\n19",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 24,
+      "printed_page": "20",
+      "text": "20",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 25,
+      "printed_page": "21",
+      "text": "5.3 MEASURING CLASSIFICATION PERFORMANCE\n21",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 26,
+      "printed_page": "22",
+      "text": "22\nCHAPTER 5 MODEL EVALUATION AND SELECTION",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 27,
+      "printed_page": "23",
+      "text": "5.5 DIAGNOSING PROBLEMS\n23",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 28,
+      "printed_page": "24",
+      "text": "24\nCHAPTER 5 MODEL EVALUATION AND SELECTION",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 29,
+      "printed_page": "25",
+      "text": "25",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 30,
+      "printed_page": "26",
+      "text": "26\nCHAPTER 6 NEAREST NEIGHBOURS AND NAÏVE BAYES",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 31,
+      "printed_page": "27",
+      "text": "6.2 NAÏVE BAYES\n27",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 32,
+      "printed_page": "28",
+      "text": "28\nCHAPTER 6 NEAREST NEIGHBOURS AND NAÏVE BAYES",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 33,
+      "printed_page": "29",
+      "text": "29",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 34,
+      "printed_page": "30",
+      "text": "30\nCHAPTER 7 TREES, ENSEMBLES AND SUPPORT VECTOR MACHINES",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 35,
+      "printed_page": "31",
+      "text": "7.3 SUPPORT VECTOR MACHINES\n31",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 36,
+      "printed_page": "32",
+      "text": "32\nCHAPTER 7 TREES, ENSEMBLES AND SUPPORT VECTOR MACHINES",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 37,
+      "printed_page": "33",
+      "text": "7.3 SUPPORT VECTOR MACHINES\n33",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 38,
+      "printed_page": "34",
+      "text": "34",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 39,
+      "printed_page": "35",
+      "text": "8.2 ACTIVATION FUNCTIONS\n35",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 40,
+      "printed_page": "36",
+      "text": "36\nCHAPTER 8 NEURAL NETWORKS",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 41,
+      "printed_page": "37",
+      "text": "8.5 SPECIALISED ARCHITECTURES\n37",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 42,
+      "printed_page": "38",
+      "text": "38\nCHAPTER 8 NEURAL NETWORKS",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 43,
+      "printed_page": "39",
+      "text": "39",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 44,
+      "printed_page": "40",
+      "text": "40\nCHAPTER 9 UNSUPERVISED LEARNING",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 45,
+      "printed_page": "41",
+      "text": "9.3 DIMENSIONALITY REDUCTION\n41",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 46,
+      "printed_page": "42",
+      "text": "42\nCHAPTER 9 UNSUPERVISED LEARNING",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 47,
+      "printed_page": "43",
+      "text": "43",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    },
+    {
+      "pdf_page": 48,
+      "printed_page": "44",
+      "text": "44\nCHAPTER A PRACTICAL GUIDE AND FURTHER READING",
+      "status": "PASS",
+      "reason": "Running header/folio only"
+    }
+  ],
+  "source_superscript_evidence": [
+    {
+      "pdf_page": 6,
+      "text": "Area (m2)",
+      "superscript_spans": [
+        "2"
+      ]
+    },
+    {
+      "pdf_page": 16,
+      "text": "years. A 100 m2 house aged 20 years is therefore predicted at 40 + 210 −30 = 220 thousand",
+      "superscript_spans": [
+        "2",
+        " "
+      ]
+    },
+    {
+      "pdf_page": 19,
+      "text": "Coefficient of determination. The coefficient of determination, written R2, is the fraction of the",
+      "superscript_spans": [
+        "2"
+      ]
+    },
+    {
+      "pdf_page": 19,
+      "text": "3.1 Using the house-price model above, predict the price of a 70 m2 house aged 5 years.",
+      "superscript_spans": [
+        "2",
+        " "
+      ]
+    },
+    {
+      "pdf_page": 19,
+      "text": "3.2 A model has R2 of 0.99 on training data and 0.41 on validation data. Diagnose the",
+      "superscript_spans": [
+        "2",
+        " "
+      ]
+    }
+  ],
+  "structured_records": [
+    {
+      "kind": "table",
+      "label": "Table 1.2.1",
+      "pdf_page": 6,
+      "status": "FAIL",
+      "cells_checked": 36,
+      "cell_mismatches": [
+        {
+          "row": 0,
+          "column": 2,
+          "actual": "Area (m2)",
+          "expected": "Area (m²)"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "label": "Table 1.3.1",
+      "pdf_page": 7,
+      "status": "PASS",
+      "cells_checked": 20,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "table",
+      "label": "Table 2.3.1",
+      "pdf_page": 13,
+      "status": "PASS",
+      "cells_checked": 24,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "table",
+      "label": "Table 3.5.1",
+      "pdf_page": 18,
+      "status": "PASS",
+      "cells_checked": 24,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "table",
+      "label": "Table 4.4.1",
+      "pdf_page": 22,
+      "status": "PASS",
+      "cells_checked": 21,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "table",
+      "label": "Table 5.3.1",
+      "pdf_page": 25,
+      "status": "PASS",
+      "cells_checked": 9,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "table",
+      "label": "Table 5.3.2",
+      "pdf_page": 26,
+      "status": "PASS",
+      "cells_checked": 18,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "table",
+      "label": "Table 5.5.1",
+      "pdf_page": 28,
+      "status": "PASS",
+      "cells_checked": 16,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "table",
+      "label": "Table 6.1.1",
+      "pdf_page": 30,
+      "status": "PASS",
+      "cells_checked": 15,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "table",
+      "label": "Table 6.2.1",
+      "pdf_page": 31,
+      "status": "PASS",
+      "cells_checked": 21,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "table",
+      "label": "Table 7.2.1",
+      "pdf_page": 35,
+      "status": "PASS",
+      "cells_checked": 18,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "table",
+      "label": "Table 7.3.1",
+      "pdf_page": 36,
+      "status": "PASS",
+      "cells_checked": 12,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "table",
+      "label": "Table 8.2.1",
+      "pdf_page": 40,
+      "status": "PASS",
+      "cells_checked": 18,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "table",
+      "label": "Table 9.3.1",
+      "pdf_page": 46,
+      "status": "PASS",
+      "cells_checked": 24,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "table",
+      "label": "Table A.1.1",
+      "pdf_page": 47,
+      "status": "PASS",
+      "cells_checked": 45,
+      "cell_mismatches": []
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 1.5.1",
+      "pdf_page": 8,
+      "status": "PASS",
+      "visually_checked": [
+        "new data",
+        "Final test",
+        "validation set",
+        "Tune → train"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 2.2.1",
+      "pdf_page": 12,
+      "status": "PASS",
+      "visually_checked": [
+        "μ = 0, σ = 1",
+        "μ = 0, σ = 2",
+        "μ = 2, σ = 0.7",
+        "ρ = 0.7",
+        "x₂ ticks"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 2.3.1",
+      "pdf_page": 13,
+      "status": "PASS",
+      "visually_checked": [
+        "η = 0.1",
+        "η = 0.6",
+        "(0, 0)",
+        "zigzag",
+        "w₁",
+        "w₂"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 3.2.1",
+      "pdf_page": 16,
+      "status": "PASS",
+      "visually_checked": [
+        "ŷ = 1.91x + 3.43",
+        "30",
+        "Target y",
+        "Feature x",
+        "residuals"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 3.3.1",
+      "pdf_page": 17,
+      "status": "PASS",
+      "visually_checked": [
+        "Degree 1",
+        "Degree 3",
+        "Degree 12",
+        "Dashed gray",
+        "0.0, 0.5, 1.0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 3.4.1",
+      "pdf_page": 18,
+      "status": "NEEDS MANUAL REVIEW",
+      "visually_checked": [
+        "Bias²",
+        "Variance",
+        "Expected test error",
+        "Irreducible noise",
+        "sweet spot"
+      ],
+      "unresolved": "Sweet-spot x coordinate is unlabelled and its annotation overlaps the legend."
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 4.1.1",
+      "pdf_page": 21,
+      "status": "PASS",
+      "visually_checked": [
+        "σ(z)",
+        "e⁻ᶻ",
+        "0.5 at z = 0",
+        "x₁ and x₂",
+        "0.90"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 5.2.1",
+      "pdf_page": 25,
+      "status": "PASS",
+      "visually_checked": [
+        "training fold",
+        "validation fold",
+        "Round 1–5",
+        "average of the five scores"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 5.3.1",
+      "pdf_page": 27,
+      "status": "PASS",
+      "visually_checked": [
+        "AUC=0.86",
+        "AUC=0.95",
+        "k=15",
+        "False positive rate",
+        "true positive rate",
+        "Random guess"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 5.5.1",
+      "pdf_page": 27,
+      "status": "NEEDS MANUAL REVIEW",
+      "visually_checked": [
+        "early stop",
+        "Training loss",
+        "Validation loss",
+        "Epoch ticks",
+        "before the epoch-80 tick"
+      ],
+      "unresolved": "The dashed line is near epoch 76, but no exact epoch is printed."
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 6.1.1",
+      "pdf_page": 29,
+      "status": "PASS",
+      "visually_checked": [
+        "k = 1",
+        "k = 15",
+        "k = 75",
+        "oversmoothed",
+        "no printed tick"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 7.1.1",
+      "pdf_page": 33,
+      "status": "PASS",
+      "visually_checked": [
+        "Income above 40k: no → Has guarantor: yes → Approve",
+        "Income above 40k: no → Has guarantor: no → Reject",
+        "Income above 40k: yes → Debt ratio above 0.45: yes → Reject",
+        "Income above 40k: yes → Debt ratio above 0.45: no → Approve"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 7.1.2",
+      "pdf_page": 34,
+      "status": "PASS",
+      "visually_checked": [
+        "Entropy (bits)",
+        "Gini ×2",
+        "Misclassification",
+        "p = 0.5"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 7.3.1",
+      "pdf_page": 36,
+      "status": "PASS",
+      "visually_checked": [
+        "Maximum-margin hyperplane",
+        "RBF kernel boundary",
+        "three circled support vectors",
+        "x₁",
+        "x₂"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 8.1.1",
+      "pdf_page": 39,
+      "status": "PASS",
+      "visually_checked": [
+        "Input (3) → Hidden 1 (4) → Hidden 2 (4) → Output (2)",
+        "46 parameters"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 8.2.1",
+      "pdf_page": 39,
+      "status": "NEEDS MANUAL REVIEW",
+      "visually_checked": [
+        "Sigmoid",
+        "tanh",
+        "ReLU",
+        "Leaky ReLU",
+        "shallow slope",
+        "z ticks −4"
+      ],
+      "unresolved": "The exact negative slope of Leaky ReLU is unlabelled."
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 9.1.1",
+      "pdf_page": 43,
+      "status": "PASS",
+      "visually_checked": [
+        "After 1 iteration",
+        "After 2 iterations",
+        "After 10 iterations",
+        "Black crosses"
+      ],
+      "unresolved": ""
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 9.3.1",
+      "pdf_page": 45,
+      "status": "NEEDS MANUAL REVIEW",
+      "visually_checked": [
+        "PC1",
+        "PC2",
+        "8×8",
+        "Cumulative",
+        "Individual",
+        "0.9",
+        "20 components",
+        "64"
+      ],
+      "unresolved": "The 90% crossing is approximate and individual bar heights are unlabelled."
+    },
+    {
+      "kind": "numbered formula",
+      "label": "2.2.1",
+      "pdf_page": 11,
+      "status": "PASS",
+      "verified_expression": "P(hypothesis | evidence) = (P(evidence | hypothesis) × P(hypothesis)) / P(evidence)"
+    },
+    {
+      "kind": "numbered formula",
+      "label": "2.3.1",
+      "pdf_page": 13,
+      "status": "PASS",
+      "verified_expression": "new weights = old weights − learning rate × gradient"
+    },
+    {
+      "kind": "numbered formula",
+      "label": "3.1.1",
+      "pdf_page": 15,
+      "status": "PASS",
+      "verified_expression": "predicted value = intercept + weight × feature"
+    },
+    {
+      "kind": "numbered formula",
+      "label": "4.1.1",
+      "pdf_page": 20,
+      "status": "PASS",
+      "verified_expression": "sigmoid(z) = 1 / (1 + e^(−z))"
+    },
+    {
+      "kind": "prose relation",
+      "label": "Dot product",
+      "pdf_page": 10,
+      "status": "PASS",
+      "verified_expression": "x · y = Σᵢ xᵢyᵢ"
+    },
+    {
+      "kind": "prose relation",
+      "label": "RMSE and MAE",
+      "pdf_page": 18,
+      "status": "PASS",
+      "verified_expression": "RMSE = √MSE; MAE = mean(|residual|)"
+    },
+    {
+      "kind": "prose relation",
+      "label": "Odds and log-odds",
+      "pdf_page": 20,
+      "status": "PASS",
+      "verified_expression": "odds = p / (1 − p); log-odds = ln(odds)"
+    },
+    {
+      "kind": "worked example",
+      "label": "A medical test",
+      "pdf_page": 11,
+      "status": "PASS",
+      "source_values_checked": [
+        "1%",
+        "95%",
+        "5%",
+        "10 000",
+        "100",
+        "95",
+        "9 900",
+        "495",
+        "590",
+        "16%"
+      ],
+      "issue": ""
+    },
+    {
+      "kind": "worked example",
+      "label": "Reading a fitted model",
+      "pdf_page": 16,
+      "status": "FAIL",
+      "source_values_checked": [
+        "40",
+        "2.1",
+        "−1.5",
+        "100 m2",
+        "20 years",
+        "40 + 210 −30 = 220",
+        "235",
+        "+15"
+      ],
+      "issue": "Worked prose renders 100 m² as 100 m2; added formula and unit field are correct."
+    },
+    {
+      "kind": "worked example",
+      "label": "Interpreting a credit model",
+      "pdf_page": 21,
+      "status": "PASS",
+      "source_values_checked": [
+        "0.4",
+        "log-odds",
+        "1.5",
+        "−0.7",
+        "halve"
+      ],
+      "issue": ""
+    },
+    {
+      "kind": "worked example",
+      "label": "From scores to probabilities",
+      "pdf_page": 22,
+      "status": "PASS",
+      "source_values_checked": [
+        "2.0",
+        "1.0",
+        "0.1",
+        "66%",
+        "24%",
+        "10%",
+        "“cat”"
+      ],
+      "issue": ""
+    },
+    {
+      "kind": "worked example",
+      "label": "Why accuracy can mislead",
+      "pdf_page": 26,
+      "status": "PASS",
+      "source_values_checked": [
+        "10 000",
+        "100",
+        "120",
+        "80",
+        "99.4%",
+        "67%",
+        "80%",
+        "73%",
+        "99.0%",
+        "0%"
+      ],
+      "issue": ""
+    },
+    {
+      "kind": "worked example",
+      "label": "Classifying a new customer",
+      "pdf_page": 30,
+      "status": "PASS",
+      "source_values_checked": [
+        "four repaid and one defaulted",
+        "k = 5",
+        "likely to repay",
+        "80%"
+      ],
+      "issue": ""
+    },
+    {
+      "kind": "worked example",
+      "label": "Filtering a message",
+      "pdf_page": 31,
+      "status": "PASS",
+      "source_values_checked": [
+        "40%",
+        "“offer”",
+        "“meeting”",
+        "four times",
+        "80%"
+      ],
+      "issue": ""
+    },
+    {
+      "kind": "worked example",
+      "label": "One training step in words",
+      "pdf_page": 40,
+      "status": "PASS",
+      "source_values_checked": [
+        "$250 000",
+        "$230 000",
+        "$20 000",
+        "shrink slightly"
+      ],
+      "issue": ""
+    },
+    {
+      "kind": "worked example",
+      "label": "Segmenting customers",
+      "pdf_page": 44,
+      "status": "PASS",
+      "source_values_checked": [
+        "three clusters",
+        "frequent high spenders",
+        "occasional high spenders",
+        "frequent low spenders"
+      ],
+      "issue": ""
+    },
+    {
+      "kind": "worked example",
+      "label": "Compressing images",
+      "pdf_page": 45,
+      "status": "PASS",
+      "source_values_checked": [
+        "64",
+        "20",
+        "90%",
+        "two-thirds"
+      ],
+      "issue": ""
+    }
+  ],
+  "text_records": [
+    {
+      "record_id": "record-f6743140357196086ba1c8a8ed3d3bf68fb1888d8562a6fe7cee985c604dbc91",
+      "pdf_page": 1,
+      "section": "Cover",
+      "segment_ids": [
+        "segment-c2841f50bee2873790fd100db326e8916af7a6b0f4d7bf0b65867607a99b2bb0"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+      "pdf_page": 2,
+      "section": "Preface",
+      "segment_ids": [
+        "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+        "segment-bde37498f47e45a3374815f28d99df7a5d81df3116039d236a20eade056e9ada"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+      "pdf_page": 3,
+      "section": "Contents",
+      "segment_ids": [
+        "segment-14445101f31a98446300c747816fe19754958537bcc75b72d81233e68536c55d",
+        "segment-3b5fe0477ac80e018b2dad474c40031d69b3d2a6f5cd58e5e8f6d1fd597cfa4e",
+        "segment-103fbdc77601761685f44c0b8c3067ccbb530cb50ea9bb3eeb1790c659146f9c"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-f440b50a0d5fa06cee347e63db88fda8fcffdc1c37aa7b2db578ad08c92de928",
+      "pdf_page": 3,
+      "section": "Contents",
+      "segment_ids": [
+        "segment-abcafde2530aeef636d66ac74dbe5343d43642691f71f736b8496feb03d121dc",
+        "segment-e339b587a249438b6c7540ae54e8f95d27a5821455ff4cc3b7cddf4db90f5816",
+        "segment-21e77367605505ebf9174f83e60ded38fe1994518e899c6cb797871bf563c4e6"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-b48a8492eb651d071d63f8caff840080d546b64b281529d313e5bfd78f752820",
+      "pdf_page": 3,
+      "section": "Contents",
+      "segment_ids": [
+        "segment-2fea49323944a8038d8b706363f361839be3b50970a4d6abe8fe2737dc366fb1",
+        "segment-1b63394856519e2d1852470be545c373d85b78d3393c0ced7d52c154b0112246"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-fcb194ebaf13453469e73ddd84adf6aa6c90c7ca46f37667d49ff6d2d31e12ea",
+      "pdf_page": 3,
+      "section": "Contents",
+      "segment_ids": [
+        "segment-a564ee97bb3de95955b0fca4aa328f997f4853b6afdd9d93c451351b4d138a37"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-0346cf7b5bd026c9d61748d9c15b2404a0cfdd1f246da0b14102b87ac3ca67fd",
+      "pdf_page": 4,
+      "section": "Contents",
+      "segment_ids": [
+        "segment-95e031fad63f8082196e4ebfa270f0ef345d3ac1ad0a70a7721ce852792db12a",
+        "segment-23fade0454a4db473754e96798e49b9e94545a6fd08db6db752dbb374367d707",
+        "segment-1959456318080e3792c61ee7ce3062e7e34a9b92aab684529696a17a0d08ea73"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-aca9ed536c899dff1085d39ae7d3646bddd4f1dbf3b240fe7dd7aaa95ce80dc5",
+      "pdf_page": 4,
+      "section": "Contents",
+      "segment_ids": [
+        "segment-89fee61d9506b1b4034117802cdc2685ea94e0c4cf4c45d7265cec1353883aa6"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+      "pdf_page": 5,
+      "section": "Chapter 1",
+      "segment_ids": [
+        "segment-d3ada249853d43197fb7f582a4c0a3309b5ce25d1eb5d694e439d3d76571f414"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+      "pdf_page": 5,
+      "section": "1.1 Defining Machine Learning",
+      "segment_ids": [
+        "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-f5cb8de2909623dbc1f37d9033f22d0d8b6bb8503080fcd8e37f9b7c1110c599",
+      "pdf_page": 5,
+      "section": "1.2 Data, Features and Targets",
+      "segment_ids": [
+        "segment-99386352c73892ea9333f3bbd56c83666b827997426fc7bbaf1053cf0c2c6a2a"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-cbf37ac68e57883155f4cce2f3225f06a8cbb5ed42e40d2c9931be68b4f9e0f0",
+      "pdf_page": 6,
+      "section": "1.2 Data, Features and Targets",
+      "segment_ids": [
+        "segment-36aeaeb9ebe7965b40120d8f386cac4422a9f333f75767ee677d89ccdb6cca61"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-d8db500325f24be62ff74729797c0622030d301da0ff40c6a731da99bea6b927",
+      "pdf_page": 6,
+      "section": "1.3 Types of Learning",
+      "segment_ids": [
+        "segment-3c4c49a48ae8ebb57f90532a2c9e05c296d8faef5cb4c9bd1144ee37ae88708c",
+        "segment-0994baf80a1f9675e1694d39c0e580a5104bf11b2a5319e8fce0113a8752618d"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-4a3d4e7a9dd843859ce6aed6d4a6e9d54596913b2bb82615b2e6a86c100aae6d",
+      "pdf_page": 7,
+      "section": "1.3 Types of Learning",
+      "segment_ids": [
+        "segment-3ad2e1bf85a3a5c76c99eede426e6afcf36670cc602ca69f4b2fd00ed4aaa00d"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+      "pdf_page": 7,
+      "section": "1.4 Learning and Generalisation",
+      "segment_ids": [
+        "segment-6414331fc57efeb51203cbb6b594aa007cc28625adadf4d93e24edd41254299f",
+        "segment-66ef5936ec66f0e8f4b28eba48e9029696d6bfd7858b9a01445656ce3bf5d076"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+      "pdf_page": 7,
+      "section": "1.5 The Machine Learning Workflow",
+      "segment_ids": [
+        "segment-e2890aed9b8172ee7364c6cbfa575dd8c5cc06737c5829e8b77358e51b6d3c7d"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-9684d7562df57bfe14b39802fba845eb9d33241d04f521aa60a6d92ee23abb85",
+      "pdf_page": 8,
+      "section": "1.5 The Machine Learning Workflow",
+      "segment_ids": [
+        "segment-e316fce4a0d96697f7cb8ffdd72437ce87f0d5a7e66001abd7829de2d67798e6"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-1b49d0e9b0df71654e669fd6226a01387cb019e1c7139832244bb211c0c88518",
+      "pdf_page": 8,
+      "section": "1.5 The Machine Learning Workflow",
+      "segment_ids": [
+        "segment-5a74f406f8b29ae316518fa1c51881543d64f6a65ff09c4502ff22e7fb829ba6"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+      "pdf_page": 8,
+      "section": "1.6 Parameters and Hyperparameters",
+      "segment_ids": [
+        "segment-b8ac900a6f60c149e1ca8ec5a799c12a36de669d398624a09f01c5261c16d287"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-3e41ef02e783b1e0a76aebb081dd0a192a46cccf2e866c22a38ed3d4d06339bb",
+      "pdf_page": 9,
+      "section": "1.6 Parameters and Hyperparameters",
+      "segment_ids": [
+        "segment-e06e223c343ed346db6eb19e5d6d38ad0917b784103fafd22333541d3895f7c0"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-55a919cab1f1059be2568f8beffb6a70887665a4f83260c903a5c5cac0503e70",
+      "pdf_page": 10,
+      "section": "Chapter 2",
+      "segment_ids": [
+        "segment-b1c340d22ab49c8f6f5545c741b9905ff3ca7ca76082e8414c2bacfa5a7cef25"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-2e87b9de0fa0cb77f9708475f67099847eaba50afd6b0eb42abb349df2682871",
+      "pdf_page": 10,
+      "section": "2.1 Representing Data",
+      "segment_ids": [
+        "segment-78bc002d1e42a6ef4d48fb59d05473bc335ce73d26c6d4c4b806aabf44da5e6a"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-d47d9e23127a1d57272e194835ca4f97de745b41303d15ce03cd00edb53cf707",
+      "pdf_page": 10,
+      "section": "2.1 Representing Data",
+      "segment_ids": [
+        "segment-7cc13d0fbc9451e5605c59aad6cccac9bf0aedf48d66da444814f03247acd0fc"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-aac9a46cd2ffaea9fc5d5d8007bd609ec924fad553f89d18b64137c4b5ad8bce",
+      "pdf_page": 11,
+      "section": "2.2 Probability and Uncertainty",
+      "segment_ids": [
+        "segment-67495b3d23df0937e897d8884370e40d19a21d9f6ad3c5269bd1d07fb7aaa18a",
+        "segment-02c1e883ddefb2e8a805bdb5f4dcec2047696ede8f8fa98f4bcb9c69ab29bfd6"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-7a80a1fdcbd58c4525e743d0f7ed321c8975548cff78346adb448231aaa2418f",
+      "pdf_page": 11,
+      "section": "2.2 Probability and Uncertainty",
+      "segment_ids": [
+        "segment-dfcfb7f1b5dd69d495b625c979d27e53d154bb830da8314a719f20e786cad7c0"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-63078b319b0b29358d4a9d091b2294c80ee0f1790fafd12ddfb992b944cfda9e",
+      "pdf_page": 12,
+      "section": "2.2 Probability and Uncertainty",
+      "segment_ids": [
+        "segment-cc6afdd777bcb62f1bf0644063c38f399d63381ce816329178afe896054318b7"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-075c982f9ca5d3378e0776ece8cd32c259bb74d2bcb67a92a454124b09d71eea",
+      "pdf_page": 12,
+      "section": "2.2 Probability and Uncertainty",
+      "segment_ids": [
+        "segment-088a5cbc22456baf4c7873c20841eff4ec85791171c7f35086d064e008fdacd8"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-aaa75e9cf4dee96a738790ab221b8a90c9bea908ab18d08a46f488cb267dc668",
+      "pdf_page": 12,
+      "section": "2.3 Optimisation",
+      "segment_ids": [
+        "segment-c2f3cc83fee186e783b13ff38ca9324200d661dc9342c8d222be502a764715c8"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-4ee73c9f699bb881d8616cebc09e3a7c06a6272d7ca2731ce7c1210da23c46e3",
+      "pdf_page": 13,
+      "section": "2.3 Optimisation",
+      "segment_ids": [
+        "segment-d406d361c37ba9f109ab06377ccd45de090e21cb113ce2b9cae97c2d22ea00c1"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0",
+      "pdf_page": 13,
+      "section": "2.3 Optimisation",
+      "segment_ids": [
+        "segment-3562cbded7b32c4e8857c4cf0002d63130b33e6633e8022516da9d417fbe000d"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-5c8ddd0f2d890193ffeb97b7b3fd1bf4c07584289f13fdc7ef39d3ad3eca3915",
+      "pdf_page": 13,
+      "section": "2.3 Optimisation",
+      "segment_ids": [
+        "segment-e7705e70e8efa9c6822f8b3918b73fd185d8817023caea1ffcf34fa97bdc1752"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-81145db8e0a090dff15cc3305defab846df8d0441609b729d9039d7760348373",
+      "pdf_page": 14,
+      "section": "2.3 Optimisation",
+      "segment_ids": [
+        "segment-2e32d0b122a10af33c967508498c88ac23bf48bd07d17281bfbef582a7edfa15"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-f76e644d475ab4832aa4e39a633398a6a53ce7a3022ff1cd4e19e306f43539dd",
+      "pdf_page": 15,
+      "section": "Chapter 3",
+      "segment_ids": [
+        "segment-67e11edfa72d5aaf396101b83355e268d8d694266e6ca1f40092f6ac1e633b83"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-ddfd384a153837ecfcc200965ad4c82cdaa97dd443f97495f9efe4967d30ec51",
+      "pdf_page": 15,
+      "section": "3.1 The Linear Model",
+      "segment_ids": [
+        "segment-476e7a97029e46b1cfb8b4e9b5733180cc86f668d5e20279b2a09a9e2674b5fc"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-6c9ef00d714dfc8ad95f90b37fb76640f352760a7fdc8f2ac32ed0945a5cc16c",
+      "pdf_page": 15,
+      "section": "3.1 The Linear Model",
+      "segment_ids": [
+        "segment-aa439277ea90d32393c368befd20f174cacaf143b2b8ab3b71e43a4583b61a80"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-bab4838ad4153abc8cadac6080a6be2d41f16525ee12ceb018c17a02e29ff751",
+      "pdf_page": 15,
+      "section": "3.2 Fitting by Least Squares",
+      "segment_ids": [
+        "segment-c5d0ddc4d01602ddbf79492c96064b34574ba2279171037626d23ef9cfea6cf5"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-9d2a5725501cf56496134e42af67fc9e0d2a27a3505ca6d36a3713a808ce921b",
+      "pdf_page": 16,
+      "section": "3.2 Fitting by Least Squares",
+      "segment_ids": [
+        "segment-7b73e2befc6c89fb37ab00efabb77fcc424d7109a67c0f05127ff1503cabc6f3"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+      "pdf_page": 16,
+      "section": "3.3 Flexibility, Underfitting and Overfitting",
+      "segment_ids": [
+        "segment-c30024a3e4158d7ecf97a43eeff1367448c5044de141c5be8400140bbd175b32"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-49cdb34355c29d9b8c97092b5ff1edba98617b6aebe50738a2338f4d5fee934d",
+      "pdf_page": 17,
+      "section": "3.3 Flexibility, Underfitting and Overfitting",
+      "segment_ids": [
+        "segment-116efb9c6104f7606dd23fdfd5bce59ab25811c8679ce2f12e982c832dcd1a26"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-0cb2ccaef5145f0c3545f28180a9c3ccfabc9bc589b21b3b4ba0c584b9235d84",
+      "pdf_page": 17,
+      "section": "3.4 The Bias–Variance Trade-off",
+      "segment_ids": [
+        "segment-df5d36ee042674e1348e4a1ede948a3d2b31d32eecf552f5816d975bf7abb1bf"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+      "pdf_page": 17,
+      "section": "3.5 Regularisation",
+      "segment_ids": [
+        "segment-35e3b11023b094685e0b4086949e3e10f8da3d2eda6eb38ba4af995c3426993c"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+      "pdf_page": 18,
+      "section": "3.5 Regularisation",
+      "segment_ids": [
+        "segment-12bb0f4afd2f0ff7b471f394b475477387c6d04144775ad74a4dc70696603d55"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-429f010be3f79733a5a758d920c9e669173c6b3a74ed9c27ec11e794a0e37535",
+      "pdf_page": 18,
+      "section": "3.5 Regularisation",
+      "segment_ids": [
+        "segment-88846ab2f598727901d43769d63e304370cd3fb3edfe5d34a2f8963649845748"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-45f1d592faa684ad737cb10880edd9a0c9c2f76db078124b0beaefde6011e394",
+      "pdf_page": 18,
+      "section": "3.6 Measuring Regression Quality",
+      "segment_ids": [
+        "segment-de062a9d2b3a3e23a50e38f3924c1a6188d7aeffc9852d93205a0db843155c5c"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-57e08175ede4a64c99299422222780e1e632126012cbafb0f79a3228199b8e59",
+      "pdf_page": 19,
+      "section": "3.6 Measuring Regression Quality",
+      "segment_ids": [
+        "segment-511e19f64d1eec02bb0080f20b2b3be93f2712b709b5171850f43a81d504fb96"
+      ],
+      "status": "FAIL",
+      "typography": [
+        {
+          "actual": "R2",
+          "expected": "R²",
+          "prose_prefix": "Coefficient of determination."
+        },
+        {
+          "actual": "70 m2",
+          "expected": "70 m²",
+          "prose_prefix": "3.1 Using the house-price"
+        },
+        {
+          "actual": "R2",
+          "expected": "R²",
+          "prose_prefix": "3.2 A model has"
+        }
+      ]
+    },
+    {
+      "record_id": "record-3f5aa484cbfb507e0d3dd5443924ad72f3e90dfe2ca872df401ba8a62e8993d6",
+      "pdf_page": 20,
+      "section": "Chapter 4",
+      "segment_ids": [
+        "segment-f398d5d74176516503ca11237b81456432238c4ff7a472ac04807f49a1bf7dcb"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-654fb7673ebdcb7f6e9687384c6b2737adc71aa9db9d32af668c5ecae5560329",
+      "pdf_page": 20,
+      "section": "4.1 Logistic Regression",
+      "segment_ids": [
+        "segment-623b6570441766387beb7e7703ac9cfe26f17106bf000628c31c2500c0d36972"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-e84221fb62ce99d8f044c5d0930607f149765b1bcc6a4178c82ef1442615b473",
+      "pdf_page": 20,
+      "section": "4.1 Logistic Regression",
+      "segment_ids": [
+        "segment-2e14b327e00762a4ea4b9dd549afcc5924cb08f6f68f385b7725fbefcfe49ab9"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-beab127df3e49804b6d47b75aa1fd6455bccd40d92785a5a7ebd036049225662",
+      "pdf_page": 21,
+      "section": "4.2 Training a Classifier",
+      "segment_ids": [
+        "segment-587e0a90b362a7430aef71fe0f62b9c8b5799df8a2fbbd85cd395342adc5ce12"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-ddbe58e2aab2f852295ba385806c16921fa9cdea42bd1d1845b2a96267bfb4f1",
+      "pdf_page": 21,
+      "section": "4.3 More Than Two Classes",
+      "segment_ids": [
+        "segment-7a87a9889d147751defbb84f52672428b487f0236b0a5c2c2e4d78ce5b6b25a9"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-c5764760bb1bac2eecdb222de8d8f174d817501dd803b091ffdc7df2a86d5d51",
+      "pdf_page": 22,
+      "section": "4.3 More Than Two Classes",
+      "segment_ids": [
+        "segment-111f7826ab49fc7a4d07fb18c8524de6ae97910401c25e76add2b726063e5a8b"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-da787f31e8b5c80514a614abe3f5d4e33a71f89e227ee8f95851b46c97985aaa",
+      "pdf_page": 22,
+      "section": "4.4 Generative and Discriminative Approaches",
+      "segment_ids": [
+        "segment-88e62a2bdcb3a555431f2db9dbd81a62c922249a88f9645927f43d66ff3bc351"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-433b52dd15cd230c226e5cca307813cddcd1a20f17ac1688a39c9fdddf81d431",
+      "pdf_page": 22,
+      "section": "4.4 Generative and Discriminative Approaches",
+      "segment_ids": [
+        "segment-d8344a85eab415dc1cdf232dcae14d9f08e75845057a42597cc1e09b24cfa3c2"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-63b88c64d84a5cce52ae5211f6d6f0802d3698a197777a2b3188574ef4231cd4",
+      "pdf_page": 23,
+      "section": "4.4 Generative and Discriminative Approaches",
+      "segment_ids": [
+        "segment-8fad0c9c1542dee7612904b418157eb8eeaddf6bced0c193ae4905ebdc6a19ed"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-4b936c1b743557e6558ddab6c15b0b58e39546242bb5323f2325eff802e33dc5",
+      "pdf_page": 24,
+      "section": "Chapter 5",
+      "segment_ids": [
+        "segment-f1ea0853c407b56634de359626bd9c067cdb30e50939a58df26cbdd6b5e54936"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+      "pdf_page": 24,
+      "section": "5.1 Splitting the Data",
+      "segment_ids": [
+        "segment-c4bb69072107c27d04e2b966c536a9a3e7c8395206a2923ae40bfa3b8ecc04e5",
+        "segment-59a3489015894879b62a2d0598d25388cc0b3d58c23200aa1e8abe898b9417bc"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-c60716d6b24e60f8e7940a16d9a4401bb4a278e92d2e0602792644534bb48091",
+      "pdf_page": 24,
+      "section": "5.2 Cross-Validation",
+      "segment_ids": [
+        "segment-a889db7b102cd9b2dbdf6644c80cf8e25f1e9de9c7692556d24e6d65e6c17ace"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-947726661996dc82efdaad8af55a55e9b21cb6a6f6407436fb6fbbab8ff7a839",
+      "pdf_page": 25,
+      "section": "5.2 Cross-Validation",
+      "segment_ids": [
+        "segment-ec11d34b1764f263e7be98bd296a25d3b3e2b4e5e6ba4130fde74a559a003d2b"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-cc02cbc7c2b9f6f90793fb3421f9e005a1c7903e058b3efac554c9a53ab5caf6",
+      "pdf_page": 25,
+      "section": "5.3 Measuring Classification Performance",
+      "segment_ids": [
+        "segment-bd30522f3d4d63f02d48bac468b47916be15ebf428c4060ec34c0349270123e9"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-6951e8eb8aa19dcbe71302986696b375bde2e20afb6ce2208a3571ac72f57bde",
+      "pdf_page": 25,
+      "section": "5.3 Measuring Classification Performance",
+      "segment_ids": [
+        "segment-76c948fbb642e21cb516046cbb144fc56e66edc70c3992733898a8ccea975046"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-62b9ee1b694cb7b3353ad4c5d7500d2d24eb53ada4c22bbd68f0e0262075519e",
+      "pdf_page": 26,
+      "section": "5.3 Measuring Classification Performance",
+      "segment_ids": [
+        "segment-e460b1d9bddaa34899a73890f6ccd6e7c215f918bcfccacb4dff76d1d6f889e5"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+      "pdf_page": 26,
+      "section": "5.3 Measuring Classification Performance",
+      "segment_ids": [
+        "segment-d14292c0d75d5fce2ac8721ad8fc312353df23cefd3b55ad445ed42f594cd20d"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-51570057150f004c7f5e0fc65c2f76b785e0ecc5304f2bbd8dad759eabc84ea6",
+      "pdf_page": 26,
+      "section": "5.4 Choosing Hyperparameters",
+      "segment_ids": [
+        "segment-ca06814d4a349862b2fae4d4b2942942ce91115ce23472f83dcd98c77538a68c"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-2838f458031a177faca034e6322c465fbcd31d88400e1a36f149e3a607f9386c",
+      "pdf_page": 27,
+      "section": "5.4 Choosing Hyperparameters",
+      "segment_ids": [
+        "segment-33ce3aee4f65ca1b0c10132d53d50ebefef9ef390ff0bff701ed412b9023acad"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-47edd9cfb563db616052f2ac126525a9bebbc04c17ab8e2c028d49c76d45697e",
+      "pdf_page": 27,
+      "section": "5.5 Diagnosing Problems",
+      "segment_ids": [
+        "segment-27bcff511e71e3531c7796bab587129da24778534d5b8879c74f5eef185ed174"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-5e496585fbb011ce5ab47aaffe8fe045c09e55a1ae596022e5164d666b0d8610",
+      "pdf_page": 28,
+      "section": "5.5 Diagnosing Problems",
+      "segment_ids": [
+        "segment-dca8e060bed96e0bb71666df3c2f89c4795dfa6abe3a3da416ea8ba3dfa763e0"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-bce795b9cc6bd8d7b3c5d89ab7c33ef982a08c0632d2c139ca8975b99629f91c",
+      "pdf_page": 29,
+      "section": "Chapter 6",
+      "segment_ids": [
+        "segment-e16c57824d4705c1f4f8033d3f9b84891592176810be8e756246d9b6ec8c05dd"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-67ab1f22cf8c4a9865cfa44680f3c4be1b9880803f696527fb91fe9c71a63d34",
+      "pdf_page": 29,
+      "section": "6.1 k-Nearest Neighbours",
+      "segment_ids": [
+        "segment-b7ece7c4e517f3c773875bf71d96777e3a1ba43a91dc0d6832c56b4bf1947a17"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-82024f112855f1661d4a88b5556934a214ba4fe928740aff09b38494c4d06707",
+      "pdf_page": 30,
+      "section": "6.1 k-Nearest Neighbours",
+      "segment_ids": [
+        "segment-b5ec8157a68ea408bbbfbc1252a2216378ad7d7deb03ce3ccb4a9f69c1d443c0"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-56eee786f26c8e21668f552ac54874803703897d2b3b8b15d4ac15eecbb46997",
+      "pdf_page": 30,
+      "section": "6.1 k-Nearest Neighbours",
+      "segment_ids": [
+        "segment-2a8e6f32a49ec0ce6c22e678672e0eccfbf7320dc1fb60a5d10d5f54345a7cfc"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-620d7e4ef933348c2862d0cff84eddc5a24e84f2621603ceafaf6a25f45d2b24",
+      "pdf_page": 30,
+      "section": "6.1 k-Nearest Neighbours",
+      "segment_ids": [
+        "segment-7b38a8033ac56edeb15f0f81179450225fde9dae3f8340ea3429719739372e1c"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-9d120c3903de3a5bf33a3e0bb175e13d8cdc5ac166e7eaeb7a6bf10fd2a9e877",
+      "pdf_page": 30,
+      "section": "6.2 Naïve Bayes",
+      "segment_ids": [
+        "segment-84b4c16c3efab48070aad1833f8042ce23767eaaece28947405cb2265b1d52cb"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+      "pdf_page": 31,
+      "section": "6.2 Naïve Bayes",
+      "segment_ids": [
+        "segment-005d77aa15a6ef406e1778ebb9803f57753e760b0b5ebf35027ba8b5a2027e90"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-bf08e1184663da8fed4079b2accd8048cc3298519d580906ef3b81c257464383",
+      "pdf_page": 31,
+      "section": "6.2 Naïve Bayes",
+      "segment_ids": [
+        "segment-a56c01a319efd9746641c90ea08948025885340e1a015497b395fd1b3c982a63"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-b3cb0f541f6a56a336f3acce2f26e120ef2d9e8405ecef4622ae3ed40a866a9a",
+      "pdf_page": 31,
+      "section": "6.2 Naïve Bayes",
+      "segment_ids": [
+        "segment-cf4a10aa314b2b9965dbbfe3e94e4d5b425ced2e76e32b52c9677c9b4622cef6"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-3e7def23af27c80ebae00d95dbf05d14268dfe783b955d632864a7ddf82ac1e0",
+      "pdf_page": 32,
+      "section": "6.2 Naïve Bayes",
+      "segment_ids": [
+        "segment-c8c02c2b3df4cf0e832d532686a65e39f2915a791b680021cc02c78267a625ba"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-504a24b8a27be1db073d7f7248179d763d095d9fcc1f64b2056725138e0cc19b",
+      "pdf_page": 33,
+      "section": "Chapter 7",
+      "segment_ids": [
+        "segment-c774db35bb1304198e4f7e4edcd6ba9e3b824d5654392707091a7ee2d2268192"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-466d5a8915adafdcd891f50e1e7074f822cf7c4ebe264cd7945e6b50fadf68d8",
+      "pdf_page": 33,
+      "section": "7.1 Decision Trees",
+      "segment_ids": [
+        "segment-6a37cab8d921b00cfe684dde3a88d47c5ba16506c20f712adda476c4b0ffb408"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-825c35148defcac29f3aeaa6ad62427e2615fb006b88124d06ff6a6f3542bb54",
+      "pdf_page": 33,
+      "section": "7.1 Decision Trees",
+      "segment_ids": [
+        "segment-ebd6ed25d3dc35bce8ee5e19aaa48bca38eb67779b905fdf1a0580f039265980"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-2a7948078673a65b371905313fbe003635950e0ff5d5713756a5e0f787cb4b6c",
+      "pdf_page": 34,
+      "section": "7.1 Decision Trees",
+      "segment_ids": [
+        "segment-865cd1ba86dc3b1219b832a687d57ba512853bb1db7b2cae85099f27f3d5bbe3"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-317ff34900f8f6ae4b846657cac39debd06fcd9763a1e9b606f5289dbfdc22b4",
+      "pdf_page": 34,
+      "section": "7.1 Decision Trees",
+      "segment_ids": [
+        "segment-32dd079bf23d6d6c3d011c6633c504c49ddfb62a180cb80b5d1bb13feaaf2166"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-3d5d7bb16790c0672f73468e24a106921ead4e7976b11c3dd6ac9f49fb862dfd",
+      "pdf_page": 34,
+      "section": "7.2 Ensemble Methods",
+      "segment_ids": [
+        "segment-facf31a114ff9078f61684e151885c6fa435e74518ffc8b58d630c846edc0b4d"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-b7c29ab374a53336a4555948045c5bb0665a77f989604bc82a69ad737216cf1b",
+      "pdf_page": 35,
+      "section": "7.2 Ensemble Methods",
+      "segment_ids": [
+        "segment-def9d52a602509f08ce10ba427baf62d7e44682ed3f0cdd0de588d18f37c3ac5"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-df7afb0ba21ce0e5e062a2f19815181323709c67d5e7821d23beab86f7088804",
+      "pdf_page": 35,
+      "section": "7.3 Support Vector Machines",
+      "segment_ids": [
+        "segment-1de3834eb859b83319e45db62c177a5b1746b802eccef427f5e7f22404694b2c"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-b6aec368235f9b91ecdacd0337c3b29a96401e9ccfa150ad5f5e1e81c26d7c4f",
+      "pdf_page": 36,
+      "section": "7.3 Support Vector Machines",
+      "segment_ids": [
+        "segment-04ac944ee41b487e6c6d6b149ad1d2fed9e24ca4989bca77062ff7012ee5eb4b"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-50d48b3bef13b02ba2d020ba13bf518143cd5ba3214e9bee1e1ead8882ebf36a",
+      "pdf_page": 36,
+      "section": "7.3 Support Vector Machines",
+      "segment_ids": [
+        "segment-a68b73850715fb05b571c80edbc7cca8267961427718415190668ba76c9e56e3"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-a777027819ea57acef6249a57b7fc358311fedfc3d925508fde436d0c34371d1",
+      "pdf_page": 37,
+      "section": "7.3 Support Vector Machines",
+      "segment_ids": [
+        "segment-fcccf2543b12890eb04d56017d0f091b3c41480257e00668adf34408540d13d9"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-8fb200387c58c04ecd655972fc3b7998a5f2590e492fda4d3925ad49ed1dbd84",
+      "pdf_page": 38,
+      "section": "Chapter 8",
+      "segment_ids": [
+        "segment-15c58b9a20c0571a4974f6facd3afc51bec6840dd776780eb6593590a6e63c04"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-2178cf37ad316697ebb899f7b3b35d3a4d6362e99e2b290cbceb3ebc2f621de5",
+      "pdf_page": 38,
+      "section": "8.1 From Neurons to Networks",
+      "segment_ids": [
+        "segment-b33d5c1d0dc10dc6ac2fb17038391d8d02356a928a52a4b024fc8a801808c1ec",
+        "segment-60b663f1ac0fba1bb0acd640baefe7810231e5f2a6eb6361bfced2c261a5693c"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-7bebcb67360a05600654db51c66052df611c751e593b2d7b82aa46dc673dd93c",
+      "pdf_page": 39,
+      "section": "8.2 Activation Functions",
+      "segment_ids": [
+        "segment-04e0586c57c31f9aff6272ace982f4cff5c9a6969402f2ff17ef115a7126c944"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-86443f383a53d1015edb1b52dde83b36fb1d7d1ef9c1c4fb2b309684b9d7b4b7",
+      "pdf_page": 40,
+      "section": "8.3 How Networks Learn",
+      "segment_ids": [
+        "segment-a4f816c785df2dd0c1f65d44ad5f200526fb5404af2a1e8e85d047a531f4e48e"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-6544253643d65f99cda70fa789a01e03e663dba01a644a67ed92ab6d428f756f",
+      "pdf_page": 40,
+      "section": "8.4 Training Networks Well",
+      "segment_ids": [
+        "segment-6e0b61d9b81d4ecfe5119cf99ddfbc01a130f25e8840863561306772fcb75203"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-8c3217c13b8750e329e1f5b6b05987d7c01da8475a082ba9f2a055f81ee7562a",
+      "pdf_page": 41,
+      "section": "8.4 Training Networks Well",
+      "segment_ids": [
+        "segment-5c7451e9bcf9ee4c6cae95f0551daff02a723d3a83b6d64795a132a262b35552"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-bd064fa4d28f153f23fc838982e2f4c937dd6186002cf3b73d318075b818f97c",
+      "pdf_page": 41,
+      "section": "8.5 Specialised Architectures",
+      "segment_ids": [
+        "segment-55f3a78c6d95f44e04396dc9d5c5d1e4d3c7be79f06abf6c77da25e31cc0c2ac",
+        "segment-e8f1d21cdf5fcae6772cd2d6f994742b044fbc0c24d55328ef8c241cca739ade"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-d2cfafa0d47c22873445f422ef747a14ad2fde1f5beeb9b608381bfd5abe35eb",
+      "pdf_page": 42,
+      "section": "8.5 Specialised Architectures",
+      "segment_ids": [
+        "segment-c973d01521f97206a4a0bde5adeb2a0032fc41644b1ce8531b15e8a270e5543b"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-1f66bdc4ee84662eb7468b5a38c6754a361d3260846c951deb224a34f1e8e57f",
+      "pdf_page": 43,
+      "section": "Chapter 9",
+      "segment_ids": [
+        "segment-2f9cbcfe889c345848c081f8510cc51e61a62141e7f3f4f7df6cef62daf881a2"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-c017c4ec3681d8673ff5081d5a2c2c718992e3db40bc868fc75bfa18bed29ca0",
+      "pdf_page": 43,
+      "section": "9.1 Clustering",
+      "segment_ids": [
+        "segment-b47c9e4439adeeb2042d3c0c89e99f6a8ee2fdda462eb5e52badbc2d8f46b6b4"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-6a31a9eaef171593424321eb80042109045f7218eb358859eda324e90701991b",
+      "pdf_page": 43,
+      "section": "9.1 Clustering",
+      "segment_ids": [
+        "segment-94716db1ebaf0b4951cd4b8476025e28a3b2bc5217d3f60cc3ad86e20ec3b2b5"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-45e25192309f2543c32d77725c7c53d9e8cf815fe2a28292bf107c89275bf5d9",
+      "pdf_page": 44,
+      "section": "9.1 Clustering",
+      "segment_ids": [
+        "segment-da9be04a9e248463be89e7011d341bf142aaeb901caae9c14740936761bf350b"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-1b715764f46db6de46e5b1b4daf28ff73ba51f3f80824f3212acc0dc107eabf5",
+      "pdf_page": 44,
+      "section": "9.1 Clustering",
+      "segment_ids": [
+        "segment-7d6a5a534c1977de2ec836dbd0567edf742ec32e3829a43623c31203a9935919"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-2a95852a95842aad8162bb23cc32208da2b1d8d67f632c7281044c1b70a3d64e",
+      "pdf_page": 44,
+      "section": "9.2 Gaussian Mixture Models",
+      "segment_ids": [
+        "segment-33d4879522863f29b460a0375a79cead2cb87b49a28277ca0539fb793a95c6ec",
+        "segment-57d4713813bb32d9905d7a1c3e2a4557125e5b7f28d0d517785067c372c4ab95"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-16b88c4169adbb11488e49d60e2dc943de4252f2e24638837fcf3e1e000f9fb1",
+      "pdf_page": 44,
+      "section": "9.3 Dimensionality Reduction",
+      "segment_ids": [
+        "segment-01a4bec0c5055f374d88ae3917fd84bf0d9b76801a4b4fea26ed4fba9262e48a"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-259998d80bdd357d550700e05d1917e860899289fe6965a8ced172f35897e610",
+      "pdf_page": 45,
+      "section": "9.3 Dimensionality Reduction",
+      "segment_ids": [
+        "segment-2f19a343e931e93dfa8d06915e01bfbf9fa8a72688245283d3dcad00cdec4d9b"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-46ddf7246c76bb0305a48492480d9e20f9aa1cc6ee44f98d3bbaf84774cdf49a",
+      "pdf_page": 45,
+      "section": "9.3 Dimensionality Reduction",
+      "segment_ids": [
+        "segment-ea85899a3061788dec1d859ecb7640efe9017b7d3505ca25d29b24e82259765f"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-f8aa6ce8829b5b446a476942ebb46bd99a9ca15626059daa0b4b02c858c56487",
+      "pdf_page": 46,
+      "section": "9.3 Dimensionality Reduction",
+      "segment_ids": [
+        "segment-7fb13d42aeb8ab6687e140fca93db66156233dc9d2ac2d9f00da8a26cf7f066c"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-1285ccb032fd1c4f89a1d17d4a5728a31a5f8eec2e725b43319a8323f99d4a97",
+      "pdf_page": 46,
+      "section": "9.3 Dimensionality Reduction",
+      "segment_ids": [
+        "segment-a68fe4d05c86d4bb24859e920d2b8c0ad0ec219fb674654766f09fa2e15da0af"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-86ed7dd4e13ba8ceaea2a46448e426ec1aad14293a83b60ef432268b25ba15f0",
+      "pdf_page": 47,
+      "section": "Appendix A",
+      "segment_ids": [
+        "segment-7b7f3fb6debe66d706b02c00ccb5c49e849e12de18b280c4e7cb724985bbde0b"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-f8869e959edd9484b2431e0192ef244a3aba6ebf7d81fbd6a05a373dff4e0afb",
+      "pdf_page": 47,
+      "section": "A.1 Algorithm Selection Guide",
+      "segment_ids": [
+        "segment-ff6ff67e05d0b3138af8ce227bf082b71a255ff148e52fe015e1cc2b8f8c7849"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-2d32af9f0ec4338d4a3d09144222666324d8c2940e3605270db47b1ec81899c7",
+      "pdf_page": 47,
+      "section": "A.2 Project Checklist",
+      "segment_ids": [
+        "segment-e4a06a04762625e4af9876c17cd5e25a3e03449da8225e1f674faea6e2349384"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-d91a0771b13b6d38b12986642759c63a43d6e6164c03cd0a6def3bf1bd488a9b",
+      "pdf_page": 48,
+      "section": "A.2 Project Checklist",
+      "segment_ids": [
+        "segment-dd54a2c9ee14ffb13b1c72f122b5101c76e3bec0cacf8d737316442298502e39"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-055c8ead60bedb6babb34dc430f6470dc40a84b8dd307262160a3ea8317e9fba",
+      "pdf_page": 48,
+      "section": "A.3 Responsible Machine Learning",
+      "segment_ids": [
+        "segment-4910aec91654eae2a8619380f604d19e0c35aead8fab86f41d91c06db677ac6c"
+      ],
+      "status": "PASS",
+      "typography": []
+    },
+    {
+      "record_id": "record-0635c226af28d529abab6dcaad9467dca3e24f8d4de7b65e6ef32aa338518c0a",
+      "pdf_page": 48,
+      "section": "A.4 Further Reading",
+      "segment_ids": [
+        "segment-74ee2c8711a6ac3832971ef2e2e3bb393a5441afd389b4a70285a26946c3bef1"
+      ],
+      "status": "PASS",
+      "typography": []
+    }
+  ]
+}
