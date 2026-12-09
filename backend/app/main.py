@@ -1,0 +1,210 @@
+"""FastAPI adapter for the verified NidusLab answer pipeline."""
+
+import logging
+import os
+import shutil
+from contextlib import ExitStack, asynccontextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Lock
+from time import perf_counter
+from typing import Annotated, Literal
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
+
+from app.answer_generator import (
+    GroundedAnswerGenerator, ProviderError, UNKNOWN, build_ranker, normalize,
+    open_gemini, source_citation,
+)
+from app.config import CHROMA_DIR
+from app.retriever import open_retriever
+from app.timing import timings
+
+log = logging.getLogger("uvicorn.error")
+
+
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+
+class AskRequest(StrictModel):
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4096)]
+
+
+class AskSource(StrictModel):
+    section: str = Field(min_length=1)
+    page: int = Field(ge=1, le=48)
+    type: Literal["text", "table", "figure", "formula"]
+    label: str
+
+
+class Reference(AskSource):
+    source_id: str
+    printed_page_label: str | None
+    book_title: Literal["Machine Learning Essentials"] = "Machine Learning Essentials"
+    supporting_quotes: tuple[str, ...]
+
+
+class AskResponse(StrictModel):
+    answer: str = Field(min_length=1)
+    sources: list[AskSource]
+
+
+class CitationError(ValueError):
+    pass
+
+
+class DeferredGemini:
+    """Open a single verified SDK client on the first request that needs it."""
+
+    def __init__(self, resources, factory):
+        self.resources = resources
+        self.factory = factory
+        self.lock = Lock()
+        self.client = None
+
+    def _get_client(self):
+        with self.lock:
+            if self.client is None:
+                try:
+                    self.client = self.resources.enter_context(self.factory())
+                except (ValueError, ProviderError, OSError) as exc:
+                    raise ProviderError(getattr(exc, "status", None)) from None
+        return self.client
+
+    def generate(self, question, evidence, **options):
+        return self._get_client().generate(question, evidence, **options)
+
+    def decide_intent(self, question, history, **options):
+        return self._get_client().decide_intent(question, history, **options)
+
+    def choose_query(self, question, candidates):
+        try:
+            return self._get_client().choose_query(question, candidates)
+        except ProviderError:
+            return None
+
+
+def verified_references(result, parents):
+    try:
+        references = {}
+        quotes = {}
+        for item in result.verified_quotes:
+            identifier = item["source_id"]
+            quote = normalize(item["quote"])
+            if not quote or quote not in normalize(parents[identifier]["text"]):
+                raise CitationError()
+            quotes.setdefault(identifier, []).append(quote)
+        for source in result.sources:
+            identifier = source["source_id"]
+            expected = source_citation(identifier, parents[identifier])
+            if source != expected or identifier not in quotes:
+                raise CitationError()
+            reference = Reference(**expected, supporting_quotes=tuple(dict.fromkeys(quotes[identifier])))
+            if reference.type in {"table", "figure"}:
+                if not reference.label.startswith(reference.type.title() + " ") or not reference.label.split(" ", 1)[1].strip():
+                    raise CitationError()
+            elif reference.label:
+                raise CitationError()
+            references.setdefault(identifier, reference)
+        if not references or references.keys() != quotes.keys():
+            raise CitationError()
+        return tuple(references.values())
+    except (KeyError, TypeError, ValidationError) as exc:
+        raise CitationError() from exc
+
+
+def project_answer(result, parents):
+    if result.status == "gemini_api_error":
+        raise HTTPException(502, "The answer provider is temporarily unavailable.")
+    if result.status in {"invalid_model_response", "unverified_citation", "calculation_source_unverified"}:
+        raise CitationError()
+    if result.status in {"calculation_missing_input", "calculation_invalid_input"}:
+        return AskResponse(answer=result.answer, sources=[])
+    if result.status != "answered":
+        return AskResponse(answer=UNKNOWN, sources=[])
+    references = verified_references(result, parents)
+    fields = set(AskSource.model_fields)
+    unique = {}
+    for reference in references:
+        source = AskSource(**reference.model_dump(include=fields))
+        unique.setdefault((source.section, source.page, source.type, source.label), source)
+    return AskResponse(answer=result.answer, sources=list(unique.values()))
+
+
+def create_app(*, db=CHROMA_DIR, gemini_factory=open_gemini, rerank=None):
+    @asynccontextmanager
+    async def lifespan(application):
+        started = perf_counter()
+        use_reranker = rerank if rerank is not None else os.getenv("NIDUS_CROSS_ENCODER", "1") == "1"
+        with ExitStack() as resources:
+            try:
+                temporary = Path(resources.enter_context(TemporaryDirectory(prefix="nidus-api-")))
+                index = shutil.copytree(db, temporary / "index")
+                retriever = resources.enter_context(open_retriever(index))
+                ranker = build_ranker(retriever) if use_reranker else None
+                generator = GroundedAnswerGenerator(retriever, DeferredGemini(resources, gemini_factory), ranker)
+            except Exception as exc:
+                log.error("Pipeline startup failed (%s)", type(exc).__name__)
+                raise RuntimeError("The local answer pipeline could not start.") from None
+            application.state.generator = generator
+            log.info("pipeline_startup_ms=%.2f cross_encoder=%s", (perf_counter() - started) * 1000, use_reranker)
+            try:
+                yield
+            finally:
+                del application.state.generator
+
+    application = FastAPI(title="NidusLab PDF Chatbot", lifespan=lifespan)
+
+    @application.exception_handler(RequestValidationError)
+    async def invalid_request(request, exc):
+        return JSONResponse(status_code=422, content={"detail": "Provide a valid JSON object with a non-empty question."})
+
+    @application.get("/health")
+    def health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @application.post("/ask", response_model=AskResponse, responses={
+        422: {"description": "Invalid request or question too long"},
+        500: {"description": "Unexpected internal error"},
+        502: {"description": "Provider failure or unverified answer"},
+        503: {"description": "Local retrieval unavailable"},
+    })
+    def ask(body: AskRequest, request: Request) -> AskResponse:
+        generator = request.app.state.generator
+        values = {}
+        token = timings.set(values)
+        started = perf_counter()
+        try:
+            try:
+                generator.retriever.embedder.input_lengths([body.question])
+            except ValueError:
+                raise HTTPException(422, "The question exceeds the 256-word-piece limit.") from None
+            result = generator.answer(body.question)
+            response = project_answer(result, generator.retriever.parents)
+            log.info("answer_status=%s", result.status)
+            return response
+        except CitationError:
+            log.warning("Answer rejected by citation or response validation")
+            raise HTTPException(502, "The answer could not be verified.") from None
+        except HTTPException as exc:
+            log.info("ask_http_error=%s", exc.status_code)
+            raise
+        except Exception as exc:
+            if "retrieval_ms" in values and "evidence_ms" not in values:
+                log.error("Retrieval failed (%s)", type(exc).__name__)
+                raise HTTPException(503, "The local retrieval service is temporarily unavailable.") from None
+            log.error("Answer pipeline failed (%s)", type(exc).__name__)
+            raise HTTPException(500, "The question could not be processed.") from None
+        finally:
+            values["request_ms"] = (perf_counter() - started) * 1000
+            log.info("ask_timings %s", " ".join(f"{name}={value:.2f}" for name, value in sorted(values.items())))
+            timings.reset(token)
+
+    return application
+
+
+app = create_app()
