@@ -1,0 +1,18 @@
+fastapi
+uvicorn
+pydantic
+PyMuPDF
+pdfplumber
+# Verified Windows-compatible embedding stack
+sentence-transformers==5.1.2
+transformers==4.57.6
+chromadb==1.5.9
+google-genai
+python-dotenv
+PyMySQL==1.1.2
+pytest
+httpx
+tokenizers==0.22.2
+numpy==2.5.5
+torch==2.15.0
+filelock==4.3.3
