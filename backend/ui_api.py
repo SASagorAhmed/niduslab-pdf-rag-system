@@ -1,0 +1,220 @@
+"""Companion UI API. The assessment /ask route is inherited unchanged."""
+
+import re
+
+from fastapi import HTTPException, Request
+from pydantic import BaseModel, Field
+
+from app.book_followups import book_followups
+from app.book_visuals import attach_book_visuals
+from app.answer_generator import AnswerResult, ProviderError, normalize, numbers, source_citation, structured_table_answer
+from app.chat_intent import ChatIntent
+from app.calculator import calculation_intent
+from app.conversation_context import ContextTurn, INSUFFICIENT, WINDOW_SIZE, catalog_visual
+from app.history_api import attach_history
+
+from app.main import (
+    AskRequest, AskResponse, CitationError, create_app, log, project_answer,
+    verified_references,
+)
+from app.timing import timings
+from app.ui_normalization import variants
+from app.scenario_reasoning import LABEL, METHOD_METADATA, scenario_answer
+
+FOLLOWUP_INSUFFICIENT = "I couldn't find sufficient information about this in the provided book."
+DISPLAY_REQUEST = re.compile(r"^(?:(?:can|could|would) you\s+)?(?:please\s+)?(?:show|display|open)\b", re.I)
+SUBSTANTIVE = re.compile(r"\b(?:and|then)\s+(?:explain|predict|calculate|tell|compare|describe|compute)\b|"
+                         r"\b(?:if|why|how|what happens|formula for)\b", re.I)
+
+
+class RelatedTopic(BaseModel):
+    title: str
+    source_index: int
+
+
+class SuggestedQuestion(BaseModel):
+    question: str
+    source_index: int
+
+
+class EvidenceAnswer(AskResponse):
+    book_passages: list[str] = Field(default_factory=list)
+    related_topics: list[RelatedTopic] = Field(default_factory=list)
+    suggested_questions: list[SuggestedQuestion] = Field(default_factory=list)
+    evidence: list[list[str]]
+
+
+class ConversationAnswer(EvidenceAnswer):
+    clarification: str | None = None
+    search_interpretation: str | None = None
+    insufficient: bool = False
+    route: str | None = None
+    conversational_reply: str | None = None
+
+
+class LocalTurn(BaseModel):
+    question: str = Field(max_length=4096)
+    answer: str = Field(max_length=4096)
+    clarification: str | None = Field(default=None, max_length=400)
+
+
+class LocalAsk(AskRequest):
+    context: list[LocalTurn] = Field(default_factory=list, max_length=WINDOW_SIZE)
+
+
+def original_visual(identifier, parents):
+    parent = parents[identifier]
+    caption = normalize(parent["source"].get("caption", ""))
+    if not caption or caption not in normalize(parent["text"]):
+        return None
+    return AnswerResult(
+        caption, [source_citation(identifier, parent)], "answered", False,
+        verified_quotes=({"source_id": identifier, "quote": caption},),
+    )
+
+
+def create_ui_app(**options):
+    application = create_app(**options)
+
+    def answer_question(body: AskRequest, request: Request, history=()):
+        generator = request.app.state.generator
+        values = {}
+        token = timings.set(values)
+        try:
+            parents = generator.retriever.parents
+            hints = variants(body.question, generator.query_understanding)
+            exact_table = structured_table_answer(body.question, parents)
+            intent = calculation_intent(body.question)
+            try:
+                decision = generator.gemini.decide_intent(body.question, history, normalization_hints=hints)
+            except ProviderError:
+                if exact_table is None and (history or intent not in {"house_price", "roc_auc_difference"}):
+                    raise
+                decision = ChatIntent(route="BOOK_RELATED", book_query=body.question)
+            pending = bool(history and history[-1].clarification)
+            route = decision.route
+            if route == "GENERAL":
+                return ConversationAnswer(answer=decision.social_response, sources=[], evidence=[], route=route), []
+            if route == "CLARIFICATION_REQUIRED":
+                if pending and (decision.continues_pending or decision.clarification == history[-1].clarification):
+                    return ConversationAnswer(answer=FOLLOWUP_INSUFFICIENT, sources=[], evidence=[], route=route, insufficient=True), []
+                return ConversationAnswer(answer=decision.clarification, sources=[], evidence=[],
+                                          route=route, clarification=decision.clarification), []
+
+            query = body.question if intent in {"house_price", "roc_auc_difference"} else decision.book_query
+            context = history[decision.context_turn - 1] if decision.context_turn and decision.context_turn <= len(history) else None
+            result = exact_table
+            scenario = decision.scenario_method
+            if result is None and scenario and (intent not in {"house_price", "roc_auc_difference"}
+                             or (intent == scenario == "house_price" and context)):
+                page, _, section, kind, label = METHOD_METADATA[scenario]
+                matching = {"section": section, "page": page, "type": kind, "label": label}
+                prior = []
+                if context:
+                    for turn in reversed(history[:decision.context_turn]):
+                        if matching not in turn.sources and not (
+                            scenario == "house_price" and calculation_intent(turn.question) == "house_price"
+                        ):
+                            break
+                        prior.append(turn.question)
+                    prior.reverse()
+                if pending:
+                    prior.append(history[-1].question)
+                solved = scenario_answer(scenario, body.question, prior, parents)
+                if solved:
+                    result, applied_query = solved
+                    query = applied_query or query
+                else:
+                    result = AnswerResult("", [], "calculation_unsupported", False)
+            if result is None and context and intent is None:
+                visual_labels = {ref["label"] for ref in context.sources if ref["type"] in {"figure", "table"}}
+                if len(visual_labels) == 1 and not decision.visual_label and not LABEL.search(query):
+                    query = f"{query.rstrip()} Reference: {next(iter(visual_labels))}."
+            if result is None and calculation_intent(query) in {"house_price", "roc_auc_difference"} and query != body.question:
+                supplied = numbers(body.question)
+                if pending:
+                    supplied |= numbers(history[-1].question)
+                if not numbers(query) <= supplied:
+                    query = body.question
+            if result is None and DISPLAY_REQUEST.search(query) and SUBSTANTIVE.search(body.question) and not SUBSTANTIVE.search(query):
+                query = body.question
+            try:
+                generator.retriever.embedder.input_lengths([query])
+            except ValueError:
+                raise HTTPException(422, "The search question exceeds the 256-word-piece limit.") from None
+            display_only = (DISPLAY_REQUEST.search(query) and
+                            (DISPLAY_REQUEST.search(body.question) or pending or LABEL.fullmatch(body.question.strip(" .?!"))) and
+                            not SUBSTANTIVE.search(body.question) and not SUBSTANTIVE.search(query))
+            if result is None and intent is None and calculation_intent(query) is None and display_only:
+                label = decision.visual_label
+                named = label and (label.casefold() in body.question.casefold() or any(
+                    ref["label"] == label for turn in history for ref in turn.sources))
+                identifier = (catalog_visual(parents, label.split()[0].lower(), label) if named else
+                              catalog_visual(parents, decision.visual_kind, decision.visual_topic) if decision.visual_kind else None)
+                if identifier:
+                    result = original_visual(identifier, parents)
+            if result is None:
+                result = generator.answer(query, expand_search=True, conversation=(body.question, history))
+            response = project_answer(result, parents)
+            insufficient = result.status not in {"answered", "calculation_missing_input", "calculation_invalid_input"}
+            if scenario and pending and result.status == "calculation_missing_input":
+                return ConversationAnswer(answer=FOLLOWUP_INSUFFICIENT, sources=[], evidence=[],
+                                          insufficient=True, route=route, conversational_reply=decision.social_response), []
+            if insufficient:
+                clarification = decision.incomplete_question if not pending and result.status == "no_qualifying_parent" else None
+                fallback = FOLLOWUP_INSUFFICIENT if context or pending or scenario else INSUFFICIENT
+                return ConversationAnswer(answer=clarification or fallback, sources=[], evidence=[],
+                                          clarification=clarification, insufficient=not clarification,
+                                          route=route, conversational_reply=decision.social_response), []
+            by_source = {}
+            references = verified_references(result, parents) if response.sources else ()
+            for ref in references:
+                key = (ref.section, ref.page, ref.type, ref.label)
+                by_source.setdefault(key, {}).update(dict.fromkeys(ref.supporting_quotes))
+            followups = book_followups(query, result, references, parents, response.sources)
+            if references and not followups.get("book_passages"):
+                followups["book_passages"] = list(dict.fromkeys(quote for ref in references for quote in ref.supporting_quotes))
+            answer = ConversationAnswer(
+                **response.model_dump(),
+                **followups, route=route, conversational_reply=decision.social_response,
+                clarification=response.answer if scenario and result.status == "calculation_missing_input" and not pending else None,
+                search_interpretation=query if query != body.question else None,
+                evidence=[list(by_source[(s.section, s.page, s.type, s.label)]) for s in response.sources],
+            )
+            figures = {}
+            for ref in references:
+                if ref.type == "figure":
+                    figures[ref.label] = {
+                        "figure_number": ref.label.removeprefix("Figure "),
+                        "caption": parents[ref.source_id]["source"]["caption"],
+                        "pdf_page": ref.page,
+                        "asset_reference": f"/reference/Machine_Learning_Essentials.pdf#page={ref.page}",
+                    }
+            return answer, list(figures.values())
+        except ProviderError:
+            raise HTTPException(502, "The conversation provider could not determine how to respond.") from None
+        except CitationError:
+            log.warning("UI answer rejected by citation validation")
+            raise HTTPException(502, "The answer could not be verified.") from None
+        except HTTPException:
+            raise
+        except Exception as exc:
+            log.error("UI answer failed (%s)", type(exc).__name__)
+            if "retrieval_ms" in values and "evidence_ms" not in values:
+                raise HTTPException(503, "The local retrieval service is temporarily unavailable.") from None
+            raise HTTPException(500, "The question could not be processed.") from None
+        finally:
+            timings.reset(token)
+
+    @application.post("/ui/ask", response_model=ConversationAnswer)
+    def ask_with_evidence(body: LocalAsk, request: Request) -> ConversationAnswer:
+        history = tuple(ContextTurn(turn.question, clarification=turn.clarification, assistant=turn.answer)
+                        for turn in body.context)
+        return answer_question(body, request, history)[0]
+
+    attach_history(application, answer_question)
+    attach_book_visuals(application)
+    return application
+
+
+app = create_ui_app()
