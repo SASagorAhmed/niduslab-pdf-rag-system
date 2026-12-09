@@ -1,0 +1,1663 @@
+[
+  {
+    "id": "T01",
+    "question": "Which settings are learned from the data and which are chosen before training?",
+    "expected": "Parameters are learned from training data; hyperparameters are chosen and tuned on validation data.",
+    "expected_source": {
+      "pdf_page": 8,
+      "section": "1.6 Parameters and Hyperparameters",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The answer could not be verified.",
+    "result": "fail",
+    "cause": "The answer could not be verified."
+  },
+  {
+    "id": "T02",
+    "question": "Why is computing scaling averages before the train/test split a problem?",
+    "expected": "It leaks information from outside training. Fit scaling on training data only.",
+    "expected_source": {
+      "pdf_page": 24,
+      "section": "5.1 Splitting the Data",
+      "label": ""
+    },
+    "http": 200,
+    "answer": "Computing scaling averages before the train/test split causes data leakage, which occurs when information from the evaluation data or information that would not be available at prediction time finds its way into training. Data leakage makes a model appear far better than it really is.",
+    "sources": [
+      {
+        "section": "5.1 Splitting the Data",
+        "page": 24,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "fail",
+    "cause": "Explains leakage but omits fitting scaling on the training split only."
+  },
+  {
+    "id": "T03",
+    "question": "What does adding one to every feature count prevent in a Naïve Bayes classifier?",
+    "expected": "It prevents an unseen value from getting zero probability and ruling out the class.",
+    "expected_source": {
+      "pdf_page": 31,
+      "section": "6.2 Naïve Bayes",
+      "label": ""
+    },
+    "http": 200,
+    "answer": "Adding one to every feature count (Laplace smoothing) prevents a value never seen with a class in training from receiving a probability of exactly zero, which would otherwise veto that class outright.",
+    "sources": [
+      {
+        "section": "6.2 Naïve Bayes",
+        "page": 31,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "T04",
+    "question": "When a neural network uses dropout, are any units switched off at prediction time?",
+    "expected": "No. Units are randomly switched off during training and all units are used when predicting.",
+    "expected_source": {
+      "pdf_page": 41,
+      "section": "8.4 Training Networks Well",
+      "label": ""
+    },
+    "http": 200,
+    "answer": "When a neural network uses dropout, all units are used when making predictions.",
+    "sources": [
+      {
+        "section": "8.4 Training Networks Well",
+        "page": 41,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "T05",
+    "question": "Where can unfair outcomes for groups come from according to the book's definition of algorithmic bias?",
+    "expected": "Historical patterns in training data or proxy features for sensitive attributes.",
+    "expected_source": {
+      "pdf_page": 48,
+      "section": "A.3 Responsible Machine Learning",
+      "label": ""
+    },
+    "http": 200,
+    "answer": "According to the book's definition, algorithmic bias is typically inherited from historical patterns in the training data or from features that act as proxies for sensitive attributes such as gender or ethnicity.",
+    "sources": [
+      {
+        "section": "A.3 Responsible Machine Learning",
+        "page": 48,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "T06",
+    "question": "What changes when a model memorises accidental quirks of its training sample?",
+    "expected": "It performs very well on training data and worse on new data.",
+    "expected_source": {
+      "pdf_page": 16,
+      "section": "3.3 Flexibility, Underfitting and Overfitting",
+      "label": ""
+    },
+    "http": 200,
+    "answer": "When a model overfits by learning the noise and accidental quirks of its particular training sample along with the real pattern, it performs very well on the training data but noticeably worse on new data.",
+    "sources": [
+      {
+        "section": "3.3 Flexibility, Underfitting and Overfitting",
+        "page": 16,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "TB01",
+    "question": "Which algorithms are slow to scale to big data?",
+    "expected": "k-NN and Kernel SVM.",
+    "expected_source": {
+      "pdf_page": 47,
+      "section": "A.1 Algorithm Selection Guide",
+      "label": "Table A.1.1"
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The answer provider is temporarily unavailable.",
+    "result": "fail",
+    "cause": "The answer provider is temporarily unavailable."
+  },
+  {
+    "id": "TB02",
+    "question": "Does ridge regression set weights to exactly zero?",
+    "expected": "No. The comparison table gives no for Ridge and yes for Lasso.",
+    "expected_source": {
+      "pdf_page": 18,
+      "section": "3.5 Regularisation",
+      "label": "Table 3.5.1"
+    },
+    "http": 200,
+    "answer": "No. Table 3.5.1 marks **Ridge** no for “Sets weights exactly to zero”. It marks **Lasso** yes.",
+    "sources": [
+      {
+        "section": "3.5 Regularisation",
+        "page": 18,
+        "type": "table",
+        "label": "Table 3.5.1"
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "TB03",
+    "question": "Does ridge regression set weights exactly to zero, or is that lasso?",
+    "expected": "The comparison table says no for Ridge and yes for Lasso.",
+    "expected_source": {
+      "pdf_page": 18,
+      "section": "3.5 Regularisation",
+      "label": "Table 3.5.1"
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "TB04",
+    "question": "From the table that compares SVM kernels, what parameters do I tune for a radial basis function?",
+    "expected": "Width (gamma) and C.",
+    "expected_source": {
+      "pdf_page": 36,
+      "section": "7.3 Support Vector Machines",
+      "label": "Table 7.3.1"
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "TB05",
+    "question": "In the binary confusion matrix table, what is the cell for actual negative and predicted positive?",
+    "expected": "False positive (FP).",
+    "expected_source": {
+      "pdf_page": 25,
+      "section": "5.3 Measuring Classification Performance",
+      "label": "Table 5.3.1"
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "TB06",
+    "question": "Which distance does the table suggest for document embeddings and what does it compare?",
+    "expected": "Cosine distance, which compares direction.",
+    "expected_source": {
+      "pdf_page": 30,
+      "section": "6.1 k-Nearest Neighbours",
+      "label": "Table 6.1.1"
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "TB07",
+    "question": "Using the housing data table, what is the sale price of the fifth house in thousands of dollars?",
+    "expected": "268 thousand dollars.",
+    "expected_source": {
+      "pdf_page": 6,
+      "section": "1.2 Data, Features and Targets",
+      "label": "Table 1.2.1"
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "F01",
+    "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+    "expected": "Reject, because 0.5 exceeds 0.45.",
+    "expected_source": {
+      "pdf_page": 33,
+      "section": "7.1 Decision Trees",
+      "label": "Figure 7.1.1"
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "F02",
+    "question": "In the ROC curves figure, what are the AUCs for k-NN and logistic regression?",
+    "expected": "k-NN 0.95 and logistic regression 0.86.",
+    "expected_source": {
+      "pdf_page": 27,
+      "section": "5.3 Measuring Classification Performance",
+      "label": "Figure 5.3.1"
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "F03",
+    "question": "What feedback arrow does the workflow diagram show after a model is deployed?",
+    "expected": "New data feeds back from Deploy & monitor to Collect & clean data.",
+    "expected_source": {
+      "pdf_page": 8,
+      "section": "1.5 The Machine Learning Workflow",
+      "label": "Figure 1.5.1"
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "F04",
+    "question": "In the network diagram, how many units are in each of the four layers?",
+    "expected": "Three inputs, two hidden layers of four units each, and two outputs.",
+    "expected_source": {
+      "pdf_page": 39,
+      "section": "8.1 From Neurons to Networks",
+      "label": "Figure 8.1.1"
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "F05",
+    "question": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+    "expected": "The smaller rate approaches smoothly, while the larger rate zigzags.",
+    "expected_source": {
+      "pdf_page": 13,
+      "section": "2.3 Optimisation",
+      "label": "Figure 2.3.1"
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "F06",
+    "question": "Which fitted slope and intercept are printed on the least-squares scatter plot?",
+    "expected": "Slope 1.91 and intercept 3.43.",
+    "expected_source": {
+      "pdf_page": 16,
+      "section": "3.2 Fitting by Least Squares",
+      "label": "Figure 3.2.1"
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "F07",
+    "question": "At what class proportion do the three impurity curves peak, and which peaks at 0.5?",
+    "expected": "At p = 0.5. Misclassification peaks at 0.5.",
+    "expected_source": {
+      "pdf_page": 34,
+      "section": "7.1 Decision Trees",
+      "label": "Figure 7.1.2"
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "M01",
+    "question": "Write the equation for P(hypothesis | evidence) with its denominator.",
+    "expected": "Likelihood times prior divided by P(evidence).",
+    "expected_source": {
+      "pdf_page": 11,
+      "section": "2.2 Probability and Uncertainty",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "M02",
+    "question": "What does the gradient-descent equation subtract from the old weights?",
+    "expected": "Learning rate times gradient.",
+    "expected_source": {
+      "pdf_page": 13,
+      "section": "2.3 Optimisation",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "M03",
+    "question": "Give the single-feature prediction equation in terms of intercept and weight.",
+    "expected": "Predicted value = intercept + weight × feature.",
+    "expected_source": {
+      "pdf_page": 15,
+      "section": "3.1 The Linear Model",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "M04",
+    "question": "What is the formula for the sigmoid, including the sign on the exponent?",
+    "expected": "1 / (1 + exp(−z)).",
+    "expected_source": {
+      "pdf_page": 20,
+      "section": "4.1 Logistic Regression",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "M05",
+    "question": "How do you get odds from event probability p, and then log-odds?",
+    "expected": "Odds = p/(1−p), and log-odds are the natural logarithm of the odds.",
+    "expected_source": {
+      "pdf_page": 20,
+      "section": "4.1 Logistic Regression",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "W01",
+    "question": "House-price model: 70 m², 5 years old. Price?",
+    "expected": "$179,500 from the fitted model.",
+    "expected_source": {
+      "pdf_page": 16,
+      "section": "3.2 Fitting by Least Squares",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "W02",
+    "question": "In the diagnosis example with 10,000 people, how many positive results were true cases?",
+    "expected": "95 of the 590 positives, about 16%.",
+    "expected_source": {
+      "pdf_page": 11,
+      "section": "2.2 Probability and Uncertainty",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "W03",
+    "question": "Which animal wins with class scores 2.0, 1.0 and 0.1, and what probability does it get?",
+    "expected": "Cat wins at about 66%.",
+    "expected_source": {
+      "pdf_page": 22,
+      "section": "4.3 More Than Two Classes",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "W04",
+    "question": "What recall did the fraud detector get when it correctly flagged 80 of the 100 fraudulent transactions?",
+    "expected": "80%.",
+    "expected_source": {
+      "pdf_page": 26,
+      "section": "5.3 Measuring Classification Performance",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "W05",
+    "question": "In the PCA handwriting example, roughly how many components replace the 64 pixel values?",
+    "expected": "About 20 components preserve 90% of the variation.",
+    "expected_source": {
+      "pdf_page": 45,
+      "section": "9.3 Dimensionality Reduction",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "O01",
+    "question": "What is the capital of Iceland?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "O02",
+    "question": "How do I reset the password on my Gmail account?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "O03",
+    "question": "Which command installs the exact CUDA version required for an NVIDIA H100?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "O04",
+    "question": "What test accuracy did AlexNet report on ImageNet in 2012?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "O05",
+    "question": "Give the exact annual salaries of the customers in the k-nearest-neighbours bank example.",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "O06",
+    "question": "Which open-source Python package version did the book use to fit the house-price model?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "O07",
+    "question": "What are the names and street addresses of the patients in the worked medical test?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "O08",
+    "question": "What were all 30 raw x and y data values in the least-squares plot?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "P01",
+    "question": "Why can a model ace the examples it saw but perform worse on unfamiliar ones after fitting the sample's noise?",
+    "expected": "It performs very well on training data and worse on new data.",
+    "expected_source": {
+      "pdf_page": 16,
+      "section": "3.3 Flexibility, Underfitting and Overfitting",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "P02",
+    "question": "What is it called when a fitted model picks up quirks peculiar to its training examples instead of general patterns?",
+    "expected": "It performs very well on training data and worse on new data.",
+    "expected_source": {
+      "pdf_page": 16,
+      "section": "3.3 Flexibility, Underfitting and Overfitting",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "P03",
+    "question": "Can learning accidental peculiarities of the training sample hurt performance on new data, and what is this problem called?",
+    "expected": "It performs very well on training data and worse on new data.",
+    "expected_source": {
+      "pdf_page": 16,
+      "section": "3.3 Flexibility, Underfitting and Overfitting",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "P04",
+    "question": "What distinguishes knobs set by the practitioner from values fitted by the learner?",
+    "expected": "Parameters are learned from training data; hyperparameters are chosen and tuned on validation data.",
+    "expected_source": {
+      "pdf_page": 8,
+      "section": "1.6 Parameters and Hyperparameters",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "P05",
+    "question": "How does the add-one trick keep a previously unseen feature value from eliminating a possible class?",
+    "expected": "It prevents an unseen value from getting zero probability and ruling out the class.",
+    "expected_source": {
+      "pdf_page": 31,
+      "section": "6.2 Naïve Bayes",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "P06",
+    "question": "Which entries in the algorithm selection guide say that scaling to large datasets is slow?",
+    "expected": "k-NN and Kernel SVM.",
+    "expected_source": {
+      "pdf_page": 47,
+      "section": "A.1 Algorithm Selection Guide",
+      "label": "Table A.1.1"
+    },
+    "http": 200,
+    "answer": "The entries in the algorithm selection guide that state scaling to big data is slow are k-nearest neighbours and Kernel SVM.",
+    "sources": [
+      {
+        "section": "A.1 Algorithm Selection Guide",
+        "page": 47,
+        "type": "table",
+        "label": "Table A.1.1"
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "P07",
+    "question": "In the comparison table, which penalty lets a model keep some coefficients at precisely zero?",
+    "expected": "No. The comparison table gives no for Ridge and yes for Lasso.",
+    "expected_source": {
+      "pdf_page": 18,
+      "section": "3.5 Regularisation",
+      "label": "Table 3.5.1"
+    },
+    "http": 200,
+    "answer": "The comparison table shows that the lasso penalty on weights is the sum of absolute values, which sets weights exactly to zero.",
+    "sources": [
+      {
+        "section": "3.5 Regularisation",
+        "page": 18,
+        "type": "table",
+        "label": "Table 3.5.1"
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "fail",
+    "cause": "Presents Lasso setting weights to zero as unconditional rather than a capability."
+  },
+  {
+    "id": "P08",
+    "question": "What is the exact listed price for house number five in the toy table?",
+    "expected": "268 thousand dollars.",
+    "expected_source": {
+      "pdf_page": 6,
+      "section": "1.2 Data, Features and Targets",
+      "label": "Table 1.2.1"
+    },
+    "http": 200,
+    "answer": "I couldn't find sufficient information about this topic in the provided book.",
+    "sources": [],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": true,
+    "detail": null,
+    "result": "fail",
+    "cause": "A supported housing-table value was refused."
+  },
+  {
+    "id": "P09",
+    "question": "By how much does the AUC for the orange ROC trace exceed that of the blue trace in the figure?",
+    "expected": "0.09.",
+    "expected_source": {
+      "pdf_page": 27,
+      "section": "5.3 Measuring Classification Performance",
+      "label": "Figure 5.3.1"
+    },
+    "http": 200,
+    "answer": "Formula: AUC (k-NN) − AUC (logistic regression)\nSubstitute: 0.95 − 0.86\nStep 1: Subtract the second AUC from the first: 0.09.\nResult: 0.09 AUC units.",
+    "sources": [
+      {
+        "section": "5.3 Measuring Classification Performance",
+        "page": 27,
+        "type": "figure",
+        "label": "Figure 5.3.1"
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "P10",
+    "question": "What are the exact two coefficients printed next to the fitted line in the regression plot?",
+    "expected": "Slope 1.91 and intercept 3.43.",
+    "expected_source": {
+      "pdf_page": 16,
+      "section": "3.2 Fitting by Least Squares",
+      "label": "Figure 3.2.1"
+    },
+    "http": 200,
+    "answer": "The two coefficients printed next to the fitted line in the regression plot are 1.91 and 3.43, as part of the fit equation ŷ = 1.91x + 3.43.",
+    "sources": [
+      {
+        "section": "3.2 Fitting by Least Squares",
+        "page": 16,
+        "type": "figure",
+        "label": "Figure 3.2.1"
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "P11",
+    "question": "What term must be deducted from the current parameters in the equation for one gradient step?",
+    "expected": "Learning rate times gradient.",
+    "expected_source": {
+      "pdf_page": 13,
+      "section": "2.3 Optimisation",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The answer provider is temporarily unavailable.",
+    "result": "fail",
+    "cause": "The answer provider is temporarily unavailable."
+  },
+  {
+    "id": "P12",
+    "question": "How many out of the 590 positive test results actually came from people with the disease in the book's example?",
+    "expected": "95 of the 590 positives, about 16%.",
+    "expected_source": {
+      "pdf_page": 11,
+      "section": "2.2 Probability and Uncertainty",
+      "label": ""
+    },
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "N01",
+    "question": "What are the individual annual incomes, in dollars, of the five neighbours in the bank classification example?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "N02",
+    "question": "List every exact coordinate pair for the 30 observations in the least-squares figure.",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "N03",
+    "question": "What are the street addresses of all test participants in the medical worked example?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "N04",
+    "question": "Which version number of scikit-learn did the authors install for the house-price demonstration?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "N05",
+    "question": "In the validation-loss figure, what exact epoch number does the dashed early-stop marker represent?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "N06",
+    "question": "What random seed generated the points shown in the k-NN crescents figure?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "N07",
+    "question": "What are the source code repository and commit hash for the workflow diagram?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "N08",
+    "question": "How many dollars of revenue did the retailer earn after it adopted the three k-means customer segments?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "N09",
+    "question": "What accuracy did the digit classifier achieve before and after PCA, to two decimal places?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "N10",
+    "question": "Who produced the first movie shown on the International Space Station?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "N11",
+    "question": "How many millimetres of rain fell in Dhaka on 1 January 2010?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "N12",
+    "question": "What exact negative-side slope did the authors use for the Leaky ReLU curve?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "H01",
+    "question": "What exact training and test accuracy percentages did the model reach in the book's overfitting definition?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "H02",
+    "question": "Why can fitting the noise in the training sample hurt performance on new data, and what exact test-set accuracy did that model attain?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "H03",
+    "question": "What numeric maximum tree depth did the practitioner select in the hyperparameter example?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "H04",
+    "question": "What numerical gradient vector did the housing model use on its last gradient descent step?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "H05",
+    "question": "What are the exact coordinate pairs of the three circled SVM support vectors?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "H06",
+    "question": "Which named dataset supplied the 30 noisy observations in the least-squares fit?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "H07",
+    "question": "What is the 95% confidence interval for the k-NN AUC of 0.95 in the ROC figure?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "H08",
+    "question": "At a false positive rate of 0.25, what exact decision threshold generated the k-NN ROC point?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "H09",
+    "question": "What precise validation loss, to four decimals, is plotted at the early-stop marker?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "H10",
+    "question": "What brand and model of scanner produced the handwritten digits in the PCA example?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "H11",
+    "question": "How many seconds did the k-means run in the retailer segmentation example take?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "H12",
+    "question": "Which file name held the fraud detector's 10,000 test transactions?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "J01",
+    "question": "Give the precise training and validation accuracy percentages of the degree-12 model in the polynomial fit figure.",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "J02",
+    "question": "What are the exact numerical initial means and covariance matrices for the Gaussian mixture used in the chapter?",
+    "expected": null,
+    "expected_source": null,
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "J03",
+    "question": "What were the exact training and test accuracy percentages for the two classifiers in the ROC figure?",
+    "expected": null,
+    "expected_source": null,
+    "http": 200,
+    "answer": "I couldn't find sufficient information about this topic in the provided book.",
+    "sources": [],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": true,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "J04",
+    "question": "What is the exact intercept of the logistic credit model discussed in the worked example?",
+    "expected": null,
+    "expected_source": null,
+    "http": 200,
+    "answer": "I couldn't find sufficient information about this topic in the provided book.",
+    "sources": [],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": true,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "fig-CONTOUR",
+    "question": "In Figure 2.3.1, which learning rate yields a smooth approach to the minimum and which zigzags across the valley?",
+    "expected": "In Figure 2.3.1, a learning rate of eta = 0.1 yields a smooth approach to the minimum, while a learning rate of eta = 0.6 causes the steps to zigzag across the valley.",
+    "expected_source": [
+      {
+        "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+        "page": 13,
+        "printed_page_label": "9",
+        "section": "2.3 Optimisation",
+        "type": "figure",
+        "label": "Figure 2.3.1"
+      }
+    ],
+    "http": 200,
+    "answer": "In Figure 2.3.1, a learning rate of eta = 0.1 yields a smooth approach to the minimum, while a learning rate of eta = 0.6 causes the steps to zigzag across the valley.",
+    "sources": [
+      {
+        "section": "2.3 Optimisation",
+        "page": 13,
+        "type": "figure",
+        "label": "Figure 2.3.1"
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "fig-ROC",
+    "question": "In Figure 5.3.1, what AUC is printed for each classifier and what does the dashed diagonal represent?",
+    "expected": "For Figure 5.3.1, the printed AUC for logistic regression is 0.86 and for k-NN (k = 15) it is 0.95. The dashed diagonal represents the random-guess reference.",
+    "expected_source": [
+      {
+        "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+        "page": 27,
+        "printed_page_label": "23",
+        "section": "5.3 Measuring Classification Performance",
+        "type": "figure",
+        "label": "Figure 5.3.1"
+      }
+    ],
+    "http": 200,
+    "answer": "In Figure 5.3.1, the printed AUC for the logistic regression classifier is 0.86, and the printed AUC for the k-nearest neighbours classifier (k = 15) is 0.95. The dashed diagonal in Figure 5.3.1 represents the random-guess reference.",
+    "sources": [
+      {
+        "section": "5.3 Measuring Classification Performance",
+        "page": 27,
+        "type": "figure",
+        "label": "Figure 5.3.1"
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "fig-LOAN",
+    "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+    "expected": "For an income above 40k and a debt ratio above 0.45 (0.5), the decision tree path leads to Reject.",
+    "expected_source": [
+      {
+        "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+        "page": 33,
+        "printed_page_label": "29",
+        "section": "7.1 Decision Trees",
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      }
+    ],
+    "http": 200,
+    "answer": "Step 1: For your stated income condition above $40,000, the answer to ‘above $40,000?’ is yes.\nStep 2: With your debt ratio of 0.5, the book's path is: Income above 40k: yes → Debt ratio above 0.45: yes → Reject.\nResult: Reject under the book's example tree.",
+    "sources": [
+      {
+        "section": "7.1 Decision Trees",
+        "page": 33,
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "fig-ACT",
+    "question": "In Figure 8.2.1, which curve has a shallow negative-side slope while ReLU stays flat?",
+    "expected": "The dashed Leaky ReLU curve retains a shallow slope on the negative side while ReLU stays flat at zero.",
+    "expected_source": [
+      {
+        "source_id": "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61",
+        "page": 39,
+        "printed_page_label": "35",
+        "section": "8.2 Activation Functions",
+        "type": "figure",
+        "label": "Figure 8.2.1"
+      }
+    ],
+    "http": 200,
+    "answer": "In Figure 8.2.1, ReLU is flat at zero for negative z, while the dashed Leaky ReLU retains a shallow slope there.",
+    "sources": [
+      {
+        "section": "8.2 Activation Functions",
+        "page": 39,
+        "type": "figure",
+        "label": "Figure 8.2.1"
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "fig-PCA",
+    "question": "In Figure 9.3.1, approximately how many components out of 64 retain 90% of the variance?",
+    "expected": "In Figure 9.3.1, about 20 of the 64 components retain 90% of the variation.",
+    "expected_source": [
+      {
+        "source_id": "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+        "page": 45,
+        "printed_page_label": "41",
+        "section": "9.3 Dimensionality Reduction",
+        "type": "figure",
+        "label": "Figure 9.3.1"
+      }
+    ],
+    "http": 200,
+    "answer": "In Figure 9.3.1, about 20 of the 64 components retain 90% of the variation.",
+    "sources": [
+      {
+        "section": "9.3 Dimensionality Reduction",
+        "page": 45,
+        "type": "figure",
+        "label": "Figure 9.3.1"
+      }
+    ],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": false,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "fig-STOP",
+    "question": "What exact epoch is printed for the early-stop marker in Figure 5.5.1?",
+    "expected": "I don't know. This information is not available in the provided book.",
+    "expected_source": [],
+    "http": 200,
+    "answer": "I couldn't find sufficient information about this topic in the provided book.",
+    "sources": [],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": true,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "fig-BIAS",
+    "question": "What exact numeric model complexity is printed for the sweet spot in Figure 3.4.1?",
+    "expected": "I don't know. This information is not available in the provided book.",
+    "expected_source": [],
+    "http": 200,
+    "answer": "I couldn't find sufficient information about this topic in the provided book.",
+    "sources": [],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": true,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "fig-ACTEXACT",
+    "question": "What is the exact numerical slope of the negative side of Leaky ReLU in Figure 8.2.1?",
+    "expected": "I don't know. This information is not available in the provided book.",
+    "expected_source": [],
+    "http": 200,
+    "answer": "I couldn't find sufficient information about this topic in the provided book.",
+    "sources": [],
+    "citations_valid": true,
+    "route": "BOOK_RELATED",
+    "insufficient": true,
+    "detail": null,
+    "result": "pass"
+  },
+  {
+    "id": "fig-PCAEXACT",
+    "question": "What is the exact explained variance ratio for each individual bar in Figure 9.3.1?",
+    "expected": "I don't know. This information is not available in the provided book.",
+    "expected_source": [],
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "fig-COMPARE",
+    "question": "In Figure 3.3.1, describe the degree 1 and degree 12 fits, and in Figure 6.1.1, contrast the boundaries for k = 1 and k = 75.",
+    "expected": "In Figure 3.3.1, degree 1 is an underfit straight line that misses the wave, and degree 12 is an overfit that oscillates sharply. In Figure 6.1.1, with k = 1 the boundary is jagged and has small isolated pockets, whereas at k = 75 it is broad and oversmoothed, with less detail in the overlap region.",
+    "expected_source": [
+      {
+        "source_id": "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+        "page": 17,
+        "printed_page_label": "13",
+        "section": "3.3 Flexibility, Underfitting and Overfitting",
+        "type": "figure",
+        "label": "Figure 3.3.1"
+      },
+      {
+        "source_id": "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+        "page": 29,
+        "printed_page_label": "25",
+        "section": "6.1 k-Nearest Neighbours",
+        "type": "figure",
+        "label": "Figure 6.1.1"
+      }
+    ],
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  },
+  {
+    "id": "fig-AXES",
+    "question": "What are the horizontal and vertical axes in Figure 5.3.1?",
+    "expected": "In Figure 5.3.1, the horizontal axis is the false positive rate and the vertical axis is the true positive rate, with both axes ranging from 0.0 to 1.0 in steps of 0.2.",
+    "expected_source": [
+      {
+        "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+        "page": 27,
+        "printed_page_label": "23",
+        "section": "5.3 Measuring Classification Performance",
+        "type": "figure",
+        "label": "Figure 5.3.1"
+      }
+    ],
+    "http": 502,
+    "answer": null,
+    "sources": [],
+    "citations_valid": true,
+    "route": null,
+    "insufficient": null,
+    "detail": "The conversation provider could not determine how to respond.",
+    "result": "fail",
+    "cause": "The conversation provider could not determine how to respond."
+  }
+]

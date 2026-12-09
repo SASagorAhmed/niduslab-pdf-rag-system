@@ -1,0 +1,68 @@
+{
+  "mode": "live",
+  "frozen_ranking": {},
+  "rows": [
+    {
+      "id": "W03",
+      "question": "Which animal wins with class scores 2.0, 1.0 and 0.1, and what probability does it get?",
+      "expected_pages": [],
+      "plan": [
+        {
+          "question": "Which animal wins with class scores 2.0, 1.0 and 0.1",
+          "search": "Which animal wins with class scores 2.0, 1.0 and 0.1",
+          "interpretation": null
+        },
+        {
+          "question": "what probability does it get?",
+          "search": "Which animal wins with class scores 2.0, 1.0 and 0.1, and what probability does it get?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+          "page": 22,
+          "facets": {
+            "1": {
+              "question": "Which animal wins with class scores 2.0, 1.0 and 0.1",
+              "interpretation": null
+            },
+            "2": {
+              "question": "what probability does it get?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 7,
+          "text_chars": 321
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"With class scores of 2.0 for “cat”, 1.0 for “dog”, and 0.1 for “rabbit”, the model predicts “cat” and converts these scores to a probability of about 66%.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c\",\n          \"excerpt_id\": \"e-5e3776387d9331fb0f83\"\n        }\n      ],\n      \"facet_ids\": [\n        1,\n        2\n      ]\n    }\n  ]\n}",
+      "answer": "With class scores of 2.0 for “cat”, 1.0 for “dog”, and 0.1 for “rabbit”, the model predicts “cat” and converts these scores to a probability of about 66%.",
+      "sources": [
+        {
+          "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+          "page": 22,
+          "printed_page_label": "18",
+          "section": "4.3 More Than Two Classes",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.7781506999745034,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+          "quote": "From scores to probabilities 4.3 More Than Two Classes A three-class model outputs scores of 2.0 for “cat”, 1.0 for “dog” and 0.1 for “rabbit”. Softmax converts these to probabilities of about 66%, 24% and 10%. The model predicts “cat”, but it is noticeably less certain than the gap between the raw scores might suggest."
+        }
+      ],
+      "calculation": null,
+      "ms": 3079.899700009264
+    }
+  ],
+  "original_files_accounted_for": 234,
+  "baseline_unchanged": 233,
+  "hashes_stable_during_run": true
+}

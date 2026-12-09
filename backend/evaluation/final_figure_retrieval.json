@@ -1,0 +1,274 @@
+{
+  "rows": [
+    {
+      "question": "Where does the dashed new-data arrow return after deployment?",
+      "figure": "Figure 1.5.1",
+      "expected_page": 8,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 1.5.1 show?",
+      "figure": "Figure 1.5.1",
+      "expected_page": 8,
+      "hybrid": 62,
+      "reranked": 63
+    },
+    {
+      "question": "Which Gaussian is widest and what correlation is printed in the bivariate panel?",
+      "figure": "Figure 2.2.1",
+      "expected_page": 12,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 2.2.1 show?",
+      "figure": "Figure 2.2.1",
+      "expected_page": 12,
+      "hybrid": 3,
+      "reranked": 1
+    },
+    {
+      "question": "How does the contour path differ at learning rates 0.1 and 0.6?",
+      "figure": "Figure 2.3.1",
+      "expected_page": 13,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 2.3.1 show?",
+      "figure": "Figure 2.3.1",
+      "expected_page": 13,
+      "hybrid": 22,
+      "reranked": 23
+    },
+    {
+      "question": "What fitted slope and intercept are printed on the scatter plot?",
+      "figure": "Figure 3.2.1",
+      "expected_page": 16,
+      "hybrid": 2,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 3.2.1 show?",
+      "figure": "Figure 3.2.1",
+      "expected_page": 16,
+      "hybrid": 3,
+      "reranked": 1
+    },
+    {
+      "question": "Which polynomial degree oscillates most on the noisy observations?",
+      "figure": "Figure 3.3.1",
+      "expected_page": 17,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 3.3.1 show?",
+      "figure": "Figure 3.3.1",
+      "expected_page": 17,
+      "hybrid": 1,
+      "reranked": 2
+    },
+    {
+      "question": "How do bias squared, variance and test error change with model complexity?",
+      "figure": "Figure 3.4.1",
+      "expected_page": 18,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 3.4.1 show?",
+      "figure": "Figure 3.4.1",
+      "expected_page": 18,
+      "hybrid": 14,
+      "reranked": 16
+    },
+    {
+      "question": "Where does the sigmoid pass through 0.5 and what does the black line represent?",
+      "figure": "Figure 4.1.1",
+      "expected_page": 21,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 4.1.1 show?",
+      "figure": "Figure 4.1.1",
+      "expected_page": 21,
+      "hybrid": 4,
+      "reranked": 1
+    },
+    {
+      "question": "Which fold is held out in the third round of the five-fold cross-validation diagram?",
+      "figure": "Figure 5.2.1",
+      "expected_page": 25,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 5.2.1 show?",
+      "figure": "Figure 5.2.1",
+      "expected_page": 25,
+      "hybrid": 13,
+      "reranked": 15
+    },
+    {
+      "question": "What are the AUCs for k-NN and logistic regression in the ROC curves figure?",
+      "figure": "Figure 5.3.1",
+      "expected_page": 27,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 5.3.1 show?",
+      "figure": "Figure 5.3.1",
+      "expected_page": 27,
+      "hybrid": 24,
+      "reranked": 25
+    },
+    {
+      "question": "Which loss keeps falling after the early-stop marker and which levels out or rises?",
+      "figure": "Figure 5.5.1",
+      "expected_page": 27,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 5.5.1 show?",
+      "figure": "Figure 5.5.1",
+      "expected_page": 27,
+      "hybrid": 4,
+      "reranked": 1
+    },
+    {
+      "question": "How does the decision boundary change between one and seventy-five nearest neighbours?",
+      "figure": "Figure 6.1.1",
+      "expected_page": 29,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 6.1.1 show?",
+      "figure": "Figure 6.1.1",
+      "expected_page": 29,
+      "hybrid": 14,
+      "reranked": 1
+    },
+    {
+      "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+      "figure": "Figure 7.1.1",
+      "expected_page": 33,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 7.1.1 show?",
+      "figure": "Figure 7.1.1",
+      "expected_page": 33,
+      "hybrid": 14,
+      "reranked": 15
+    },
+    {
+      "question": "At p = 0.5 what does the impurity plot show for entropy, twice Gini and misclassification?",
+      "figure": "Figure 7.1.2",
+      "expected_page": 34,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 7.1.2 show?",
+      "figure": "Figure 7.1.2",
+      "expected_page": 34,
+      "hybrid": 58,
+      "reranked": 59
+    },
+    {
+      "question": "How many circled support vectors appear in the linear SVM panel and what do the dashed lines mean?",
+      "figure": "Figure 7.3.1",
+      "expected_page": 36,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 7.3.1 show?",
+      "figure": "Figure 7.3.1",
+      "expected_page": 36,
+      "hybrid": 3,
+      "reranked": 1
+    },
+    {
+      "question": "How many nodes are shown in each of the four layers of the fully connected network?",
+      "figure": "Figure 8.1.1",
+      "expected_page": 39,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 8.1.1 show?",
+      "figure": "Figure 8.1.1",
+      "expected_page": 39,
+      "hybrid": 4,
+      "reranked": 1
+    },
+    {
+      "question": "Which activation stays flat at zero for negative inputs and which has a shallow slope?",
+      "figure": "Figure 8.2.1",
+      "expected_page": 39,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 8.2.1 show?",
+      "figure": "Figure 8.2.1",
+      "expected_page": 39,
+      "hybrid": 8,
+      "reranked": 14
+    },
+    {
+      "question": "What do the black crosses mark across the k-means panels?",
+      "figure": "Figure 9.1.1",
+      "expected_page": 43,
+      "hybrid": 1,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 9.1.1 show?",
+      "figure": "Figure 9.1.1",
+      "expected_page": 43,
+      "hybrid": 15,
+      "reranked": 17
+    },
+    {
+      "question": "Approximately how many of 64 principal components retain 90% of the variance?",
+      "figure": "Figure 9.3.1",
+      "expected_page": 45,
+      "hybrid": 2,
+      "reranked": 1
+    },
+    {
+      "question": "What visual details does Figure 9.3.1 show?",
+      "figure": "Figure 9.3.1",
+      "expected_page": 45,
+      "hybrid": 1,
+      "reranked": 1
+    }
+  ],
+  "metrics": {
+    "hybrid": {
+      "recall_at_1": 0.5,
+      "recall_at_3": 0.638889,
+      "recall_at_5": 0.722222,
+      "mean_reciprocal_rank": 0.593149,
+      "answerable_questions": 36,
+      "correct_sources_at_5": 26
+    },
+    "reranked": {
+      "recall_at_1": 0.722222,
+      "recall_at_3": 0.75,
+      "recall_at_5": 0.75,
+      "mean_reciprocal_rank": 0.7484,
+      "answerable_questions": 36,
+      "correct_sources_at_5": 27
+    }
+  }
+}

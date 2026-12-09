@@ -1,0 +1,1585 @@
+[
+  {
+    "label": "Table 1.2.1",
+    "section": "1.2 Data, Features and Targets",
+    "caption": "A toy housing dataset. Each row is one example; the last column is the target.",
+    "pdf": 6,
+    "printed": "2",
+    "axis_labels": {},
+    "headers": [
+      "House",
+      "Area (m2)",
+      "Bedrooms",
+      "Age (years)",
+      "Distance to centre (km)",
+      "Price ($1000)"
+    ],
+    "rows": [
+      [
+        "1",
+        "82",
+        "2",
+        "15",
+        "6.5",
+        "210"
+      ],
+      [
+        "2",
+        "120",
+        "3",
+        "4",
+        "9.0",
+        "345"
+      ],
+      [
+        "3",
+        "65",
+        "1",
+        "32",
+        "2.1",
+        "190"
+      ],
+      [
+        "4",
+        "150",
+        "4",
+        "10",
+        "14.2",
+        "360"
+      ],
+      [
+        "5",
+        "98",
+        "3",
+        "22",
+        "4.8",
+        "268"
+      ]
+    ],
+    "visual_diffs": [
+      [
+        0,
+        1,
+        "Area (m2)",
+        "Area (m²)"
+      ]
+    ],
+    "dimensions_equal": true,
+    "active_matches": false,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 1.2.1.",
+        "hybrid": 2,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned A toy housing dataset. Each row is one example; the last column is the target.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 1.2.1, what information is in the row for 1?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 1.2.1, list the entries under Area (m2).",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 1.2.1, what is the entry under Area (m2) for 1?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 1.2.1, compare the Area (m2) values for 1 and 2.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Which home in the toy sales data is farthest from the centre?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table 1.3.1",
+    "section": "1.3 Types of Learning",
+    "caption": "The main learning paradigms at a glance.",
+    "pdf": 7,
+    "printed": "3",
+    "axis_labels": {},
+    "headers": [
+      "Paradigm",
+      "Training signal",
+      "Typical goal",
+      "Example algorithms"
+    ],
+    "rows": [
+      [
+        "Supervised",
+        "Inputs with correct labels",
+        "Predict labels for new cases",
+        "Linear and logistic regression, trees, SVM, neural networks"
+      ],
+      [
+        "Unsupervised",
+        "Inputs only",
+        "Discover hidden structure",
+        "k-means, Gaussian mixtures, PCA"
+      ],
+      [
+        "Reinforcement",
+        "Rewards from actions",
+        "Maximise long-term reward",
+        "Q-learning, policy-gradient methods"
+      ],
+      [
+        "Self-supervised",
+        "Labels derived from the data itself",
+        "Learn reusable representations",
+        "Masked-word prediction, contrastive learning"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 1.3.1.",
+        "hybrid": null,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned The main learning paradigms at a glance.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 1.3.1, what information is in the row for Supervised?",
+        "hybrid": 5,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 1.3.1, list the entries under Training signal.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 1.3.1, what is the entry under Training signal for Supervised?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 1.3.1, compare the Training signal values for Supervised and Unsupervised.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Which paradigm learns from rewards earned by actions?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table 2.3.1",
+    "section": "2.3 Optimisation",
+    "caption": "Optimisation methods compared.",
+    "pdf": 13,
+    "printed": "9",
+    "axis_labels": {},
+    "headers": [
+      "Method",
+      "Cost per step",
+      "Stability",
+      "Typical use"
+    ],
+    "rows": [
+      [
+        "Batch gradient descent",
+        "whole dataset",
+        "very smooth",
+        "small, convex problems"
+      ],
+      [
+        "Stochastic (SGD)",
+        "one example",
+        "noisy",
+        "streaming or very large data"
+      ],
+      [
+        "Mini-batch SGD",
+        "small batch",
+        "balanced",
+        "standard for neural networks"
+      ],
+      [
+        "SGD with momentum",
+        "small batch",
+        "smoother",
+        "deep networks, long valleys"
+      ],
+      [
+        "Adam",
+        "small batch",
+        "robust default",
+        "most deep-learning applications"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 2.3.1.",
+        "hybrid": null,
+        "rerank": null,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned Optimisation methods compared.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 2.3.1, what information is in the row for Batch gradient descent?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 2.3.1, list the entries under Cost per step.",
+        "hybrid": 2,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 2.3.1, what is the entry under Cost per step for Batch gradient descent?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 2.3.1, compare the Cost per step values for Batch gradient descent and Stochastic (SGD).",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Which optimisation method is used for streaming data?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table 3.5.1",
+    "section": "3.5 Regularisation",
+    "caption": "Ordinary, ridge and lasso regression compared.",
+    "pdf": 18,
+    "printed": "14",
+    "axis_labels": {},
+    "headers": [
+      "",
+      "Ordinary least squares",
+      "Ridge",
+      "Lasso"
+    ],
+    "rows": [
+      [
+        "Penalty on weights",
+        "none",
+        "sum of squares",
+        "sum of absolute values"
+      ],
+      [
+        "Direct formula available",
+        "yes",
+        "yes",
+        "no"
+      ],
+      [
+        "Sets weights exactly to zero",
+        "no",
+        "no",
+        "yes"
+      ],
+      [
+        "Handles correlated features",
+        "poorly",
+        "well",
+        "keeps one, drops others"
+      ],
+      [
+        "Main benefit",
+        "simplicity",
+        "stability",
+        "feature selection"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 3.5.1.",
+        "hybrid": null,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned Ordinary, ridge and lasso regression compared.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 3.5.1, what information is in the row for Penalty on weights?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 3.5.1, list the entries under Ordinary least squares.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 3.5.1, what is the entry under Ordinary least squares for Penalty on weights?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 3.5.1, compare the Ordinary least squares values for Penalty on weights and Direct formula available.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Does Ridge Regression set some model weights exactly to zero?",
+        "hybrid": 3,
+        "rerank": 2,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table 4.4.1",
+    "section": "4.4 Generative and Discriminative Approaches",
+    "caption": "Generative versus discriminative classification.",
+    "pdf": 22,
+    "printed": "18",
+    "axis_labels": {},
+    "headers": [
+      "",
+      "Generative",
+      "Discriminative"
+    ],
+    "rows": [
+      [
+        "What it learns",
+        "how each class produces data",
+        "where the class boundary lies"
+      ],
+      [
+        "Examples",
+        "Naïve Bayes, discriminant analysis",
+        "logistic regression, SVM, neural nets"
+      ],
+      [
+        "With little data",
+        "often better",
+        "may overfit"
+      ],
+      [
+        "With lots of data",
+        "limited by its assumptions",
+        "usually more accurate"
+      ],
+      [
+        "Can create new examples",
+        "yes",
+        "no"
+      ],
+      [
+        "Missing feature values",
+        "handled naturally",
+        "need filling in first"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 4.4.1.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned Generative versus discriminative classification.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 4.4.1, what information is in the row for What it learns?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 4.4.1, list the entries under Generative.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 4.4.1, what is the entry under Generative for What it learns?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 4.4.1, compare the Generative values for What it learns and Examples.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Which classifier family models how each class produces data?",
+        "hybrid": 2,
+        "rerank": 2,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table 5.3.1",
+    "section": "5.3 Measuring Classification Performance",
+    "caption": "The binary confusion matrix.",
+    "pdf": 25,
+    "printed": "21",
+    "axis_labels": {
+      "columns": "Predicted",
+      "rows": "Actual"
+    },
+    "headers": [
+      "",
+      "Positive",
+      "Negative"
+    ],
+    "rows": [
+      [
+        "Positive",
+        "True positive (TP)",
+        "False negative (FN)"
+      ],
+      [
+        "Negative",
+        "False positive (FP)",
+        "True negative (TN)"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 5.3.1.",
+        "hybrid": 2,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned The binary confusion matrix.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 5.3.1, what information is in the row for Positive?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 5.3.1, list the entries under Positive.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 5.3.1, what is the entry under Positive for Positive?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 5.3.1, compare the Positive values for Positive and Negative.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "What is it called when a truly positive case is predicted negative?",
+        "hybrid": 3,
+        "rerank": 4,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table 5.3.2",
+    "section": "5.3 Measuring Classification Performance",
+    "caption": "Classification measures derived from the confusion matrix.",
+    "pdf": 26,
+    "printed": "22",
+    "axis_labels": {},
+    "headers": [
+      "Measure",
+      "Calculation",
+      "Question answered"
+    ],
+    "rows": [
+      [
+        "Accuracy",
+        "(TP + TN) / all",
+        "What fraction is correct?"
+      ],
+      [
+        "Precision",
+        "TP / (TP + FP)",
+        "How reliable are the alarms?"
+      ],
+      [
+        "Recall",
+        "TP / (TP + FN)",
+        "How many positives were found?"
+      ],
+      [
+        "Specificity",
+        "TN / (TN + FP)",
+        "How many negatives were cleared?"
+      ],
+      [
+        "F1 score",
+        "harmonic mean of precision and recall",
+        "Balance of the two"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 5.3.2.",
+        "hybrid": 3,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned Classification measures derived from the confusion matrix.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 5.3.2, what information is in the row for Accuracy?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 5.3.2, list the entries under Calculation.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 5.3.2, what is the entry under Calculation for Accuracy?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 5.3.2, compare the Calculation values for Accuracy and Precision.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "What measure divides true negatives by true negatives plus false positives?",
+        "hybrid": 3,
+        "rerank": null,
+        "gate": "previous_relevance_fallback",
+        "reaches": false,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table 5.5.1",
+    "section": "5.5 Diagnosing Problems",
+    "caption": "Reading training and validation errors.",
+    "pdf": 28,
+    "printed": "24",
+    "axis_labels": {},
+    "headers": [
+      "Training error",
+      "Validation error",
+      "Diagnosis",
+      "Remedies"
+    ],
+    "rows": [
+      [
+        "High",
+        "High",
+        "Underfitting (high bias)",
+        "richer features, more flexible model, less regularisation, longer training"
+      ],
+      [
+        "Low",
+        "High",
+        "Overfitting (high variance)",
+        "more data, regularisation, simpler model, early stopping, augmentation"
+      ],
+      [
+        "Low",
+        "Low and close",
+        "Good fit",
+        "confirm once on the test set"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 5.5.1.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned Reading training and validation errors.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 5.5.1, what information is in the row for High?",
+        "hybrid": 3,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 5.5.1, list the entries under Validation error.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 5.5.1, what is the entry under Validation error for High?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 5.5.1, compare the Validation error values for High and Low.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "What does low training error but high validation error suggest?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table 6.1.1",
+    "section": "6.1 k-Nearest Neighbours",
+    "caption": "Common distance measures and where they are used.",
+    "pdf": 30,
+    "printed": "26",
+    "axis_labels": {},
+    "headers": [
+      "Distance",
+      "Idea",
+      "Typical use"
+    ],
+    "rows": [
+      [
+        "Euclidean",
+        "straight-line distance",
+        "continuous measurements"
+      ],
+      [
+        "Manhattan",
+        "sum of differences along each axis",
+        "grid-like data, robustness to outliers"
+      ],
+      [
+        "Cosine",
+        "difference in direction only",
+        "documents, word and image embeddings"
+      ],
+      [
+        "Hamming",
+        "number of positions that differ",
+        "binary codes, categorical data"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 6.1.1.",
+        "hybrid": null,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned Common distance measures and where they are used.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 6.1.1, what information is in the row for Euclidean?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 6.1.1, list the entries under Idea.",
+        "hybrid": null,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 6.1.1, what is the entry under Idea for Euclidean?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 6.1.1, compare the Idea values for Euclidean and Manhattan.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Which distance measure counts the positions that differ?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table 6.2.1",
+    "section": "6.2 Naïve Bayes",
+    "caption": "k-nearest neighbours versus Naïve Bayes.",
+    "pdf": 31,
+    "printed": "27",
+    "axis_labels": {},
+    "headers": [
+      "",
+      "k-NN",
+      "Naïve Bayes"
+    ],
+    "rows": [
+      [
+        "Training effort",
+        "none (stores data)",
+        "one pass of counting"
+      ],
+      [
+        "Prediction effort",
+        "high (compares with all data)",
+        "very low"
+      ],
+      [
+        "Main assumption",
+        "similar inputs, similar outputs",
+        "features independent within class"
+      ],
+      [
+        "Needs feature scaling",
+        "yes",
+        "no"
+      ],
+      [
+        "Many features",
+        "struggles",
+        "handles well"
+      ],
+      [
+        "Typical strength",
+        "flexible boundaries",
+        "text classification"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 6.2.1.",
+        "hybrid": null,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned k-nearest neighbours versus Naïve Bayes.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 6.2.1, what information is in the row for Training effort?",
+        "hybrid": null,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 6.2.1, list the entries under k-NN.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 6.2.1, what is the entry under k-NN for Training effort?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 6.2.1, compare the k-NN values for Training effort and Prediction effort.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Which classifier stores data and compares it at prediction time?",
+        "hybrid": null,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table 7.2.1",
+    "section": "7.2 Ensemble Methods",
+    "caption": "Bagging versus boosting.",
+    "pdf": 35,
+    "printed": "31",
+    "axis_labels": {},
+    "headers": [
+      "",
+      "Bagging / random forest",
+      "Gradient boosting"
+    ],
+    "rows": [
+      [
+        "How learners are trained",
+        "independently, in parallel",
+        "one after another"
+      ],
+      [
+        "Typical base learner",
+        "deep trees",
+        "shallow trees"
+      ],
+      [
+        "Mainly reduces",
+        "variance",
+        "bias"
+      ],
+      [
+        "Risk of overfitting",
+        "low",
+        "higher; needs early stopping"
+      ],
+      [
+        "Key settings",
+        "number of trees, features per split",
+        "number of trees, depth, learning rate"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 7.2.1.",
+        "hybrid": null,
+        "rerank": null,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned Bagging versus boosting.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 7.2.1, what information is in the row for How learners are trained?",
+        "hybrid": null,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 7.2.1, list the entries under Bagging / random forest.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 7.2.1, what is the entry under Bagging / random forest for How learners are trained?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 7.2.1, compare the Bagging / random forest values for How learners are trained and Typical base learner.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "What ensemble trains shallow trees one after another?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table 7.3.1",
+    "section": "7.3 Support Vector Machines",
+    "caption": "Common kernels.",
+    "pdf": 36,
+    "printed": "32",
+    "axis_labels": {},
+    "headers": [
+      "Kernel",
+      "Effect",
+      "Settings to tune"
+    ],
+    "rows": [
+      [
+        "Linear",
+        "straight boundaries in the original space",
+        "C only"
+      ],
+      [
+        "Polynomial",
+        "boundaries built from feature interactions",
+        "degree, C"
+      ],
+      [
+        "Radial basis function",
+        "smooth, flexible, local boundaries",
+        "width (gamma), C"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 7.3.1.",
+        "hybrid": null,
+        "rerank": null,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned Common kernels.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 7.3.1, what information is in the row for Linear?",
+        "hybrid": null,
+        "rerank": null,
+        "gate": "no_qualifying_parent",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 7.3.1, list the entries under Effect.",
+        "hybrid": 3,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 7.3.1, what is the entry under Effect for Linear?",
+        "hybrid": 3,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 7.3.1, compare the Effect values for Linear and Polynomial.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Which SVM kernel tunes gamma as well as C?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table 8.2.1",
+    "section": "8.2 Activation Functions",
+    "caption": "Activation functions at a glance.",
+    "pdf": 40,
+    "printed": "36",
+    "axis_labels": {},
+    "headers": [
+      "Name",
+      "Output range",
+      "Typical role and notes"
+    ],
+    "rows": [
+      [
+        "Sigmoid",
+        "0 to 1",
+        "output for binary classification; saturates"
+      ],
+      [
+        "tanh",
+        "−1 to 1",
+        "centred on zero; saturates; common in recurrent nets"
+      ],
+      [
+        "ReLU",
+        "0 upwards",
+        "default for hidden layers; fast and simple"
+      ],
+      [
+        "Leaky ReLU",
+        "all values",
+        "small slope for negatives avoids “dead” units"
+      ],
+      [
+        "Softmax",
+        "0 to 1, sums to 1",
+        "output layer for multiclass classification"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 8.2.1.",
+        "hybrid": 2,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned Activation functions at a glance.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 8.2.1, what information is in the row for Sigmoid?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 8.2.1, list the entries under Output range.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 8.2.1, what is the entry under Output range for Sigmoid?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 8.2.1, compare the Output range values for Sigmoid and tanh.",
+        "hybrid": 1,
+        "rerank": 2,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Which activation is used for multiclass output?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table 9.3.1",
+    "section": "9.3 Dimensionality Reduction",
+    "caption": "Summary of the unsupervised methods in this chapter.",
+    "pdf": 46,
+    "printed": "42",
+    "axis_labels": {},
+    "headers": [
+      "Method",
+      "Output",
+      "How it is fitted",
+      "Main choice"
+    ],
+    "rows": [
+      [
+        "k-means",
+        "one cluster per example",
+        "assign–update rounds",
+        "number of clusters"
+      ],
+      [
+        "Gaussian mixture",
+        "membership probabilities",
+        "expectation–maximisation",
+        "number and shape of components"
+      ],
+      [
+        "DBSCAN",
+        "clusters of any shape, plus noise",
+        "density search",
+        "neighbourhood size"
+      ],
+      [
+        "PCA",
+        "compact coordinates",
+        "eigendecomposition",
+        "number of components"
+      ],
+      [
+        "Autoencoder",
+        "learned compact code",
+        "back-propagation",
+        "size of the bottleneck"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table 9.3.1.",
+        "hybrid": null,
+        "rerank": null,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned Summary of the unsupervised methods in this chapter.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 9.3.1, what information is in the row for k-means?",
+        "hybrid": 5,
+        "rerank": 2,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 9.3.1, list the entries under Output.",
+        "hybrid": null,
+        "rerank": null,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 9.3.1, what is the entry under Output for k-means?",
+        "hybrid": 2,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table 9.3.1, compare the Output values for k-means and Gaussian mixture.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Which unsupervised method uses a neighbourhood size and finds arbitrary-shaped clusters?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  },
+  {
+    "label": "Table A.1.1",
+    "section": "A.1 Algorithm Selection Guide",
+    "caption": "A practical guide to the algorithms in this book.",
+    "pdf": 47,
+    "printed": "43",
+    "axis_labels": {},
+    "headers": [
+      "Algorithm",
+      "Interpretability",
+      "Needs scaling",
+      "Scales to big data",
+      "Best suited for"
+    ],
+    "rows": [
+      [
+        "Linear / logistic regression",
+        "high",
+        "yes",
+        "yes",
+        "baselines, explanation, many sparse features"
+      ],
+      [
+        "k-nearest neighbours",
+        "medium",
+        "yes",
+        "slow",
+        "small, low-dimensional data"
+      ],
+      [
+        "Naïve Bayes",
+        "medium",
+        "no",
+        "yes",
+        "text classification"
+      ],
+      [
+        "Decision tree",
+        "high",
+        "no",
+        "yes",
+        "readable rules, mixed feature types"
+      ],
+      [
+        "Random forest",
+        "medium",
+        "no",
+        "yes",
+        "robust default for tables"
+      ],
+      [
+        "Gradient boosting",
+        "low",
+        "no",
+        "yes",
+        "highest accuracy on tables"
+      ],
+      [
+        "Kernel SVM",
+        "low",
+        "yes",
+        "slow",
+        "medium-sized, high-dimensional data"
+      ],
+      [
+        "Neural network",
+        "low",
+        "yes",
+        "yes",
+        "images, audio, text, very large data"
+      ]
+    ],
+    "visual_diffs": [],
+    "dimensions_equal": true,
+    "active_matches": true,
+    "index": 1,
+    "tests": [
+      {
+        "q": "Show Table A.1.1.",
+        "hybrid": null,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Find the table captioned A practical guide to the algorithms in this book.",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table A.1.1, what information is in the row for Linear / logistic regression?",
+        "hybrid": null,
+        "rerank": null,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table A.1.1, list the entries under Interpretability.",
+        "hybrid": 4,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table A.1.1, what is the entry under Interpretability for Linear / logistic regression?",
+        "hybrid": null,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "In Table A.1.1, compare the Interpretability values for Linear / logistic regression and k-nearest neighbours.",
+        "hybrid": 2,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      },
+      {
+        "q": "Which algorithm is the robust default for tables?",
+        "hybrid": 1,
+        "rerank": 1,
+        "gate": "previous_relevance_fallback",
+        "reaches": true,
+        "plan_failure": null
+      }
+    ]
+  }
+]

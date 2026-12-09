@@ -1,0 +1,88 @@
+{
+  "mode": "live",
+  "frozen_ranking": {},
+  "rows": [
+    {
+      "id": "GRAD_RATE",
+      "question": "Explain gradient descent and learning rate.",
+      "expected_pages": [
+        13
+      ],
+      "plan": [
+        {
+          "question": "Explain gradient descent?",
+          "search": "Explain gradient descent?",
+          "interpretation": null
+        },
+        {
+          "question": "Explain learning rate?",
+          "search": "Explain learning rate?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "page": 13,
+          "facets": {
+            "1": {
+              "question": "Explain gradient descent?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 6,
+          "text_chars": 257
+        },
+        {
+          "source_id": "record-4ee73c9f699bb881d8616cebc09e3a7c06a6272d7ca2731ce7c1210da23c46e3",
+          "page": 13,
+          "facets": {
+            "1": {
+              "question": "Explain gradient descent?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 12,
+          "text_chars": 446
+        },
+        {
+          "source_id": "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0",
+          "page": 13,
+          "facets": {
+            "2": {
+              "question": "Explain learning rate?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 6,
+          "text_chars": 249
+        },
+        {
+          "source_id": "record-81145db8e0a090dff15cc3305defab846df8d0441609b729d9039d7760348373",
+          "page": 14,
+          "facets": {
+            "2": {
+              "question": "Explain learning rate?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 18,
+          "text_chars": 784
+        }
+      ],
+      "raw": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "gemini_api_error",
+      "gemini_called": true,
+      "gemini_seconds": 10.200440899992827,
+      "provider_status": 504,
+      "verified_quotes": [],
+      "calculation": null,
+      "ms": 12027.276500011794
+    }
+  ],
+  "original_files_accounted_for": 234,
+  "baseline_unchanged": 233,
+  "hashes_stable_during_run": true
+}

@@ -1,0 +1,143 @@
+{
+  "startup_ms": 8662.562199984677,
+  "rows": [
+    {
+      "id": "TB03",
+      "question": "Does ridge regression set weights exactly to zero, or is that lasso?",
+      "category": "table",
+      "expected": "The comparison table says no for Ridge and yes for Lasso.",
+      "gold_parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+      "http": 502,
+      "status": "gemini_api_error",
+      "provider_status": 503,
+      "gemini_called": true,
+      "gemini_ms": 3214.3434999743477,
+      "total_ms": 3938.8334000250325,
+      "response": {
+        "detail": "The answer provider is temporarily unavailable."
+      },
+      "citations": [],
+      "quotes": []
+    },
+    {
+      "id": "F05",
+      "question": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+      "category": "figure",
+      "expected": "The smaller rate approaches smoothly, while the larger rate zigzags.",
+      "gold_parent": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+      "http": 502,
+      "status": "unverified_citation",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 4851.257600006647,
+      "total_ms": 5531.233199988492,
+      "response": {
+        "detail": "The answer could not be verified."
+      },
+      "citations": [],
+      "quotes": []
+    },
+    {
+      "id": "M02",
+      "question": "What does the gradient-descent equation subtract from the old weights?",
+      "category": "formula",
+      "expected": "Learning rate times gradient.",
+      "gold_parent": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 4308.315300033428,
+      "total_ms": 4993.075300008059,
+      "response": {
+        "answer": "The gradient-descent equation subtracts the learning rate multiplied by the gradient from the old weights.",
+        "sources": [
+          {
+            "section": "2.3 Optimisation",
+            "page": 13,
+            "type": "formula",
+            "label": ""
+          }
+        ],
+        "evidence": [
+          [
+            "new weights = old weights − learning rate × gradient"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "page": 13,
+          "printed_page_label": "9",
+          "section": "2.3 Optimisation",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "quote": "new weights = old weights − learning rate × gradient"
+        }
+      ]
+    },
+    {
+      "id": "W03",
+      "question": "Which animal wins with class scores 2.0, 1.0 and 0.1, and what probability does it get?",
+      "category": "worked_example",
+      "expected": "Cat wins at about 66%.",
+      "gold_parent": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 6297.73990000831,
+      "total_ms": 6953.8755000103265,
+      "response": {
+        "answer": "The model predicts cat with a probability of about 66%.",
+        "sources": [
+          {
+            "section": "4.3 More Than Two Classes",
+            "page": 22,
+            "type": "formula",
+            "label": ""
+          }
+        ],
+        "evidence": [
+          [
+            "A three-class model outputs scores of 2.0 for “cat”, 1.0 for “dog” and 0.1 for “rabbit”.",
+            "Softmax converts these to probabilities of about 66%, 24% and 10%.",
+            "The model predicts “cat”"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+          "page": 22,
+          "printed_page_label": "18",
+          "section": "4.3 More Than Two Classes",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+          "quote": "A three-class model outputs scores of 2.0 for “cat”, 1.0 for “dog” and 0.1 for “rabbit”."
+        },
+        {
+          "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+          "quote": "Softmax converts these to probabilities of about 66%, 24% and 10%."
+        },
+        {
+          "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+          "quote": "The model predicts “cat”"
+        }
+      ]
+    }
+  ],
+  "protected_file_count": 234,
+  "protected_hashes_unchanged": true
+}

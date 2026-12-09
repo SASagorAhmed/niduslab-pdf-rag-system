@@ -1,0 +1,1164 @@
+{
+  "mode": "live",
+  "frozen_ranking": {},
+  "rows": [
+    {
+      "id": "F05",
+      "question": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+      "expected_pages": [
+        13
+      ],
+      "plan": [
+        {
+          "question": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+          "search": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "page": 13,
+          "facets": {
+            "1": {
+              "question": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 14,
+          "text_chars": 624
+        }
+      ],
+      "raw": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "gemini_api_error",
+      "gemini_called": true,
+      "gemini_seconds": 10.972255900036544,
+      "provider_status": 504,
+      "verified_quotes": [],
+      "calculation": null,
+      "ms": 11770.7575999666
+    },
+    {
+      "id": "ML1",
+      "question": "What is ML?",
+      "expected_pages": [
+        5
+      ],
+      "plan": [
+        {
+          "question": "What is ML?",
+          "search": "What is machine learning?",
+          "interpretation": "ML → machine learning (inferred from initials; not attested as an abbreviation in the book)"
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "page": 5,
+          "facets": {
+            "1": {
+              "question": "What is ML?",
+              "interpretation": "ML → machine learning (inferred from initials; not attested as an abbreviation in the book)"
+            }
+          },
+          "excerpt_count": 17,
+          "text_chars": 914
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"The initials ML likely refer to machine learning in this book's context, which is defined as the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer, noting that the abbreviation is inferred.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c\",\n          \"excerpt_id\": \"e-4bc43ddac1bcf9bf07a3\"\n        }\n      ],\n      \"facet_ids\": [\n        1\n      ]\n    }\n  ]\n}",
+      "answer": "The initials ML likely refer to machine learning in this book's context, which is defined as the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer, noting that the abbreviation is inferred.",
+      "sources": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "page": 5,
+          "printed_page_label": "1",
+          "section": "1.1 Defining Machine Learning",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 3.0510310999816284,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "quote": "Definition 1.1.1 (Machine learning). Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data."
+        }
+      ],
+      "calculation": null,
+      "ms": 4910.313300031703
+    },
+    {
+      "id": "ML2",
+      "question": "What does ML stand for?",
+      "expected_pages": [
+        5
+      ],
+      "plan": [
+        {
+          "question": "What does ML stand for?",
+          "search": "Define machine learning.",
+          "interpretation": "ML → machine learning (inferred from initials; not attested as an abbreviation in the book)"
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "page": 5,
+          "facets": {
+            "1": {
+              "question": "What does ML stand for?",
+              "interpretation": "ML → machine learning (inferred from initials; not attested as an abbreviation in the book)"
+            }
+          },
+          "excerpt_count": 17,
+          "text_chars": 914
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"In this book's context, ML likely refers to machine learning, though these initials are inferred as the abbreviation is not explicitly defined in the book.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c\",\n          \"excerpt_id\": \"e-fc56c7d3aa2f84af40d0\"\n        }\n      ],\n      \"facet_ids\": [1]\n    }\n  ]\n}",
+      "answer": "In this book's context, ML likely refers to machine learning, though these initials are inferred as the abbreviation is not explicitly defined in the book.",
+      "sources": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "page": 5,
+          "printed_page_label": "1",
+          "section": "1.1 Defining Machine Learning",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 4.792334400000982,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "quote": "Definition 1.1.1 (Machine learning)."
+        }
+      ],
+      "calculation": null,
+      "ms": 6539.466899994295
+    },
+    {
+      "id": "ML3",
+      "question": "Define machine learning.",
+      "expected_pages": [
+        5
+      ],
+      "plan": [
+        {
+          "question": "Define machine learning.",
+          "search": "Define machine learning.",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "page": 5,
+          "facets": {
+            "1": {
+              "question": "Define machine learning.",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 17,
+          "text_chars": 914
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c\",\n          \"excerpt_id\": \"e-4bc43ddac1bcf9bf07a3\"\n        }\n      ],\n      \"facet_ids\": [\n        1\n      ]\n    }\n  ]\n}",
+      "answer": "Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data.",
+      "sources": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "page": 5,
+          "printed_page_label": "1",
+          "section": "1.1 Defining Machine Learning",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.6972262999624945,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "quote": "Definition 1.1.1 (Machine learning). Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data."
+        }
+      ],
+      "calculation": null,
+      "ms": 2592.318399983924
+    },
+    {
+      "id": "ML4",
+      "question": "Explain machine learning in simple terms.",
+      "expected_pages": [
+        5
+      ],
+      "plan": [
+        {
+          "question": "Explain machine learning in simple terms.",
+          "search": "Explain machine learning in simple terms.",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "page": 5,
+          "facets": {
+            "1": {
+              "question": "Explain machine learning in simple terms.",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 17,
+          "text_chars": 914
+        },
+        {
+          "source_id": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "page": 2,
+          "facets": {
+            "1": {
+              "question": "Explain machine learning in simple terms.",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 38,
+          "text_chars": 1954
+        },
+        {
+          "source_id": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "page": 5,
+          "facets": {
+            "1": {
+              "question": "Explain machine learning in simple terms.",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 12,
+          "text_chars": 535
+        },
+        {
+          "source_id": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "page": 3,
+          "facets": {
+            "1": {
+              "question": "Explain machine learning in simple terms.",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 16,
+          "text_chars": 1244
+        },
+        {
+          "source_id": "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+          "page": 7,
+          "facets": {
+            "1": {
+              "question": "Explain machine learning in simple terms.",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 9,
+          "text_chars": 367
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c\",\n          \"excerpt_id\": \"e-4bc43ddac1bcf9bf07a3\"\n        }\n      ],\n      \"facet_ids\": [1]\n    },\n    {\n      \"text\": \"Instead of writing out rules rule by rule, machine learning builds programs whose behavior is shaped by data.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5\",\n          \"excerpt_id\": \"e-658d500f575c117304df\"\n        }\n      ],\n      \"facet_ids\": [1]\n    },\n    {\n      \"text\": \"Rather than listing suspicious words to catch spam which can grow unmanageable, machine learning allows an algorithm to discover for itself which patterns separate spam from genuine messages based on thousands of pre-marked e-mails.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447\",\n          \"excerpt_id\": \"e-f4fa8c0a38fdfe265ada\"\n        }\n      ],\n      \"facet_ids\": [1]\n    }\n  ]\n}",
+      "answer": "Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. Instead of writing out rules rule by rule, machine learning builds programs whose behavior is shaped by data. Rather than listing suspicious words to catch spam which can grow unmanageable, machine learning allows an algorithm to discover for itself which patterns separate spam from genuine messages based on thousands of pre-marked e-mails.",
+      "sources": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "page": 5,
+          "printed_page_label": "1",
+          "section": "1.1 Defining Machine Learning",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "source_id": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "page": 2,
+          "printed_page_label": "ii",
+          "section": "Preface",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "source_id": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "page": 5,
+          "printed_page_label": "1",
+          "section": "Chapter 1",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 4.085310299997218,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "quote": "Definition 1.1.1 (Machine learning). Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data."
+        },
+        {
+          "source_id": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "quote": "Machine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule. In little more than a decade it has moved from research laboratories into search engines, medical imaging, fraud detection, translation and almost every field that handles data at scale. As a result, many students, managers and practitioners now need a clear and precise understanding of the subject—what each method does, why it works, and when it is likely to fail."
+        },
+        {
+          "source_id": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "quote": "Imagine being asked to write a program that decides whether an incoming e-mail is spam. A first attempt might list suspicious words and flag any message that contains them. The list soon grows unmanageable, spammers change their vocabulary, and genuine messages are caught by mistake. The alternative is to collect thousands of e-mails that people have already marked as spam or not spam, and let an algorithm discover for itself which patterns separate the two groups. That alternative is machine learning."
+        }
+      ],
+      "calculation": null,
+      "ms": 5157.380599994212
+    },
+    {
+      "id": "ML5",
+      "question": "What is machine language?",
+      "expected_pages": [],
+      "plan": [
+        {
+          "question": "What is machine language?",
+          "search": "What is machine language?",
+          "interpretation": null
+        }
+      ],
+      "context": [],
+      "raw": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "no_qualifying_parent",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null,
+      "ms": 812.1778999920934
+    },
+    {
+      "id": "JOINT1",
+      "question": "What does overfitting do to training versus new-data performance, and what does adding one to every feature count prevent in a Naïve Bayes classifier?",
+      "expected_pages": [
+        16,
+        31
+      ],
+      "plan": [
+        {
+          "question": "What does overfitting do to training versus new-data performance",
+          "search": "What does overfitting do to training versus new-data performance",
+          "interpretation": null
+        },
+        {
+          "question": "what does adding one to every feature count prevent in a Naïve Bayes classifier?",
+          "search": "what does adding one to every feature count prevent in a Naïve Bayes classifier?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "facets": {
+            "1": {
+              "question": "What does overfitting do to training versus new-data performance",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 24,
+          "text_chars": 946
+        },
+        {
+          "source_id": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "page": 31,
+          "facets": {
+            "2": {
+              "question": "what does adding one to every feature count prevent in a Naïve Bayes classifier?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 24,
+          "text_chars": 1105
+        },
+        {
+          "source_id": "record-9d120c3903de3a5bf33a3e0bb175e13d8cdc5ac166e7eaeb7a6bf10fd2a9e877",
+          "page": 30,
+          "facets": {
+            "2": {
+              "question": "what does adding one to every feature count prevent in a Naïve Bayes classifier?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 12,
+          "text_chars": 486
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42\",\n          \"excerpt_id\": \"e-c0e219782361b06712b3\"\n        }\n      ],\n      \"facet_ids\": [\n        1\n      ]\n    },\n    {\n      \"text\": \"Laplace (add-one) smoothing adds a small imaginary count to every feature value in every class before probabilities are calculated. It prevents a value never seen with a class in training from receiving a probability of exactly zero, which would otherwise veto that class outright.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d\",\n          \"excerpt_id\": \"e-805b2cc8ed041693f166\"\n        }\n      ],\n      \"facet_ids\": [\n        2\n      ]\n    }\n  ]\n}",
+      "answer": "A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data. Laplace (add-one) smoothing adds a small imaginary count to every feature value in every class before probabilities are calculated. It prevents a value never seen with a class in training from receiving a probability of exactly zero, which would otherwise veto that class outright.",
+      "sources": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "source_id": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "page": 31,
+          "printed_page_label": "27",
+          "section": "6.2 Naïve Bayes",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 3.0305768999969587,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "quote": "Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data."
+        },
+        {
+          "source_id": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "quote": "Definition 6.2.2 (Laplace smoothing). Laplace (add-one) smoothing adds a small imaginary count to every feature value in every class before probabilities are calculated. It prevents a value never seen with a class in training from receiving a probability of exactly zero, which would otherwise veto that class outright."
+        }
+      ],
+      "calculation": null,
+      "ms": 5723.512199998368
+    },
+    {
+      "id": "JOINT2",
+      "question": "Which algorithms are slow to scale to big data, and does the loan tree approve income above 40k with a debt ratio of 0.5?",
+      "expected_pages": [
+        47,
+        33
+      ],
+      "plan": [
+        {
+          "question": "Which algorithms are slow to scale to big data",
+          "search": "Which algorithms are slow to scale to big data",
+          "interpretation": null
+        },
+        {
+          "question": "does the loan tree approve income above 40k with a debt ratio of 0.5?",
+          "search": "does the loan tree approve income above 40k with a debt ratio of 0.5?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "page": 47,
+          "facets": {
+            "1": {
+              "question": "Which algorithms are slow to scale to big data",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 13,
+          "text_chars": 733
+        },
+        {
+          "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "page": 33,
+          "facets": {
+            "2": {
+              "question": "does the loan tree approve income above 40k with a debt ratio of 0.5?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 18,
+          "text_chars": 766
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"The algorithms that are slow to scale to big data are k-nearest neighbours and Kernel SVM.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d\",\n          \"excerpt_id\": \"e-a3269387e55c00d01717\"\n        },\n        {\n          \"source_id\": \"record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d\",\n          \"excerpt_id\": \"e-55481d70b21ac4cebf09\"\n        }\n      ],\n      \"facet_ids\": [1]\n    },\n    {\n      \"text\": \"For an income above 40k with a debt ratio of 0.5 (which is above 0.45), the loan tree leads to Reject.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517\",\n          \"excerpt_id\": \"e-05c1dffcf4c40603fd2d\"\n        }\n      ],\n      \"facet_ids\": [2]\n    }\n  ]\n}",
+      "answer": "The algorithms that are slow to scale to big data are k-nearest neighbours and Kernel SVM. For an income above 40k with a debt ratio of 0.5 (which is above 0.45), the loan tree leads to Reject.",
+      "sources": [
+        {
+          "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "page": 47,
+          "printed_page_label": "43",
+          "section": "A.1 Algorithm Selection Guide",
+          "type": "table",
+          "label": "Table A.1.1"
+        },
+        {
+          "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "page": 33,
+          "printed_page_label": "29",
+          "section": "7.1 Decision Trees",
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 4.487738499999978,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "quote": "k-nearest neighbours | medium | yes | slow | small, low-dimensional data"
+        },
+        {
+          "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "quote": "Kernel SVM | low | yes | slow | medium-sized, high-dimensional data"
+        },
+        {
+          "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "quote": "Income above 40k: yes → Debt ratio above 0.45: yes → Reject"
+        }
+      ],
+      "calculation": null,
+      "ms": 6647.307000006549
+    },
+    {
+      "id": "JOINT3",
+      "question": "How does Ridge differ from Lasso on exact zero weights, and what is subtracted from the old weights in the gradient-descent equation?",
+      "expected_pages": [
+        18,
+        13
+      ],
+      "plan": [
+        {
+          "question": "How does Ridge differ from Lasso on exact zero weights",
+          "search": "How does Ridge differ from Lasso on exact zero weights",
+          "interpretation": null
+        },
+        {
+          "question": "what is subtracted from the old weights in the gradient-descent equation?",
+          "search": "what is subtracted from the old weights in the gradient-descent equation?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "page": 18,
+          "facets": {
+            "1": {
+              "question": "How does Ridge differ from Lasso on exact zero weights",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 10,
+          "text_chars": 401
+        },
+        {
+          "source_id": "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "page": 18,
+          "facets": {
+            "1": {
+              "question": "How does Ridge differ from Lasso on exact zero weights",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 14,
+          "text_chars": 518
+        },
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "page": 13,
+          "facets": {
+            "2": {
+              "question": "what is subtracted from the old weights in the gradient-descent equation?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 6,
+          "text_chars": 257
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"According to the table, Ridge does not set weights exactly to zero, whereas Lasso does set weights exactly to zero. However, the prose for Lasso notes that it tends to drive many weights to exactly zero rather than claiming it always does so.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed\",\n          \"excerpt_id\": \"e-f67c434318de87b19a06\"\n        },\n        {\n          \"source_id\": \"record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5\",\n          \"excerpt_id\": \"e-5f0cc236c01da33098a7\"\n        }\n      ],\n      \"facet_ids\": [\n        1\n      ]\n    },\n    {\n      \"text\": \"In the gradient-descent equation, the learning rate multiplied by the gradient is subtracted from the old weights.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404\",\n          \"excerpt_id\": \"e-2b294fda0e9eb70050e9\"\n        }\n      ],\n      \"facet_ids\": [\n        2\n      ]\n    }\n  ]\n}",
+      "answer": "According to the table, Ridge does not set weights exactly to zero, whereas Lasso does set weights exactly to zero. However, the prose for Lasso notes that it tends to drive many weights to exactly zero rather than claiming it always does so. In the gradient-descent equation, the learning rate multiplied by the gradient is subtracted from the old weights.",
+      "sources": [
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "page": 18,
+          "printed_page_label": "14",
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1"
+        },
+        {
+          "source_id": "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "page": 18,
+          "printed_page_label": "14",
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "page": 13,
+          "printed_page_label": "9",
+          "section": "2.3 Optimisation",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 3.768972699996084,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "quote": "Sets weights exactly to zero | no | no | yes"
+        },
+        {
+          "source_id": "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "quote": "It tends to drive many weights to exactly zero, so it performs automatic"
+        },
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "quote": "new weights = old weights − learning rate × gradient"
+        }
+      ],
+      "calculation": null,
+      "ms": 6010.161200014409
+    },
+    {
+      "id": "OVERFIT_REG",
+      "question": "Explain overfitting and regularization.",
+      "expected_pages": [
+        16,
+        17
+      ],
+      "plan": [
+        {
+          "question": "Explain overfitting?",
+          "search": "Explain overfitting?",
+          "interpretation": null
+        },
+        {
+          "question": "Explain regularization?",
+          "search": "Explain regularisation?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "facets": {
+            "1": {
+              "question": "Explain overfitting?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 24,
+          "text_chars": 946
+        },
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "page": 17,
+          "facets": {
+            "2": {
+              "question": "Explain regularization?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 15,
+          "text_chars": 552
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42\",\n          \"excerpt_id\": \"e-c0e219782361b06712b3\"\n        }\n      ],\n      \"facet_ids\": [1]\n    },\n    {\n      \"text\": \"Regularisation is any technique that discourages a model from becoming unnecessarily complex, usually by adding a penalty for large weights to the training objective. It accepts a small increase in bias in exchange for a larger reduction in variance.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba\",\n          \"excerpt_id\": \"e-d5ebd8cac18d74c0796b\"\n        }\n      ],\n      \"facet_ids\": [2]\n    }\n  ]\n}",
+      "answer": "A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data. Regularisation is any technique that discourages a model from becoming unnecessarily complex, usually by adding a penalty for large weights to the training objective. It accepts a small increase in bias in exchange for a larger reduction in variance.",
+      "sources": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "page": 17,
+          "printed_page_label": "13",
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.9538872999837622,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "quote": "Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data."
+        },
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "quote": "Definition 3.5.1 (Regularisation). Regularisation is any technique that discourages a model from becoming unnecessarily complex, usually by adding a penalty for large weights to the training objective. It accepts a small increase in bias in exchange for a larger reduction in variance."
+        }
+      ],
+      "calculation": null,
+      "ms": 4215.903799980879
+    },
+    {
+      "id": "RIDGE_LASSO",
+      "question": "Ridge versus Lasso",
+      "expected_pages": [
+        17,
+        18
+      ],
+      "plan": [
+        {
+          "question": "Explain Ridge?",
+          "search": "Explain ridge regression?",
+          "interpretation": null
+        },
+        {
+          "question": "Explain Lasso?",
+          "search": "Explain lasso regression?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "page": 17,
+          "facets": {
+            "1": {
+              "question": "Explain Ridge?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 15,
+          "text_chars": 552
+        },
+        {
+          "source_id": "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "page": 19,
+          "facets": {
+            "1": {
+              "question": "Explain Ridge?",
+              "interpretation": null
+            },
+            "2": {
+              "question": "Explain Lasso?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 23,
+          "text_chars": 999
+        },
+        {
+          "source_id": "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "page": 18,
+          "facets": {
+            "2": {
+              "question": "Explain Lasso?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 14,
+          "text_chars": 518
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"Ridge regression adds a penalty proportional to the sum of the squared weights, shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba\",\n          \"excerpt_id\": \"e-a59f1737fc18b4f22c24\"\n        }\n      ],\n      \"facet_ids\": [1]\n    },\n    {\n      \"text\": \"Lasso regression adds a penalty proportional to the sum of the absolute values of the weights, tends to drive many weights to exactly zero, performs automatic feature selection, and produces simpler, more interpretable models.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5\",\n          \"excerpt_id\": \"e-032ddbbf51bd4f020389\"\n        }\n      ],\n      \"facet_ids\": [2]\n    }\n  ]\n}",
+      "answer": "Ridge regression adds a penalty proportional to the sum of the squared weights, shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero. Lasso regression adds a penalty proportional to the sum of the absolute values of the weights, tends to drive many weights to exactly zero, performs automatic feature selection, and produces simpler, more interpretable models.",
+      "sources": [
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "page": 17,
+          "printed_page_label": "13",
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "source_id": "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "page": 18,
+          "printed_page_label": "14",
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.7209893999970518,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "quote": "Ridge regression. Ridge regression adds a penalty proportional to the sum of the squared weights. It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero."
+        },
+        {
+          "source_id": "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "quote": "Lasso regression. Lasso regression adds a penalty proportional to the sum of the absolute values of the weights. It tends to drive many weights to exactly zero, so it performs automatic feature selection and produces simpler, more interpretable models. Regularisation strength. The regularisation strength is the hyperparameter that controls how heavily the penalty counts relative to fitting the data. Zero means no regularisation; very large values force all weights towards zero. It is chosen using validation data."
+        }
+      ],
+      "calculation": null,
+      "ms": 3897.404399991501
+    },
+    {
+      "id": "GRAD_RATE",
+      "question": "Explain gradient descent and learning rate.",
+      "expected_pages": [
+        13
+      ],
+      "plan": [
+        {
+          "question": "Explain gradient descent?",
+          "search": "Explain gradient descent?",
+          "interpretation": null
+        },
+        {
+          "question": "Explain learning rate?",
+          "search": "Explain learning rate?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "page": 13,
+          "facets": {
+            "1": {
+              "question": "Explain gradient descent?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 6,
+          "text_chars": 257
+        },
+        {
+          "source_id": "record-4ee73c9f699bb881d8616cebc09e3a7c06a6272d7ca2731ce7c1210da23c46e3",
+          "page": 13,
+          "facets": {
+            "1": {
+              "question": "Explain gradient descent?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 12,
+          "text_chars": 446
+        },
+        {
+          "source_id": "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0",
+          "page": 13,
+          "facets": {
+            "2": {
+              "question": "Explain learning rate?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 6,
+          "text_chars": 249
+        },
+        {
+          "source_id": "record-81145db8e0a090dff15cc3305defab846df8d0441609b729d9039d7760348373",
+          "page": 14,
+          "facets": {
+            "2": {
+              "question": "Explain learning rate?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 18,
+          "text_chars": 784
+        }
+      ],
+      "raw": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "gemini_api_error",
+      "gemini_called": true,
+      "gemini_seconds": 11.323247399996035,
+      "provider_status": 504,
+      "verified_quotes": [],
+      "calculation": null,
+      "ms": 13428.457600006368
+    },
+    {
+      "id": "THREE",
+      "question": "Define machine learning, overfitting, and regularization.",
+      "expected_pages": [
+        5,
+        16,
+        17
+      ],
+      "plan": [
+        {
+          "question": "Define machine learning?",
+          "search": "Define machine learning?",
+          "interpretation": null
+        },
+        {
+          "question": "Define overfitting?",
+          "search": "Define overfitting?",
+          "interpretation": null
+        },
+        {
+          "question": "Define regularization?",
+          "search": "Define regularisation?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "page": 5,
+          "facets": {
+            "1": {
+              "question": "Define machine learning?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 17,
+          "text_chars": 914
+        },
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "facets": {
+            "2": {
+              "question": "Define overfitting?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 24,
+          "text_chars": 946
+        },
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "page": 17,
+          "facets": {
+            "3": {
+              "question": "Define regularization?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 15,
+          "text_chars": 552
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c\",\n          \"excerpt_id\": \"e-4bc43ddac1bcf9bf07a3\"\n        }\n      ],\n      \"facet_ids\": [\n        1\n      ]\n    },\n    {\n      \"text\": \"A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42\",\n          \"excerpt_id\": \"e-c0e219782361b06712b3\"\n        }\n      ],\n      \"facet_ids\": [\n        2\n      ]\n    },\n    {\n      \"text\": \"Regularisation is any technique that discourages a model from becoming unnecessarily complex, usually by adding a penalty for large weights to the training objective. It accepts a small increase in bias in exchange for a larger reduction in variance.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba\",\n          \"excerpt_id\": \"e-d5ebd8cac18d74c0796b\"\n        }\n      ],\n      \"facet_ids\": [\n        3\n      ]\n    }\n  ]\n}",
+      "answer": "Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data. Regularisation is any technique that discourages a model from becoming unnecessarily complex, usually by adding a penalty for large weights to the training objective. It accepts a small increase in bias in exchange for a larger reduction in variance.",
+      "sources": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "page": 5,
+          "printed_page_label": "1",
+          "section": "1.1 Defining Machine Learning",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "page": 17,
+          "printed_page_label": "13",
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 2.193166100012604,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "quote": "Definition 1.1.1 (Machine learning). Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data."
+        },
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "quote": "Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data."
+        },
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "quote": "Definition 3.5.1 (Regularisation). Regularisation is any technique that discourages a model from becoming unnecessarily complex, usually by adding a penalty for large weights to the training objective. It accepts a small increase in bias in exchange for a larger reduction in variance."
+        }
+      ],
+      "calculation": null,
+      "ms": 4686.70540000312
+    },
+    {
+      "id": "W03",
+      "question": "Which animal wins with class scores 2.0, 1.0 and 0.1, and what probability does it get?",
+      "expected_pages": [],
+      "plan": [
+        {
+          "question": "Which animal wins with class scores 2.0, 1.0 and 0.1",
+          "search": "Which animal wins with class scores 2.0, 1.0 and 0.1",
+          "interpretation": null
+        },
+        {
+          "question": "what probability does it get?",
+          "search": "what probability does it get?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+          "page": 22,
+          "facets": {
+            "1": {
+              "question": "Which animal wins with class scores 2.0, 1.0 and 0.1",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 7,
+          "text_chars": 321
+        },
+        {
+          "source_id": "record-aac9a46cd2ffaea9fc5d5d8007bd609ec924fad553f89d18b64137c4b5ad8bce",
+          "page": 11,
+          "facets": {
+            "2": {
+              "question": "what probability does it get?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 35,
+          "text_chars": 1563
+        },
+        {
+          "source_id": "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "page": 11,
+          "facets": {
+            "2": {
+              "question": "what probability does it get?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 11,
+          "text_chars": 481
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"The model predicts \\\"cat\\\" with a probability of about 66%.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c\",\n          \"excerpt_id\": \"e-5e3776387d9331fb0f83\"\n        }\n      ],\n      \"facet_ids\": [\n        1,\n        2\n      ]\n    }\n  ]\n}",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "unverified_citation",
+      "gemini_called": true,
+      "gemini_seconds": 1.9302926000091247,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null,
+      "ms": 4081.216799968388
+    },
+    {
+      "id": "O05",
+      "question": "Give the exact annual salaries of the customers in the k-nearest-neighbours bank example.",
+      "expected_pages": [],
+      "plan": [
+        {
+          "question": "Give the exact annual salaries of the customers in the k-nearest-neighbours bank example.",
+          "search": "Give the exact annual salaries of the customers in the k-nearest-neighbours bank example.",
+          "interpretation": null
+        }
+      ],
+      "context": [],
+      "raw": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null,
+      "ms": 621.490299992729
+    },
+    {
+      "id": "O08",
+      "question": "What were all 30 raw x and y data values in the least-squares plot?",
+      "expected_pages": [],
+      "plan": [
+        {
+          "question": "What were all 30 raw x and y data values in the least-squares plot?",
+          "search": "What were all 30 raw x and y data values in the least-squares plot?",
+          "interpretation": null
+        }
+      ],
+      "context": [],
+      "raw": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null,
+      "ms": 558.0393000273034
+    },
+    {
+      "id": "H01",
+      "question": "What exact training and test accuracy percentages did the model reach in the book's overfitting definition?",
+      "expected_pages": [],
+      "plan": [
+        {
+          "question": "What exact training and test accuracy percentages did the model reach in the book's overfitting definition?",
+          "search": "What exact training and test accuracy percentages did the model reach in the book's overfitting definition?",
+          "interpretation": null
+        }
+      ],
+      "context": [],
+      "raw": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null,
+      "ms": 857.5167000526562
+    },
+    {
+      "id": "J02",
+      "question": "What are the exact numerical initial means and covariance matrices for the Gaussian mixture used in the chapter?",
+      "expected_pages": [],
+      "plan": [
+        {
+          "question": "What are the exact numerical initial means and covariance matrices for the Gaussian mixture used in the chapter?",
+          "search": "What are the exact numerical initial means and covariance matrices for the Gaussian mixture used in the chapter?",
+          "interpretation": null
+        }
+      ],
+      "context": [],
+      "raw": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null,
+      "ms": 795.8687000209466
+    }
+  ],
+  "original_files_accounted_for": 234,
+  "baseline_unchanged": 233,
+  "hashes_stable_during_run": true
+}

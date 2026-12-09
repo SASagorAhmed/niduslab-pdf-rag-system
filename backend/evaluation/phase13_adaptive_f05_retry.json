@@ -1,0 +1,61 @@
+{
+  "mode": "live",
+  "frozen_ranking": {},
+  "rows": [
+    {
+      "id": "F05",
+      "question": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+      "expected_pages": [
+        13
+      ],
+      "plan": [
+        {
+          "question": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+          "search": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "page": 13,
+          "facets": {
+            "1": {
+              "question": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 14,
+          "text_chars": 624
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"When the learning rate changes from eta = 0.1 to eta = 0.6, the orange steps approach the red star smoothly at eta = 0.1, whereas at eta = 0.6 the steps zigzag across the valley before approaching the star.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569\",\n          \"excerpt_id\": \"e-548fae4e7b2ea21f7c21\"\n        }\n      ],\n      \"facet_ids\": [\n        1\n      ]\n    }\n  ]\n}",
+      "answer": "When the learning rate changes from eta = 0.1 to eta = 0.6, the orange steps approach the red star smoothly at eta = 0.1, whereas at eta = 0.6 the steps zigzag across the valley before approaching the star.",
+      "sources": [
+        {
+          "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "page": 13,
+          "printed_page_label": "9",
+          "section": "2.3 Optimisation",
+          "type": "figure",
+          "label": "Figure 2.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 3.876167099981103,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "quote": "Figure 2.3.1 2.3 Optimisation Gradient descent on a long, narrow valley. A modest learning rate (left) converges smoothly to the minimum (star); a large one (right) zig-zags across the valley. Two contour plots show gradient descent on the same narrow valley. With learning rate η = 0.1 the orange steps approach the red star smoothly. With η = 0.6 the steps zigzag across the valley before approaching the star. Learning rate η = 0.1 Learning rate η = 0.6 Red star: minimum Orange path: descent iterates Both panels: w₁ horizontal and w₂ vertical, with ticks from −3 to 3 in steps of 1. The red minimum marker is at (0, 0)."
+        }
+      ],
+      "calculation": null,
+      "ms": 4817.08999996772
+    }
+  ],
+  "original_files_accounted_for": 234,
+  "baseline_unchanged": 233,
+  "hashes_stable_during_run": true
+}

@@ -1,0 +1,114 @@
+{
+  "JOINT1": [
+    {
+      "question": "What changes when a model memorises accidental quirks of its training sample?",
+      "status": "model_insufficient",
+      "parents": [
+        {
+          "id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "question": "What does adding one to every feature count prevent in a Na\u00efve Bayes classifier?",
+      "status": "model_insufficient",
+      "parents": [
+        {
+          "id": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "page": 31,
+          "label": ""
+        },
+        {
+          "id": "record-9d120c3903de3a5bf33a3e0bb175e13d8cdc5ac166e7eaeb7a6bf10fd2a9e877",
+          "page": 30,
+          "label": ""
+        },
+        {
+          "id": "record-3e7def23af27c80ebae00d95dbf05d14268dfe783b955d632864a7ddf82ac1e0",
+          "page": 32,
+          "label": ""
+        },
+        {
+          "id": "record-f85a050d37d5adff3a24096074378b0a82e8ca69eddc4f06dc5d195ddca3c750",
+          "page": 31,
+          "label": "Table 6.2.1"
+        },
+        {
+          "id": "record-bce795b9cc6bd8d7b3c5d89ab7c33ef982a08c0632d2c139ca8975b99629f91c",
+          "page": 29,
+          "label": ""
+        }
+      ]
+    }
+  ],
+  "JOINT2": [
+    {
+      "question": "Which algorithms are slow to scale to big data?",
+      "status": "model_insufficient",
+      "parents": [
+        {
+          "id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "page": 47,
+          "label": "Table A.1.1"
+        }
+      ]
+    },
+    {
+      "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+      "status": "model_insufficient",
+      "parents": [
+        {
+          "id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "page": 33,
+          "label": "Figure 7.1.1"
+        }
+      ]
+    }
+  ],
+  "JOINT3": [
+    {
+      "question": "Does ridge regression set weights to exactly zero, or is that lasso?",
+      "status": "model_insufficient",
+      "parents": [
+        {
+          "id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "page": 18,
+          "label": "Table 3.5.1"
+        },
+        {
+          "id": "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "page": 18,
+          "label": ""
+        },
+        {
+          "id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "page": 17,
+          "label": ""
+        },
+        {
+          "id": "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "page": 19,
+          "label": ""
+        },
+        {
+          "id": "record-429f010be3f79733a5a758d920c9e669173c6b3a74ed9c27ec11e794a0e37535",
+          "page": 18,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "question": "What does the gradient-descent equation subtract from the old weights?",
+      "status": "model_insufficient",
+      "parents": [
+        {
+          "id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "page": 13,
+          "label": ""
+        }
+      ]
+    }
+  ]
+}

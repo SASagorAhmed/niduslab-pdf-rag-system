@@ -1,0 +1,1515 @@
+{
+  "mode": "live",
+  "queries": {
+    "F05": {
+      "question": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+      "hybrid": [
+        {
+          "parent": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "child": "segment-1f0f1b486b61c890e91f4f43c667f6326676b4331e0e3131b96f7244ecb5a9d8",
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "label": "Figure 2.3.1",
+          "score": 0.2858087369373866
+        },
+        {
+          "parent": "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0",
+          "child": "segment-3562cbded7b32c4e8857c4cf0002d63130b33e6633e8022516da9d417fbe000d",
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "label": "",
+          "score": 0.46906925235475816
+        },
+        {
+          "parent": "record-47edd9cfb563db616052f2ac126525a9bebbc04c17ab8e2c028d49c76d45697e",
+          "child": "segment-27bcff511e71e3531c7796bab587129da24778534d5b8879c74f5eef185ed174",
+          "page": 27,
+          "section": "5.5 Diagnosing Problems",
+          "label": "",
+          "score": 0.5689590076037816
+        },
+        {
+          "parent": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "child": "segment-4b70730112828fd51d9e39c4f5e4dd3ce6651aea09c94984699a1be729bbca71",
+          "page": 27,
+          "section": "5.3 Measuring Classification Performance",
+          "label": "Figure 5.3.1",
+          "score": 0.6013228644643511
+        },
+        {
+          "parent": "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61",
+          "child": "segment-7a5d4fc2224a18a92a6cf457e2bb8f4bf7c68188639e25d242c24431ed841542",
+          "page": 39,
+          "section": "8.2 Activation Functions",
+          "label": "Figure 8.2.1",
+          "score": 0.6389487981796265
+        }
+      ],
+      "cross": [
+        {
+          "parent": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "child": "segment-1f0f1b486b61c890e91f4f43c667f6326676b4331e0e3131b96f7244ecb5a9d8",
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "label": "Figure 2.3.1",
+          "score": -5.321352958679199
+        },
+        {
+          "parent": "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0",
+          "child": "segment-3562cbded7b32c4e8857c4cf0002d63130b33e6633e8022516da9d417fbe000d",
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "label": "",
+          "score": 5.249202251434326
+        },
+        {
+          "parent": "record-c6fe1a303fbf42beb4d998579c8bb425a10fd2b6eae1d2f074c100ebc8cd601b",
+          "child": "segment-9c4d4e6e3c1a84d9917b9ab21727b88daeea3b062c47afe4657c0afc1a35a351",
+          "page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "label": "Figure 2.2.1",
+          "score": 5.575046062469482
+        },
+        {
+          "parent": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "child": "segment-4b70730112828fd51d9e39c4f5e4dd3ce6651aea09c94984699a1be729bbca71",
+          "page": 27,
+          "section": "5.3 Measuring Classification Performance",
+          "label": "Figure 5.3.1",
+          "score": 6.747241973876953
+        },
+        {
+          "parent": "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61",
+          "child": "segment-7a5d4fc2224a18a92a6cf457e2bb8f4bf7c68188639e25d242c24431ed841542",
+          "page": 39,
+          "section": "8.2 Activation Functions",
+          "label": "Figure 8.2.1",
+          "score": 6.9130377769470215
+        }
+      ],
+      "multi_parent": [
+        {
+          "parent": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "child": "segment-1f0f1b486b61c890e91f4f43c667f6326676b4331e0e3131b96f7244ecb5a9d8",
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "label": "Figure 2.3.1",
+          "score": -5.321352958679199
+        },
+        {
+          "parent": "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0",
+          "child": "segment-3562cbded7b32c4e8857c4cf0002d63130b33e6633e8022516da9d417fbe000d",
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "label": "",
+          "score": 5.249202251434326
+        },
+        {
+          "parent": "record-c6fe1a303fbf42beb4d998579c8bb425a10fd2b6eae1d2f074c100ebc8cd601b",
+          "child": "segment-9c4d4e6e3c1a84d9917b9ab21727b88daeea3b062c47afe4657c0afc1a35a351",
+          "page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "label": "Figure 2.2.1",
+          "score": 5.575046062469482
+        },
+        {
+          "parent": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "child": "segment-4b70730112828fd51d9e39c4f5e4dd3ce6651aea09c94984699a1be729bbca71",
+          "page": 27,
+          "section": "5.3 Measuring Classification Performance",
+          "label": "Figure 5.3.1",
+          "score": 6.747241973876953
+        },
+        {
+          "parent": "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61",
+          "child": "segment-7a5d4fc2224a18a92a6cf457e2bb8f4bf7c68188639e25d242c24431ed841542",
+          "page": 39,
+          "section": "8.2 Activation Functions",
+          "label": "Figure 8.2.1",
+          "score": 6.9130377769470215
+        }
+      ],
+      "result": {
+        "answer": "I don't know. This information is not available in the provided book.",
+        "sources": [],
+        "status": "unverified_citation",
+        "gemini_called": true,
+        "gemini_seconds": 2.401093900029082,
+        "provider_status": null,
+        "verified_quotes": [],
+        "calculation": null
+      },
+      "model_inputs": [
+        {
+          "parents": [
+            {
+              "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+              "text": "Figure 2.3.1 2.3 Optimisation Gradient descent on a long, narrow valley. A modest learning rate (left) converges smoothly to the minimum (star); a large one (right) zig-zags across the valley. Two contour plots show gradient descent on the same narrow valley. With learning rate η = 0.1 the orange steps approach the red star smoothly. With η = 0.6 the steps zigzag across the valley before approaching the star. Learning rate η = 0.1 Learning rate η = 0.6 Red star: minimum Orange path: descent iterates Both panels: w₁ horizontal and w₂ vertical, with ticks from −3 to 3 in steps of 1. The red minimum marker is at (0, 0).",
+              "manual_review": []
+            }
+          ],
+          "draft": "{\"status\": \"answered\", \"claims\": [{\"text\": \"When the learning rate changes from 0.1 to 0.6, the path's steps change from approaching the minimum smoothly to zigzagging across the valley.\", \"evidence\": [{\"source_id\": \"record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569\", \"quote\": \"With learning rate \\u0397 = 0.1 the orange steps approach the red star smoothly. With \\u0397 = 0.6 the steps zigzag across the valley before approaching the star.\"}]}]}",
+          "checks": [
+            {
+              "claim": "When the learning rate changes from 0.1 to 0.6, the path's steps change from approaching the minimum smoothly to zigzagging across the valley.",
+              "id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+              "quote": "With learning rate Η = 0.1 the orange steps approach the red star smoothly. With Η = 0.6 the steps zigzag across the valley before approaching the star.",
+              "id_allowed": true,
+              "exact_quote": false
+            }
+          ]
+        }
+      ]
+    },
+    "ML1": {
+      "question": "What is ML?",
+      "hybrid": [
+        {
+          "parent": "record-075c982f9ca5d3378e0776ece8cd32c259bb74d2bcb67a92a454124b09d71eea",
+          "child": "segment-088a5cbc22456baf4c7873c20841eff4ec85791171c7f35086d064e008fdacd8",
+          "page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "label": "",
+          "score": 0.4948422908782959
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": 0.6508720517158508
+        },
+        {
+          "parent": "record-55a919cab1f1059be2568f8beffb6a70887665a4f83260c903a5c5cac0503e70",
+          "child": "segment-b1c340d22ab49c8f6f5545c741b9905ff3ca7ca76082e8414c2bacfa5a7cef25",
+          "page": 10,
+          "section": "Chapter 2",
+          "label": "",
+          "score": 0.677524209022522
+        },
+        {
+          "parent": "record-2a95852a95842aad8162bb23cc32208da2b1d8d67f632c7281044c1b70a3d64e",
+          "child": "segment-57d4713813bb32d9905d7a1c3e2a4557125e5b7f28d0d517785067c372c4ab95",
+          "page": 44,
+          "section": "9.2 Gaussian Mixture Models",
+          "label": "",
+          "score": 0.6948423981666565
+        },
+        {
+          "parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "child": "segment-b8ac900a6f60c149e1ca8ec5a799c12a36de669d398624a09f01c5261c16d287",
+          "page": 8,
+          "section": "1.6 Parameters and Hyperparameters",
+          "label": "",
+          "score": 0.6997765898704529
+        }
+      ],
+      "cross": [
+        {
+          "parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "child": "segment-b8ac900a6f60c149e1ca8ec5a799c12a36de669d398624a09f01c5261c16d287",
+          "page": 8,
+          "section": "1.6 Parameters and Hyperparameters",
+          "label": "",
+          "score": 6.982348442077637
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": 7.822181701660156
+        },
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": 8.072492599487305
+        },
+        {
+          "parent": "record-075c982f9ca5d3378e0776ece8cd32c259bb74d2bcb67a92a454124b09d71eea",
+          "child": "segment-088a5cbc22456baf4c7873c20841eff4ec85791171c7f35086d064e008fdacd8",
+          "page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "label": "",
+          "score": 8.441896438598633
+        },
+        {
+          "parent": "record-2a95852a95842aad8162bb23cc32208da2b1d8d67f632c7281044c1b70a3d64e",
+          "child": "segment-33d4879522863f29b460a0375a79cead2cb87b49a28277ca0539fb793a95c6ec",
+          "page": 44,
+          "section": "9.2 Gaussian Mixture Models",
+          "label": "",
+          "score": 8.686847686767578
+        }
+      ],
+      "multi_parent": [
+        {
+          "parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "child": "segment-b8ac900a6f60c149e1ca8ec5a799c12a36de669d398624a09f01c5261c16d287",
+          "page": 8,
+          "section": "1.6 Parameters and Hyperparameters",
+          "label": "",
+          "score": 6.982348442077637
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": 7.822181701660156
+        },
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": 8.072492599487305
+        },
+        {
+          "parent": "record-075c982f9ca5d3378e0776ece8cd32c259bb74d2bcb67a92a454124b09d71eea",
+          "child": "segment-088a5cbc22456baf4c7873c20841eff4ec85791171c7f35086d064e008fdacd8",
+          "page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "label": "",
+          "score": 8.441896438598633
+        },
+        {
+          "parent": "record-2a95852a95842aad8162bb23cc32208da2b1d8d67f632c7281044c1b70a3d64e",
+          "child": "segment-33d4879522863f29b460a0375a79cead2cb87b49a28277ca0539fb793a95c6ec",
+          "page": 44,
+          "section": "9.2 Gaussian Mixture Models",
+          "label": "",
+          "score": 8.686847686767578
+        }
+      ],
+      "result": {
+        "answer": "I don't know. This information is not available in the provided book.",
+        "sources": [],
+        "status": "no_qualifying_parent",
+        "gemini_called": false,
+        "gemini_seconds": 0.0,
+        "provider_status": null,
+        "verified_quotes": [],
+        "calculation": null
+      },
+      "model_inputs": []
+    },
+    "ML2": {
+      "question": "What does ML stand for?",
+      "hybrid": [
+        {
+          "parent": "record-075c982f9ca5d3378e0776ece8cd32c259bb74d2bcb67a92a454124b09d71eea",
+          "child": "segment-088a5cbc22456baf4c7873c20841eff4ec85791171c7f35086d064e008fdacd8",
+          "page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "label": "",
+          "score": 0.5198308825492859
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": 0.6748847961425781
+        },
+        {
+          "parent": "record-2a95852a95842aad8162bb23cc32208da2b1d8d67f632c7281044c1b70a3d64e",
+          "child": "segment-57d4713813bb32d9905d7a1c3e2a4557125e5b7f28d0d517785067c372c4ab95",
+          "page": 44,
+          "section": "9.2 Gaussian Mixture Models",
+          "label": "",
+          "score": 0.6757882237434387
+        },
+        {
+          "parent": "record-55a919cab1f1059be2568f8beffb6a70887665a4f83260c903a5c5cac0503e70",
+          "child": "segment-b1c340d22ab49c8f6f5545c741b9905ff3ca7ca76082e8414c2bacfa5a7cef25",
+          "page": 10,
+          "section": "Chapter 2",
+          "label": "",
+          "score": 0.7002712488174438
+        },
+        {
+          "parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "child": "segment-b8ac900a6f60c149e1ca8ec5a799c12a36de669d398624a09f01c5261c16d287",
+          "page": 8,
+          "section": "1.6 Parameters and Hyperparameters",
+          "label": "",
+          "score": 0.7041785717010498
+        }
+      ],
+      "cross": [
+        {
+          "parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "child": "segment-b8ac900a6f60c149e1ca8ec5a799c12a36de669d398624a09f01c5261c16d287",
+          "page": 8,
+          "section": "1.6 Parameters and Hyperparameters",
+          "label": "",
+          "score": 8.03765869140625
+        },
+        {
+          "parent": "record-075c982f9ca5d3378e0776ece8cd32c259bb74d2bcb67a92a454124b09d71eea",
+          "child": "segment-088a5cbc22456baf4c7873c20841eff4ec85791171c7f35086d064e008fdacd8",
+          "page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "label": "",
+          "score": 8.3181734085083
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": 8.98228645324707
+        },
+        {
+          "parent": "record-2a95852a95842aad8162bb23cc32208da2b1d8d67f632c7281044c1b70a3d64e",
+          "child": "segment-33d4879522863f29b460a0375a79cead2cb87b49a28277ca0539fb793a95c6ec",
+          "page": 44,
+          "section": "9.2 Gaussian Mixture Models",
+          "label": "",
+          "score": 8.994993209838867
+        },
+        {
+          "parent": "record-2a95852a95842aad8162bb23cc32208da2b1d8d67f632c7281044c1b70a3d64e",
+          "child": "segment-57d4713813bb32d9905d7a1c3e2a4557125e5b7f28d0d517785067c372c4ab95",
+          "page": 44,
+          "section": "9.2 Gaussian Mixture Models",
+          "label": "",
+          "score": 9.011497497558594
+        }
+      ],
+      "multi_parent": [
+        {
+          "parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "child": "segment-b8ac900a6f60c149e1ca8ec5a799c12a36de669d398624a09f01c5261c16d287",
+          "page": 8,
+          "section": "1.6 Parameters and Hyperparameters",
+          "label": "",
+          "score": 8.03765869140625
+        },
+        {
+          "parent": "record-075c982f9ca5d3378e0776ece8cd32c259bb74d2bcb67a92a454124b09d71eea",
+          "child": "segment-088a5cbc22456baf4c7873c20841eff4ec85791171c7f35086d064e008fdacd8",
+          "page": 12,
+          "section": "2.2 Probability and Uncertainty",
+          "label": "",
+          "score": 8.3181734085083
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": 8.98228645324707
+        },
+        {
+          "parent": "record-2a95852a95842aad8162bb23cc32208da2b1d8d67f632c7281044c1b70a3d64e",
+          "child": "segment-33d4879522863f29b460a0375a79cead2cb87b49a28277ca0539fb793a95c6ec",
+          "page": 44,
+          "section": "9.2 Gaussian Mixture Models",
+          "label": "",
+          "score": 8.994993209838867
+        },
+        {
+          "parent": "record-f5cb8de2909623dbc1f37d9033f22d0d8b6bb8503080fcd8e37f9b7c1110c599",
+          "child": "segment-99386352c73892ea9333f3bbd56c83666b827997426fc7bbaf1053cf0c2c6a2a",
+          "page": 5,
+          "section": "1.2 Data, Features and Targets",
+          "label": "",
+          "score": 9.175674438476562
+        }
+      ],
+      "result": {
+        "answer": "I don't know. This information is not available in the provided book.",
+        "sources": [],
+        "status": "no_qualifying_parent",
+        "gemini_called": false,
+        "gemini_seconds": 0.0,
+        "provider_status": null,
+        "verified_quotes": [],
+        "calculation": null
+      },
+      "model_inputs": []
+    },
+    "ML3": {
+      "question": "Define machine learning.",
+      "hybrid": [
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": 0.16280840158462526
+        },
+        {
+          "parent": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "child": "segment-d3ada249853d43197fb7f582a4c0a3309b5ce25d1eb5d694e439d3d76571f414",
+          "page": 5,
+          "section": "Chapter 1",
+          "label": "",
+          "score": 0.20031867742538453
+        },
+        {
+          "parent": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "child": "segment-14445101f31a98446300c747816fe19754958537bcc75b72d81233e68536c55d",
+          "page": 3,
+          "section": "Contents",
+          "label": "",
+          "score": 0.24874232530593873
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": 0.35041968345642094
+        },
+        {
+          "parent": "record-55a919cab1f1059be2568f8beffb6a70887665a4f83260c903a5c5cac0503e70",
+          "child": "segment-b1c340d22ab49c8f6f5545c741b9905ff3ca7ca76082e8414c2bacfa5a7cef25",
+          "page": 10,
+          "section": "Chapter 2",
+          "label": "",
+          "score": 0.40226249217987065
+        }
+      ],
+      "cross": [
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": -10.302057266235352
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": -8.170732498168945
+        },
+        {
+          "parent": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "child": "segment-14445101f31a98446300c747816fe19754958537bcc75b72d81233e68536c55d",
+          "page": 3,
+          "section": "Contents",
+          "label": "",
+          "score": -6.010135650634766
+        },
+        {
+          "parent": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "child": "segment-d3ada249853d43197fb7f582a4c0a3309b5ce25d1eb5d694e439d3d76571f414",
+          "page": 5,
+          "section": "Chapter 1",
+          "label": "",
+          "score": -5.8564839363098145
+        },
+        {
+          "parent": "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+          "child": "segment-e2890aed9b8172ee7364c6cbfa575dd8c5cc06737c5829e8b77358e51b6d3c7d",
+          "page": 7,
+          "section": "1.5 The Machine Learning Workflow",
+          "label": "",
+          "score": -4.426474571228027
+        }
+      ],
+      "multi_parent": [
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": -10.302057266235352
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": -8.170732498168945
+        },
+        {
+          "parent": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "child": "segment-14445101f31a98446300c747816fe19754958537bcc75b72d81233e68536c55d",
+          "page": 3,
+          "section": "Contents",
+          "label": "",
+          "score": -6.010135650634766
+        },
+        {
+          "parent": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "child": "segment-d3ada249853d43197fb7f582a4c0a3309b5ce25d1eb5d694e439d3d76571f414",
+          "page": 5,
+          "section": "Chapter 1",
+          "label": "",
+          "score": -5.8564839363098145
+        },
+        {
+          "parent": "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+          "child": "segment-e2890aed9b8172ee7364c6cbfa575dd8c5cc06737c5829e8b77358e51b6d3c7d",
+          "page": 7,
+          "section": "1.5 The Machine Learning Workflow",
+          "label": "",
+          "score": -4.426474571228027
+        }
+      ],
+      "result": {
+        "answer": "I don't know. This information is not available in the provided book.",
+        "sources": [],
+        "status": "gemini_api_error",
+        "gemini_called": true,
+        "gemini_seconds": 2.0480912000057288,
+        "provider_status": 503,
+        "verified_quotes": [],
+        "calculation": null
+      },
+      "model_inputs": [
+        {
+          "parents": [
+            {
+              "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+              "text": "1.1 Defining Machine Learning Definition 1.1.1 (Machine learning). Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data. Model. A model is the learned object that a machine learning algorithm produces: a function, rule set or structure that takes the description of a new case as input and returns a prediction, a score or a decision as output. Learning algorithm. A learning algorithm is the procedure that constructs a model from data. It specifies which family of models is considered, how the quality of a candidate model is measured, and how the best candidate is searched for.",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+              "text": "Preface Machine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule. In little more than a decade it has moved from research laboratories into search engines, medical imaging, fraud detection, translation and almost every field that handles data at scale. As a result, many students, managers and practitioners now need a clear and precise understanding of the subject—what each method does, why it works, and when it is likely to fail. This book is written to provide that understanding with a minimum of mathematics. Every important idea is introduced through a carefully worded, numbered definition, so that the vocabulary of the field is stated exactly and can be looked up quickly. Each chapter then builds on these definitions with explanation, figures that show the geometry of the methods, tables that compare alternatives side by side, worked examples drawn from realistic situations, and boxed Key Ideas. A small number of essential formulas are included where they genuinely aid understanding; all other ideas are expressed in words. How to read this book. Chapter 1 introduces the vocabulary and the overall workflow. Chapter 2 covers the core ideas from data representation, probability and optimisation. Chapters 3–4 develop linear models for regression and classification, the foundation for much of what follows. Chapter 5 explains how to evaluate and compare models honestly. Chapters 6–8 cover the main families of supervised learners: nearest neighbours and Naïve Bayes; trees, ensembles and support vector machines; and neural networks. Chapter 9 turns to unsupervised learning. The appendix offers an algorithm selection guide, a project checklist and notes on responsible practice. Prerequisites. None beyond school-level arithmetic and curiosity. Readers who later want the full mathematical treatment will find suggestions in the appendix. Niduslab, December 2026",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+              "text": "Contents 1 What Is Machine Learning? 1 1.1 Defining Machine Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 1.2 Data, Features and Targets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 1.3 Types of Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 1.4 Learning and Generalisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 1.5 The Machine Learning Workflow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 1.6 Parameters and Hyperparameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 2 Foundations: Data, Probability and Optimisation 6 2.1 Representing Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 2.2 Probability and Uncertainty . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 2.3 Optimisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+              "text": "1 What Is Machine Learning? Imagine being asked to write a program that decides whether an incoming e-mail is spam. A first attempt might list suspicious words and flag any message that contains them. The list soon grows unmanageable, spammers change their vocabulary, and genuine messages are caught by mistake. The alternative is to collect thousands of e-mails that people have already marked as spam or not spam, and let an algorithm discover for itself which patterns separate the two groups. That alternative is machine learning.",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+              "text": "1.5 The Machine Learning Workflow Machine learning pipeline. A pipeline is the ordered sequence of steps that turns raw data into a working prediction system: collecting and cleaning data, transforming features, training a model, evaluating it, and deploying it. Every step that learns anything from data is part of the model and must be fitted on training data only.",
+              "manual_review": []
+            }
+          ],
+          "provider_status": 503
+        }
+      ]
+    },
+    "ML4": {
+      "question": "Explain machine learning in simple terms.",
+      "hybrid": [
+        {
+          "parent": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "child": "segment-d3ada249853d43197fb7f582a4c0a3309b5ce25d1eb5d694e439d3d76571f414",
+          "page": 5,
+          "section": "Chapter 1",
+          "label": "",
+          "score": 0.3103251237869263
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": 0.3116664071083069
+        },
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": 0.3181820888519287
+        },
+        {
+          "parent": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "child": "segment-14445101f31a98446300c747816fe19754958537bcc75b72d81233e68536c55d",
+          "page": 3,
+          "section": "Contents",
+          "label": "",
+          "score": 0.37599591207504274
+        },
+        {
+          "parent": "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "child": "segment-6414331fc57efeb51203cbb6b594aa007cc28625adadf4d93e24edd41254299f",
+          "page": 7,
+          "section": "1.4 Learning and Generalisation",
+          "label": "",
+          "score": 0.3830698618888855
+        }
+      ],
+      "cross": [
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": -5.916667938232422
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": -5.096978187561035
+        },
+        {
+          "parent": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "child": "segment-d3ada249853d43197fb7f582a4c0a3309b5ce25d1eb5d694e439d3d76571f414",
+          "page": 5,
+          "section": "Chapter 1",
+          "label": "",
+          "score": -3.544555187225342
+        },
+        {
+          "parent": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "child": "segment-14445101f31a98446300c747816fe19754958537bcc75b72d81233e68536c55d",
+          "page": 3,
+          "section": "Contents",
+          "label": "",
+          "score": -1.9058735370635986
+        },
+        {
+          "parent": "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+          "child": "segment-e2890aed9b8172ee7364c6cbfa575dd8c5cc06737c5829e8b77358e51b6d3c7d",
+          "page": 7,
+          "section": "1.5 The Machine Learning Workflow",
+          "label": "",
+          "score": -1.0904836654663086
+        }
+      ],
+      "multi_parent": [
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": -5.916667938232422
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": -5.096978187561035
+        },
+        {
+          "parent": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "child": "segment-d3ada249853d43197fb7f582a4c0a3309b5ce25d1eb5d694e439d3d76571f414",
+          "page": 5,
+          "section": "Chapter 1",
+          "label": "",
+          "score": -3.544555187225342
+        },
+        {
+          "parent": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "child": "segment-14445101f31a98446300c747816fe19754958537bcc75b72d81233e68536c55d",
+          "page": 3,
+          "section": "Contents",
+          "label": "",
+          "score": -1.9058735370635986
+        },
+        {
+          "parent": "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+          "child": "segment-e2890aed9b8172ee7364c6cbfa575dd8c5cc06737c5829e8b77358e51b6d3c7d",
+          "page": 7,
+          "section": "1.5 The Machine Learning Workflow",
+          "label": "",
+          "score": -1.0904836654663086
+        }
+      ],
+      "result": {
+        "answer": "Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. Machine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule.",
+        "sources": [
+          {
+            "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+            "page": 5,
+            "printed_page_label": "1",
+            "section": "1.1 Defining Machine Learning",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "source_id": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+            "page": 2,
+            "printed_page_label": "ii",
+            "section": "Preface",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "status": "answered",
+        "gemini_called": true,
+        "gemini_seconds": 2.275434300012421,
+        "provider_status": null,
+        "verified_quotes": [
+          {
+            "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+            "quote": "Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer."
+          },
+          {
+            "source_id": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+            "quote": "Machine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule."
+          }
+        ],
+        "calculation": null
+      },
+      "model_inputs": [
+        {
+          "parents": [
+            {
+              "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+              "text": "1.1 Defining Machine Learning Definition 1.1.1 (Machine learning). Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data. Model. A model is the learned object that a machine learning algorithm produces: a function, rule set or structure that takes the description of a new case as input and returns a prediction, a score or a decision as output. Learning algorithm. A learning algorithm is the procedure that constructs a model from data. It specifies which family of models is considered, how the quality of a candidate model is measured, and how the best candidate is searched for.",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+              "text": "Preface Machine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule. In little more than a decade it has moved from research laboratories into search engines, medical imaging, fraud detection, translation and almost every field that handles data at scale. As a result, many students, managers and practitioners now need a clear and precise understanding of the subject—what each method does, why it works, and when it is likely to fail. This book is written to provide that understanding with a minimum of mathematics. Every important idea is introduced through a carefully worded, numbered definition, so that the vocabulary of the field is stated exactly and can be looked up quickly. Each chapter then builds on these definitions with explanation, figures that show the geometry of the methods, tables that compare alternatives side by side, worked examples drawn from realistic situations, and boxed Key Ideas. A small number of essential formulas are included where they genuinely aid understanding; all other ideas are expressed in words. How to read this book. Chapter 1 introduces the vocabulary and the overall workflow. Chapter 2 covers the core ideas from data representation, probability and optimisation. Chapters 3–4 develop linear models for regression and classification, the foundation for much of what follows. Chapter 5 explains how to evaluate and compare models honestly. Chapters 6–8 cover the main families of supervised learners: nearest neighbours and Naïve Bayes; trees, ensembles and support vector machines; and neural networks. Chapter 9 turns to unsupervised learning. The appendix offers an algorithm selection guide, a project checklist and notes on responsible practice. Prerequisites. None beyond school-level arithmetic and curiosity. Readers who later want the full mathematical treatment will find suggestions in the appendix. Niduslab, December 2026",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+              "text": "1 What Is Machine Learning? Imagine being asked to write a program that decides whether an incoming e-mail is spam. A first attempt might list suspicious words and flag any message that contains them. The list soon grows unmanageable, spammers change their vocabulary, and genuine messages are caught by mistake. The alternative is to collect thousands of e-mails that people have already marked as spam or not spam, and let an algorithm discover for itself which patterns separate the two groups. That alternative is machine learning.",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+              "text": "Contents 1 What Is Machine Learning? 1 1.1 Defining Machine Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 1.2 Data, Features and Targets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 1.3 Types of Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 1.4 Learning and Generalisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 1.5 The Machine Learning Workflow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 1.6 Parameters and Hyperparameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 2 Foundations: Data, Probability and Optimisation 6 2.1 Representing Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 2.2 Probability and Uncertainty . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 2.3 Optimisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+              "text": "1.5 The Machine Learning Workflow Machine learning pipeline. A pipeline is the ordered sequence of steps that turns raw data into a working prediction system: collecting and cleaning data, transforming features, training a model, evaluating it, and deploying it. Every step that learns anything from data is part of the model and must be fitted on training data only.",
+              "manual_review": []
+            }
+          ],
+          "draft": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c\",\n          \"quote\": \"Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer.\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Machine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5\",\n          \"quote\": \"Machine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule.\"\n        }\n      ]\n    }\n  ]\n}",
+          "checks": [
+            {
+              "claim": "Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer.",
+              "id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+              "quote": "Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer.",
+              "id_allowed": true,
+              "exact_quote": true
+            },
+            {
+              "claim": "Machine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule.",
+              "id": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+              "quote": "Machine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule.",
+              "id_allowed": true,
+              "exact_quote": true
+            }
+          ]
+        }
+      ]
+    },
+    "ML5": {
+      "question": "What is machine language?",
+      "hybrid": [
+        {
+          "parent": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "child": "segment-d3ada249853d43197fb7f582a4c0a3309b5ce25d1eb5d694e439d3d76571f414",
+          "page": 5,
+          "section": "Chapter 1",
+          "label": "",
+          "score": 0.47897887468338013
+        },
+        {
+          "parent": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "child": "segment-14445101f31a98446300c747816fe19754958537bcc75b72d81233e68536c55d",
+          "page": 3,
+          "section": "Contents",
+          "label": "",
+          "score": 0.49723750591278076
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": 0.5162869715690612
+        },
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": 0.5289452099800109
+        },
+        {
+          "parent": "record-55a919cab1f1059be2568f8beffb6a70887665a4f83260c903a5c5cac0503e70",
+          "child": "segment-b1c340d22ab49c8f6f5545c741b9905ff3ca7ca76082e8414c2bacfa5a7cef25",
+          "page": 10,
+          "section": "Chapter 2",
+          "label": "",
+          "score": 0.5632834482192993
+        }
+      ],
+      "cross": [
+        {
+          "parent": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "child": "segment-d3ada249853d43197fb7f582a4c0a3309b5ce25d1eb5d694e439d3d76571f414",
+          "page": 5,
+          "section": "Chapter 1",
+          "label": "",
+          "score": -0.8335078358650208
+        },
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": -0.37262600660324097
+        },
+        {
+          "parent": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "child": "segment-14445101f31a98446300c747816fe19754958537bcc75b72d81233e68536c55d",
+          "page": 3,
+          "section": "Contents",
+          "label": "",
+          "score": 0.23025381565093994
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": 0.44435903429985046
+        },
+        {
+          "parent": "record-55a919cab1f1059be2568f8beffb6a70887665a4f83260c903a5c5cac0503e70",
+          "child": "segment-b1c340d22ab49c8f6f5545c741b9905ff3ca7ca76082e8414c2bacfa5a7cef25",
+          "page": 10,
+          "section": "Chapter 2",
+          "label": "",
+          "score": 1.3680472373962402
+        }
+      ],
+      "multi_parent": [
+        {
+          "parent": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "child": "segment-d3ada249853d43197fb7f582a4c0a3309b5ce25d1eb5d694e439d3d76571f414",
+          "page": 5,
+          "section": "Chapter 1",
+          "label": "",
+          "score": -0.8335078358650208
+        },
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": -0.37262600660324097
+        },
+        {
+          "parent": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "child": "segment-14445101f31a98446300c747816fe19754958537bcc75b72d81233e68536c55d",
+          "page": 3,
+          "section": "Contents",
+          "label": "",
+          "score": 0.23025381565093994
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": 0.44435903429985046
+        },
+        {
+          "parent": "record-55a919cab1f1059be2568f8beffb6a70887665a4f83260c903a5c5cac0503e70",
+          "child": "segment-b1c340d22ab49c8f6f5545c741b9905ff3ca7ca76082e8414c2bacfa5a7cef25",
+          "page": 10,
+          "section": "Chapter 2",
+          "label": "",
+          "score": 1.3680472373962402
+        }
+      ],
+      "result": {
+        "answer": "I don't know. This information is not available in the provided book.",
+        "sources": [],
+        "status": "model_insufficient",
+        "gemini_called": true,
+        "gemini_seconds": 2.0355341999675147,
+        "provider_status": null,
+        "verified_quotes": [],
+        "calculation": null
+      },
+      "model_inputs": [
+        {
+          "parents": [
+            {
+              "source_id": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+              "text": "1 What Is Machine Learning? Imagine being asked to write a program that decides whether an incoming e-mail is spam. A first attempt might list suspicious words and flag any message that contains them. The list soon grows unmanageable, spammers change their vocabulary, and genuine messages are caught by mistake. The alternative is to collect thousands of e-mails that people have already marked as spam or not spam, and let an algorithm discover for itself which patterns separate the two groups. That alternative is machine learning.",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+              "text": "1.1 Defining Machine Learning Definition 1.1.1 (Machine learning). Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data. Model. A model is the learned object that a machine learning algorithm produces: a function, rule set or structure that takes the description of a new case as input and returns a prediction, a score or a decision as output. Learning algorithm. A learning algorithm is the procedure that constructs a model from data. It specifies which family of models is considered, how the quality of a candidate model is measured, and how the best candidate is searched for.",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+              "text": "Contents 1 What Is Machine Learning? 1 1.1 Defining Machine Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 1.2 Data, Features and Targets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 1.3 Types of Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 1.4 Learning and Generalisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 1.5 The Machine Learning Workflow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 1.6 Parameters and Hyperparameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 2 Foundations: Data, Probability and Optimisation 6 2.1 Representing Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 2.2 Probability and Uncertainty . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 2.3 Optimisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+              "text": "Preface Machine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule. In little more than a decade it has moved from research laboratories into search engines, medical imaging, fraud detection, translation and almost every field that handles data at scale. As a result, many students, managers and practitioners now need a clear and precise understanding of the subject—what each method does, why it works, and when it is likely to fail. This book is written to provide that understanding with a minimum of mathematics. Every important idea is introduced through a carefully worded, numbered definition, so that the vocabulary of the field is stated exactly and can be looked up quickly. Each chapter then builds on these definitions with explanation, figures that show the geometry of the methods, tables that compare alternatives side by side, worked examples drawn from realistic situations, and boxed Key Ideas. A small number of essential formulas are included where they genuinely aid understanding; all other ideas are expressed in words. How to read this book. Chapter 1 introduces the vocabulary and the overall workflow. Chapter 2 covers the core ideas from data representation, probability and optimisation. Chapters 3–4 develop linear models for regression and classification, the foundation for much of what follows. Chapter 5 explains how to evaluate and compare models honestly. Chapters 6–8 cover the main families of supervised learners: nearest neighbours and Naïve Bayes; trees, ensembles and support vector machines; and neural networks. Chapter 9 turns to unsupervised learning. The appendix offers an algorithm selection guide, a project checklist and notes on responsible practice. Prerequisites. None beyond school-level arithmetic and curiosity. Readers who later want the full mathematical treatment will find suggestions in the appendix. Niduslab, December 2026",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-55a919cab1f1059be2568f8beffb6a70887665a4f83260c903a5c5cac0503e70",
+              "text": "2 Foundations: Data, Probability and Optimisation Machine learning draws on three older disciplines. Linear algebra supplies the language for storing and transforming data; probability and statistics supply the tools for reasoning about noise and uncertainty; optimisation supplies the methods for finding the best model. This chapter introduces the ideas from each that the rest of the book relies on, explained in words and pictures rather than derivations.",
+              "manual_review": []
+            }
+          ],
+          "draft": "{\n  \"status\": \"insufficient\",\n  \"claims\": []\n}",
+          "checks": []
+        }
+      ]
+    },
+    "JOINT1": {
+      "question": "What does overfitting do to training versus new-data performance, and what does adding one to every feature count prevent in a Naïve Bayes classifier?",
+      "hybrid": [
+        {
+          "parent": "record-f85a050d37d5adff3a24096074378b0a82e8ca69eddc4f06dc5d195ddca3c750",
+          "child": "segment-a4af706d59fd5360dc719b2ddb877f7eafde2e3b42e575f33fcf32dd83fe98cb",
+          "page": 31,
+          "section": "6.2 Naïve Bayes",
+          "label": "Table 6.2.1",
+          "score": 0.32344569206237794
+        },
+        {
+          "parent": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "child": "segment-005d77aa15a6ef406e1778ebb9803f57753e760b0b5ebf35027ba8b5a2027e90",
+          "page": 31,
+          "section": "6.2 Naïve Bayes",
+          "label": "",
+          "score": 0.4202336096763611
+        },
+        {
+          "parent": "record-9d120c3903de3a5bf33a3e0bb175e13d8cdc5ac166e7eaeb7a6bf10fd2a9e877",
+          "child": "segment-84b4c16c3efab48070aad1833f8042ce23767eaaece28947405cb2265b1d52cb",
+          "page": 30,
+          "section": "6.2 Naïve Bayes",
+          "label": "",
+          "score": 0.49863471269607545
+        },
+        {
+          "parent": "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "child": "segment-c4bb69072107c27d04e2b966c536a9a3e7c8395206a2923ae40bfa3b8ecc04e5",
+          "page": 24,
+          "section": "5.1 Splitting the Data",
+          "label": "",
+          "score": 0.5137467479705811
+        },
+        {
+          "parent": "record-b3cb0f541f6a56a336f3acce2f26e120ef2d9e8405ecef4622ae3ed40a866a9a",
+          "child": "segment-cf4a10aa314b2b9965dbbfe3e94e4d5b425ced2e76e32b52c9677c9b4622cef6",
+          "page": 31,
+          "section": "6.2 Naïve Bayes",
+          "label": "",
+          "score": 0.5260778307914734
+        }
+      ],
+      "cross": [
+        {
+          "parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "child": "segment-c30024a3e4158d7ecf97a43eeff1367448c5044de141c5be8400140bbd175b32",
+          "page": 16,
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "label": "",
+          "score": 0.0701943188905716
+        },
+        {
+          "parent": "record-3e7def23af27c80ebae00d95dbf05d14268dfe783b955d632864a7ddf82ac1e0",
+          "child": "segment-c8c02c2b3df4cf0e832d532686a65e39f2915a791b680021cc02c78267a625ba",
+          "page": 32,
+          "section": "6.2 Naïve Bayes",
+          "label": "",
+          "score": 0.403739333152771
+        },
+        {
+          "parent": "record-bce795b9cc6bd8d7b3c5d89ab7c33ef982a08c0632d2c139ca8975b99629f91c",
+          "child": "segment-e16c57824d4705c1f4f8033d3f9b84891592176810be8e756246d9b6ec8c05dd",
+          "page": 29,
+          "section": "Chapter 6",
+          "label": "",
+          "score": 1.2948412895202637
+        },
+        {
+          "parent": "record-f85a050d37d5adff3a24096074378b0a82e8ca69eddc4f06dc5d195ddca3c750",
+          "child": "segment-a4af706d59fd5360dc719b2ddb877f7eafde2e3b42e575f33fcf32dd83fe98cb",
+          "page": 31,
+          "section": "6.2 Naïve Bayes",
+          "label": "Table 6.2.1",
+          "score": 1.372988224029541
+        },
+        {
+          "parent": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "child": "segment-005d77aa15a6ef406e1778ebb9803f57753e760b0b5ebf35027ba8b5a2027e90",
+          "page": 31,
+          "section": "6.2 Naïve Bayes",
+          "label": "",
+          "score": 1.8396564722061157
+        }
+      ],
+      "multi_parent": [
+        {
+          "parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "child": "segment-c30024a3e4158d7ecf97a43eeff1367448c5044de141c5be8400140bbd175b32",
+          "page": 16,
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "label": "",
+          "score": 0.0701943188905716
+        },
+        {
+          "parent": "record-3e7def23af27c80ebae00d95dbf05d14268dfe783b955d632864a7ddf82ac1e0",
+          "child": "segment-c8c02c2b3df4cf0e832d532686a65e39f2915a791b680021cc02c78267a625ba",
+          "page": 32,
+          "section": "6.2 Naïve Bayes",
+          "label": "",
+          "score": 0.403739333152771
+        },
+        {
+          "parent": "record-bce795b9cc6bd8d7b3c5d89ab7c33ef982a08c0632d2c139ca8975b99629f91c",
+          "child": "segment-e16c57824d4705c1f4f8033d3f9b84891592176810be8e756246d9b6ec8c05dd",
+          "page": 29,
+          "section": "Chapter 6",
+          "label": "",
+          "score": 1.2948412895202637
+        },
+        {
+          "parent": "record-f85a050d37d5adff3a24096074378b0a82e8ca69eddc4f06dc5d195ddca3c750",
+          "child": "segment-a4af706d59fd5360dc719b2ddb877f7eafde2e3b42e575f33fcf32dd83fe98cb",
+          "page": 31,
+          "section": "6.2 Naïve Bayes",
+          "label": "Table 6.2.1",
+          "score": 1.372988224029541
+        },
+        {
+          "parent": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "child": "segment-005d77aa15a6ef406e1778ebb9803f57753e760b0b5ebf35027ba8b5a2027e90",
+          "page": 31,
+          "section": "6.2 Naïve Bayes",
+          "label": "",
+          "score": 1.8396564722061157
+        }
+      ],
+      "result": {
+        "answer": "I don't know. This information is not available in the provided book.",
+        "sources": [],
+        "status": "model_insufficient",
+        "gemini_called": true,
+        "gemini_seconds": 11.333327500033192,
+        "provider_status": null,
+        "verified_quotes": [],
+        "calculation": null
+      },
+      "model_inputs": [
+        {
+          "parents": [
+            {
+              "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+              "text": "3.3 Flexibility, Underfitting and Overfitting Basis functions. Basis functions are fixed transformations of the original features—such as squares, cubes or smooth bumps—added as new columns so that a linear model can describe curved relationships. The model remains linear in its weights, so it is fitted in exactly the same way. Polynomial regression. Polynomial regression is linear regression on powers of a feature (the feature, its square, its cube and so on). The highest power used, the degree, controls how many bends the fitted curve may have. Underfitting. A model underfits when it is too simple to capture the real pattern in the data. It performs poorly on the training data and on new data alike. Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data.",
+              "manual_review": []
+            }
+          ],
+          "draft": "{\n  \"status\": \"insufficient\",\n  \"claims\": []\n}",
+          "checks": []
+        }
+      ]
+    },
+    "JOINT2": {
+      "question": "Which algorithms are slow to scale to big data, and does the loan tree approve income above 40k with a debt ratio of 0.5?",
+      "hybrid": [
+        {
+          "parent": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "child": "segment-253d0ac083336ef52f9ca75775256ab4bee4a4ee31086816eb68477324db2344",
+          "page": 33,
+          "section": "7.1 Decision Trees",
+          "label": "Figure 7.1.1",
+          "score": 0.4194845332418169
+        },
+        {
+          "parent": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "child": "segment-2387d6f3cac3040f5cab49e24faca1062c7b83c785aa1dcf334200ab70140bc7",
+          "page": 47,
+          "section": "A.1 Algorithm Selection Guide",
+          "label": "Table A.1.1",
+          "score": 0.5088020239557539
+        },
+        {
+          "parent": "record-f8869e959edd9484b2431e0192ef244a3aba6ebf7d81fbd6a05a373dff4e0afb",
+          "child": "segment-ff6ff67e05d0b3138af8ce227bf082b71a255ff148e52fe015e1cc2b8f8c7849",
+          "page": 47,
+          "section": "A.1 Algorithm Selection Guide",
+          "label": "",
+          "score": 0.6290448307991028
+        },
+        {
+          "parent": "record-e491737ad93b6f13e25229991808d44f51cbe925f60d20fecee61c095a2fc005",
+          "child": "segment-a05b3f1aec17ed04167055c25f0e5b8a7a84f4eae6cea127c443ade6a1a306c6",
+          "page": 30,
+          "section": "6.1 k-Nearest Neighbours",
+          "label": "",
+          "score": 0.6412930835996355
+        },
+        {
+          "parent": "record-aca9ed536c899dff1085d39ae7d3646bddd4f1dbf3b240fe7dd7aaa95ce80dc5",
+          "child": "segment-89fee61d9506b1b4034117802cdc2685ea94e0c4cf4c45d7265cec1353883aa6",
+          "page": 4,
+          "section": "Contents",
+          "label": "",
+          "score": 0.6644941742079599
+        }
+      ],
+      "cross": [
+        {
+          "parent": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "child": "segment-253d0ac083336ef52f9ca75775256ab4bee4a4ee31086816eb68477324db2344",
+          "page": 33,
+          "section": "7.1 Decision Trees",
+          "label": "Figure 7.1.1",
+          "score": -3.8484020233154297
+        },
+        {
+          "parent": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "child": "segment-2387d6f3cac3040f5cab49e24faca1062c7b83c785aa1dcf334200ab70140bc7",
+          "page": 47,
+          "section": "A.1 Algorithm Selection Guide",
+          "label": "Table A.1.1",
+          "score": 1.7297728061676025
+        },
+        {
+          "parent": "record-f8869e959edd9484b2431e0192ef244a3aba6ebf7d81fbd6a05a373dff4e0afb",
+          "child": "segment-ff6ff67e05d0b3138af8ce227bf082b71a255ff148e52fe015e1cc2b8f8c7849",
+          "page": 47,
+          "section": "A.1 Algorithm Selection Guide",
+          "label": "",
+          "score": 6.542069911956787
+        },
+        {
+          "parent": "record-aca9ed536c899dff1085d39ae7d3646bddd4f1dbf3b240fe7dd7aaa95ce80dc5",
+          "child": "segment-89fee61d9506b1b4034117802cdc2685ea94e0c4cf4c45d7265cec1353883aa6",
+          "page": 4,
+          "section": "Contents",
+          "label": "",
+          "score": 7.96259069442749
+        },
+        {
+          "parent": "record-e491737ad93b6f13e25229991808d44f51cbe925f60d20fecee61c095a2fc005",
+          "child": "segment-a05b3f1aec17ed04167055c25f0e5b8a7a84f4eae6cea127c443ade6a1a306c6",
+          "page": 30,
+          "section": "6.1 k-Nearest Neighbours",
+          "label": "",
+          "score": 8.540945053100586
+        }
+      ],
+      "multi_parent": [
+        {
+          "parent": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "child": "segment-253d0ac083336ef52f9ca75775256ab4bee4a4ee31086816eb68477324db2344",
+          "page": 33,
+          "section": "7.1 Decision Trees",
+          "label": "Figure 7.1.1",
+          "score": -3.8484020233154297
+        },
+        {
+          "parent": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "child": "segment-2387d6f3cac3040f5cab49e24faca1062c7b83c785aa1dcf334200ab70140bc7",
+          "page": 47,
+          "section": "A.1 Algorithm Selection Guide",
+          "label": "Table A.1.1",
+          "score": 1.7297728061676025
+        },
+        {
+          "parent": "record-f8869e959edd9484b2431e0192ef244a3aba6ebf7d81fbd6a05a373dff4e0afb",
+          "child": "segment-ff6ff67e05d0b3138af8ce227bf082b71a255ff148e52fe015e1cc2b8f8c7849",
+          "page": 47,
+          "section": "A.1 Algorithm Selection Guide",
+          "label": "",
+          "score": 6.542069911956787
+        },
+        {
+          "parent": "record-aca9ed536c899dff1085d39ae7d3646bddd4f1dbf3b240fe7dd7aaa95ce80dc5",
+          "child": "segment-89fee61d9506b1b4034117802cdc2685ea94e0c4cf4c45d7265cec1353883aa6",
+          "page": 4,
+          "section": "Contents",
+          "label": "",
+          "score": 7.96259069442749
+        },
+        {
+          "parent": "record-e491737ad93b6f13e25229991808d44f51cbe925f60d20fecee61c095a2fc005",
+          "child": "segment-a05b3f1aec17ed04167055c25f0e5b8a7a84f4eae6cea127c443ade6a1a306c6",
+          "page": 30,
+          "section": "6.1 k-Nearest Neighbours",
+          "label": "",
+          "score": 8.540945053100586
+        }
+      ],
+      "result": {
+        "answer": "The algorithms that are slow to scale to big data are k-nearest neighbours and Kernel SVM. For the loan tree, an income above 40k with a debt ratio of 0.5 leads to Reject.",
+        "sources": [
+          {
+            "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+            "page": 47,
+            "printed_page_label": "43",
+            "section": "A.1 Algorithm Selection Guide",
+            "type": "table",
+            "label": "Table A.1.1"
+          },
+          {
+            "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+            "page": 33,
+            "printed_page_label": "29",
+            "section": "7.1 Decision Trees",
+            "type": "figure",
+            "label": "Figure 7.1.1"
+          }
+        ],
+        "status": "answered",
+        "gemini_called": true,
+        "gemini_seconds": 1.763731100014411,
+        "provider_status": null,
+        "verified_quotes": [
+          {
+            "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+            "quote": "k-nearest neighbours | medium | yes | slow | small, low-dimensional data"
+          },
+          {
+            "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+            "quote": "Kernel SVM | low | yes | slow | medium-sized, high-dimensional data"
+          },
+          {
+            "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+            "quote": "Income above 40k: yes → Debt ratio above 0.45: yes → Reject"
+          }
+        ],
+        "calculation": null
+      },
+      "model_inputs": [
+        {
+          "parents": [
+            {
+              "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+              "text": "Figure 7.1.1 7.1 Decision Trees A two-level decision tree for loan approval. Every path from the root to a leaf is a readable rule. The root asks whether income is above 40k. The no branch checks for a guarantor. A guarantor leads to Approve and no guarantor leads to Reject. The yes branch checks whether debt ratio is above 0.45. A ratio above 0.45 leads to Reject and the no branch leads to Approve. Income above 40k? Has guarantor? Debt ratio above 0.45? yes no Approve Reject See the original verified branch paths retained in this record. Income above 40k: no → Has guarantor: yes → Approve Income above 40k: no → Has guarantor: no → Reject Income above 40k: yes → Debt ratio above 0.45: yes → Reject Income above 40k: yes → Debt ratio above 0.45: no → Approve",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+              "text": "Table A.1.1 A.1 Algorithm Selection Guide A practical guide to the algorithms in this book. Algorithm | Interpretability | Needs scaling | Scales to big data | Best suited for Linear / logistic regression | high | yes | yes | baselines, explanation, many sparse features k-nearest neighbours | medium | yes | slow | small, low-dimensional data Naïve Bayes | medium | no | yes | text classification Decision tree | high | no | yes | readable rules, mixed feature types Random forest | medium | no | yes | robust default for tables Gradient boosting | low | no | yes | highest accuracy on tables Kernel SVM | low | yes | slow | medium-sized, high-dimensional data Neural network | low | yes | yes | images, audio, text, very large data",
+              "manual_review": []
+            }
+          ],
+          "draft": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"The algorithms that are slow to scale to big data are k-nearest neighbours and Kernel SVM.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d\",\n          \"quote\": \"k-nearest neighbours | medium | yes | slow | small, low-dimensional data\"\n        },\n        {\n          \"source_id\": \"record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d\",\n          \"quote\": \"Kernel SVM | low | yes | slow | medium-sized, high-dimensional data\"\n        }\n      ]\n    },\n    {\n      \"text\": \"For the loan tree, an income above 40k with a debt ratio of 0.5 leads to Reject.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517\",\n          \"quote\": \"Income above 40k: yes → Debt ratio above 0.45: yes → Reject\"\n        }\n      ]\n    }\n  ]\n}",
+          "checks": [
+            {
+              "claim": "The algorithms that are slow to scale to big data are k-nearest neighbours and Kernel SVM.",
+              "id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+              "quote": "k-nearest neighbours | medium | yes | slow | small, low-dimensional data",
+              "id_allowed": true,
+              "exact_quote": true
+            },
+            {
+              "claim": "The algorithms that are slow to scale to big data are k-nearest neighbours and Kernel SVM.",
+              "id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+              "quote": "Kernel SVM | low | yes | slow | medium-sized, high-dimensional data",
+              "id_allowed": true,
+              "exact_quote": true
+            },
+            {
+              "claim": "For the loan tree, an income above 40k with a debt ratio of 0.5 leads to Reject.",
+              "id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+              "quote": "Income above 40k: yes → Debt ratio above 0.45: yes → Reject",
+              "id_allowed": true,
+              "exact_quote": true
+            }
+          ]
+        }
+      ]
+    },
+    "JOINT3": {
+      "question": "How does Ridge differ from Lasso on exact zero weights, and what is subtracted from the old weights in the gradient-descent equation?",
+      "hybrid": [
+        {
+          "parent": "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "child": "segment-12bb0f4afd2f0ff7b471f394b475477387c6d04144775ad74a4dc70696603d55",
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "label": "",
+          "score": 0.391855320930481
+        },
+        {
+          "parent": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "child": "segment-863385ebc4aec0dd2df86248cd8c788a0be084a6946cbed42c79aa87ad4c02bf",
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "label": "",
+          "score": 0.39321562290191653
+        },
+        {
+          "parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "child": "segment-2086c4639f56971456f1f743fa4067e3ec002f8162a2bcbe30eb2da81fca0480",
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "label": "Table 3.5.1",
+          "score": 0.4528325319290161
+        },
+        {
+          "parent": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "child": "segment-35e3b11023b094685e0b4086949e3e10f8da3d2eda6eb38ba4af995c3426993c",
+          "page": 17,
+          "section": "3.5 Regularisation",
+          "label": "",
+          "score": 0.45827743530273435
+        },
+        {
+          "parent": "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "child": "segment-67ffa89a85f9539af76b27a2655bb12daab0ef19b16c8df110769e1520aef862",
+          "page": 19,
+          "section": "3.6 Measuring Regression Quality",
+          "label": "",
+          "score": 0.5531994915008545
+        }
+      ],
+      "cross": [
+        {
+          "parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "child": "segment-2086c4639f56971456f1f743fa4067e3ec002f8162a2bcbe30eb2da81fca0480",
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "label": "Table 3.5.1",
+          "score": -0.04208163172006607
+        },
+        {
+          "parent": "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "child": "segment-12bb0f4afd2f0ff7b471f394b475477387c6d04144775ad74a4dc70696603d55",
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "label": "",
+          "score": 0.46758875250816345
+        },
+        {
+          "parent": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "child": "segment-863385ebc4aec0dd2df86248cd8c788a0be084a6946cbed42c79aa87ad4c02bf",
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "label": "",
+          "score": 0.6576414108276367
+        },
+        {
+          "parent": "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "child": "segment-67ffa89a85f9539af76b27a2655bb12daab0ef19b16c8df110769e1520aef862",
+          "page": 19,
+          "section": "3.6 Measuring Regression Quality",
+          "label": "",
+          "score": 1.723804235458374
+        },
+        {
+          "parent": "record-429f010be3f79733a5a758d920c9e669173c6b3a74ed9c27ec11e794a0e37535",
+          "child": "segment-88846ab2f598727901d43769d63e304370cd3fb3edfe5d34a2f8963649845748",
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "label": "",
+          "score": 1.7492903470993042
+        }
+      ],
+      "multi_parent": [
+        {
+          "parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "child": "segment-2086c4639f56971456f1f743fa4067e3ec002f8162a2bcbe30eb2da81fca0480",
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "label": "Table 3.5.1",
+          "score": -0.04208163172006607
+        },
+        {
+          "parent": "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "child": "segment-12bb0f4afd2f0ff7b471f394b475477387c6d04144775ad74a4dc70696603d55",
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "label": "",
+          "score": 0.46758875250816345
+        },
+        {
+          "parent": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "child": "segment-863385ebc4aec0dd2df86248cd8c788a0be084a6946cbed42c79aa87ad4c02bf",
+          "page": 13,
+          "section": "2.3 Optimisation",
+          "label": "",
+          "score": 0.6576414108276367
+        },
+        {
+          "parent": "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "child": "segment-67ffa89a85f9539af76b27a2655bb12daab0ef19b16c8df110769e1520aef862",
+          "page": 19,
+          "section": "3.6 Measuring Regression Quality",
+          "label": "",
+          "score": 1.723804235458374
+        },
+        {
+          "parent": "record-429f010be3f79733a5a758d920c9e669173c6b3a74ed9c27ec11e794a0e37535",
+          "child": "segment-88846ab2f598727901d43769d63e304370cd3fb3edfe5d34a2f8963649845748",
+          "page": 18,
+          "section": "3.5 Regularisation",
+          "label": "",
+          "score": 1.7492903470993042
+        }
+      ],
+      "result": {
+        "answer": "I don't know. This information is not available in the provided book.",
+        "sources": [],
+        "status": "model_insufficient",
+        "gemini_called": true,
+        "gemini_seconds": 1.3774613999994472,
+        "provider_status": null,
+        "verified_quotes": [],
+        "calculation": null
+      },
+      "model_inputs": [
+        {
+          "parents": [
+            {
+              "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+              "text": "2.3.1 2.3 Optimisation new weights = old weights − learning rate × gradient Definition 2.3.2 (Gradient descent). Gradient descent is the iterative method of minimising an objective by repeatedly taking a small step in the direction opposite to the gradient:",
+              "manual_review": []
+            }
+          ],
+          "draft": "{\"status\": \"insufficient\", \"claims\": []}",
+          "checks": []
+        }
+      ]
+    }
+  },
+  "protected_files_count": 234
+}

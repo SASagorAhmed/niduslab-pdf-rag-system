@@ -1,0 +1,800 @@
+{
+  "startup_ms": 7733.363199979067,
+  "rows": [
+    {
+      "id": "T01",
+      "question": "Which settings are learned from the data and which are chosen before training?",
+      "category": "text",
+      "expected": "Parameters are learned from training data; hyperparameters are chosen and tuned on validation data.",
+      "gold_parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 2340.075199957937,
+      "total_ms": 3062.895299983211,
+      "response": {
+        "answer": "Parameters are internal settings of a model whose values are learned automatically from the training data. Hyperparameters are settings chosen by the practitioner before training begins.",
+        "sources": [
+          {
+            "section": "1.6 Parameters and Hyperparameters",
+            "page": 8,
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "evidence": [
+          [
+            "A parameter is an internal setting of a model whose value is learned automatically from the training data",
+            "A hyperparameter is a setting chosen by the practitioner before training begins"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "page": 8,
+          "printed_page_label": "4",
+          "section": "1.6 Parameters and Hyperparameters",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "quote": "A parameter is an internal setting of a model whose value is learned automatically from the training data"
+        },
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "quote": "A hyperparameter is a setting chosen by the practitioner before training begins"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "question": "Why is computing scaling averages before the train/test split a problem?",
+      "category": "text",
+      "expected": "It leaks information from outside training. Fit scaling on training data only.",
+      "gold_parent": "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 1386.3757000071928,
+      "total_ms": 1967.0906999963336,
+      "response": {
+        "answer": "Calculating feature averages for scaling on the full dataset before splitting it is a classic example of data leakage, which occurs when information from the evaluation data finds its way into training and makes a model appear far better than it really is.",
+        "sources": [
+          {
+            "section": "5.1 Splitting the Data",
+            "page": 24,
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "evidence": [
+          [
+            "Definition 5.1.2 (Data leakage). Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training. Leakage makes a model appear far better than it really is. A classic example is calculating feature averages for scaling on the full dataset before splitting it."
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "page": 24,
+          "printed_page_label": "20",
+          "section": "5.1 Splitting the Data",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "quote": "Definition 5.1.2 (Data leakage). Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training. Leakage makes a model appear far better than it really is. A classic example is calculating feature averages for scaling on the full dataset before splitting it."
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "question": "When a neural network uses dropout, are any units switched off at prediction time?",
+      "category": "text",
+      "expected": "No. Units are randomly switched off during training and all units are used when predicting.",
+      "gold_parent": "record-8c3217c13b8750e329e1f5b6b05987d7c01da8475a082ba9f2a055f81ee7562a",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 1729.242199973669,
+      "total_ms": 2387.2020000126213,
+      "response": {
+        "answer": "All units are active when predictions are made.",
+        "sources": [
+          {
+            "section": "8.4 Training Networks Well",
+            "page": 41,
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "evidence": [
+          [
+            "All units are used when making predictions."
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-8c3217c13b8750e329e1f5b6b05987d7c01da8475a082ba9f2a055f81ee7562a",
+          "page": 41,
+          "printed_page_label": "37",
+          "section": "8.4 Training Networks Well",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-8c3217c13b8750e329e1f5b6b05987d7c01da8475a082ba9f2a055f81ee7562a",
+          "quote": "All units are used when making predictions."
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "question": "What changes when a model memorises accidental quirks of its training sample?",
+      "category": "text",
+      "expected": "It performs very well on training data and worse on new data.",
+      "gold_parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 1309.9214999820106,
+      "total_ms": 2061.4263000315987,
+      "response": {
+        "answer": "When a model overfits, it learns the noise and accidental quirks of its particular training sample along with the real pattern, performing very well on the training data but noticeably worse on new data.",
+        "sources": [
+          {
+            "section": "3.3 Flexibility, Underfitting and Overfitting",
+            "page": 16,
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "evidence": [
+          [
+            "Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data."
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "quote": "Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data."
+        }
+      ]
+    },
+    {
+      "id": "TB01",
+      "question": "Which algorithms are slow to scale to big data?",
+      "category": "table",
+      "expected": "k-NN and Kernel SVM.",
+      "gold_parent": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 1733.4343999973498,
+      "total_ms": 2530.2452000323683,
+      "response": {
+        "answer": "The algorithms that are slow to scale to big data are k-nearest neighbours and Kernel SVM.",
+        "sources": [
+          {
+            "section": "A.1 Algorithm Selection Guide",
+            "page": 47,
+            "type": "table",
+            "label": "Table A.1.1"
+          }
+        ],
+        "evidence": [
+          [
+            "k-nearest neighbours | medium | yes | slow",
+            "Kernel SVM | low | yes | slow"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "page": 47,
+          "printed_page_label": "43",
+          "section": "A.1 Algorithm Selection Guide",
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "quote": "k-nearest neighbours | medium | yes | slow"
+        },
+        {
+          "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "quote": "Kernel SVM | low | yes | slow"
+        }
+      ]
+    },
+    {
+      "id": "TB02",
+      "question": "Does ridge regression set weights to exactly zero?",
+      "category": "table",
+      "expected": "No. The comparison table gives no for Ridge and yes for Lasso.",
+      "gold_parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 3097.1477999701165,
+      "total_ms": 3877.1703999955207,
+      "response": {
+        "answer": "Ridge regression rarely sets any weight exactly to zero. The table marks Ridge no for exact zero weights.",
+        "sources": [
+          {
+            "section": "3.5 Regularisation",
+            "page": 17,
+            "type": "text",
+            "label": ""
+          },
+          {
+            "section": "3.5 Regularisation",
+            "page": 18,
+            "type": "table",
+            "label": "Table 3.5.1"
+          }
+        ],
+        "evidence": [
+          [
+            "Ridge regression adds a penalty proportional to the sum of the squared weights. It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero."
+          ],
+          [
+            "Sets weights exactly to zero | no | no | yes"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "page": 17,
+          "printed_page_label": "13",
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "page": 18,
+          "printed_page_label": "14",
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "quote": "Ridge regression adds a penalty proportional to the sum of the squared weights. It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero."
+        },
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "quote": "Sets weights exactly to zero | no | no | yes"
+        }
+      ]
+    },
+    {
+      "id": "TB04",
+      "question": "From the table that compares SVM kernels, what parameters do I tune for a radial basis function?",
+      "category": "table",
+      "expected": "Width (gamma) and C.",
+      "gold_parent": "record-1570d5e4b8cec658b9ab8c08657135494c4e8b19b2b03e010ceda3e33a86d5a1",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 1302.089199947659,
+      "total_ms": 2134.4659000169486,
+      "response": {
+        "answer": "For a radial basis function, the parameters to tune are width (gamma) and C.",
+        "sources": [
+          {
+            "section": "7.3 Support Vector Machines",
+            "page": 36,
+            "type": "table",
+            "label": "Table 7.3.1"
+          }
+        ],
+        "evidence": [
+          [
+            "Radial basis function | smooth, flexible, local boundaries | width (gamma), C"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-1570d5e4b8cec658b9ab8c08657135494c4e8b19b2b03e010ceda3e33a86d5a1",
+          "page": 36,
+          "printed_page_label": "32",
+          "section": "7.3 Support Vector Machines",
+          "type": "table",
+          "label": "Table 7.3.1"
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-1570d5e4b8cec658b9ab8c08657135494c4e8b19b2b03e010ceda3e33a86d5a1",
+          "quote": "Radial basis function | smooth, flexible, local boundaries | width (gamma), C"
+        }
+      ]
+    },
+    {
+      "id": "TB06",
+      "question": "Which distance does the table suggest for document embeddings and what does it compare?",
+      "category": "table",
+      "expected": "Cosine distance, which compares direction.",
+      "gold_parent": "record-cbf094b4202fce7844e34f1ec181a55bf00a1ad1ffaade72d14a982c083828f4",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 1266.9061999768019,
+      "total_ms": 1958.6601000046358,
+      "response": {
+        "answer": "The table suggests cosine distance for documents and embeddings. Cosine distance compares the difference in direction only.",
+        "sources": [
+          {
+            "section": "6.1 k-Nearest Neighbours",
+            "page": 30,
+            "type": "table",
+            "label": "Table 6.1.1"
+          }
+        ],
+        "evidence": [
+          [
+            "Cosine | difference in direction only | documents, word and image embeddings"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-cbf094b4202fce7844e34f1ec181a55bf00a1ad1ffaade72d14a982c083828f4",
+          "page": 30,
+          "printed_page_label": "26",
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "table",
+          "label": "Table 6.1.1"
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-cbf094b4202fce7844e34f1ec181a55bf00a1ad1ffaade72d14a982c083828f4",
+          "quote": "Cosine | difference in direction only | documents, word and image embeddings"
+        },
+        {
+          "source_id": "record-cbf094b4202fce7844e34f1ec181a55bf00a1ad1ffaade72d14a982c083828f4",
+          "quote": "Cosine | difference in direction only | documents, word and image embeddings"
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+      "category": "figure",
+      "expected": "Reject, because 0.5 exceeds 0.45.",
+      "gold_parent": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 2100.675499998033,
+      "total_ms": 2836.0135999973863,
+      "response": {
+        "answer": "For a loan with income above 40k and a debt ratio of 0.5, the decision tree path leads to Reject because the debt ratio is above 0.45.",
+        "sources": [
+          {
+            "section": "7.1 Decision Trees",
+            "page": 33,
+            "type": "figure",
+            "label": "Figure 7.1.1"
+          }
+        ],
+        "evidence": [
+          [
+            "Income above 40k: yes → Debt ratio above 0.45: yes → Reject"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "page": 33,
+          "printed_page_label": "29",
+          "section": "7.1 Decision Trees",
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "quote": "Income above 40k: yes → Debt ratio above 0.45: yes → Reject"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "question": "In the ROC curves figure, what are the AUCs for k-NN and logistic regression?",
+      "category": "figure",
+      "expected": "k-NN 0.95 and logistic regression 0.86.",
+      "gold_parent": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 1557.6871000230312,
+      "total_ms": 2514.490499976091,
+      "response": {
+        "answer": "For the k-nearest neighbours classifier with k = 15, the AUC is 0.95. For the logistic regression classifier, the AUC is 0.86.",
+        "sources": [
+          {
+            "section": "5.3 Measuring Classification Performance",
+            "page": 27,
+            "type": "figure",
+            "label": "Figure 5.3.1"
+          }
+        ],
+        "evidence": [
+          [
+            "orange k-nearest neighbours ROC curve (k = 15, AUC = 0.95)",
+            "blue logistic regression ROC curve (AUC = 0.86)"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "page": 27,
+          "printed_page_label": "23",
+          "section": "5.3 Measuring Classification Performance",
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "orange k-nearest neighbours ROC curve (k = 15, AUC = 0.95)"
+        },
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "blue logistic regression ROC curve (AUC = 0.86)"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "question": "In the network diagram, how many units are in each of the four layers?",
+      "category": "figure",
+      "expected": "Three inputs, two hidden layers of four units each, and two outputs.",
+      "gold_parent": "record-9230beb80a57104d818ec880555ea98f09d7e3db336a3bd1960d1abf0bff70f0",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 1547.690799983684,
+      "total_ms": 2291.5785999502987,
+      "response": {
+        "answer": "There are three input nodes, four nodes in Hidden 1, four in Hidden 2, and two outputs.",
+        "sources": [
+          {
+            "section": "8.1 From Neurons to Networks",
+            "page": 39,
+            "type": "figure",
+            "label": "Figure 8.1.1"
+          }
+        ],
+        "evidence": [
+          [
+            "A fully connected feed-forward network has three input nodes, four nodes in Hidden 1, four in Hidden 2, and two outputs."
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-9230beb80a57104d818ec880555ea98f09d7e3db336a3bd1960d1abf0bff70f0",
+          "page": 39,
+          "printed_page_label": "35",
+          "section": "8.1 From Neurons to Networks",
+          "type": "figure",
+          "label": "Figure 8.1.1"
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-9230beb80a57104d818ec880555ea98f09d7e3db336a3bd1960d1abf0bff70f0",
+          "quote": "A fully connected feed-forward network has three input nodes, four nodes in Hidden 1, four in Hidden 2, and two outputs."
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "question": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+      "category": "figure",
+      "expected": "The smaller rate approaches smoothly, while the larger rate zigzags.",
+      "gold_parent": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+      "http": 502,
+      "status": "unverified_citation",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 2826.2648000381887,
+      "total_ms": 3622.064600000158,
+      "response": {
+        "detail": "The answer could not be verified."
+      },
+      "citations": [],
+      "quotes": []
+    },
+    {
+      "id": "W01",
+      "question": "House-price model: 70 m², 5 years old. Price?",
+      "category": "worked_example",
+      "expected": "$179,500 from the fitted model.",
+      "gold_parent": "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": false,
+      "gemini_ms": 0.0,
+      "total_ms": 839.0093999914825,
+      "response": {
+        "answer": "Formula: price (thousands of dollars) = 40 + 2.1 × area (m²) − 1.5 × age (years)\nSubstitute: 40 + 2.1 × 70 − 1.5 × 5\nStep 1: Area contribution = 147 thousand dollars.\nStep 2: Age deduction = 7.5 thousand dollars.\nStep 3: 40 + 147 − 7.5 = 179.5 thousand dollars.\nResult: 179.5 thousand dollars ($179,500).",
+        "sources": [
+          {
+            "section": "3.2 Fitting by Least Squares",
+            "page": 16,
+            "type": "formula",
+            "label": ""
+          }
+        ],
+        "evidence": [
+          [
+            "price (thousands of dollars) = 40 + 2.1 × area (m²) − 1.5 × age (years)"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "quote": "price (thousands of dollars) = 40 + 2.1 × area (m²) − 1.5 × age (years)"
+        }
+      ]
+    },
+    {
+      "id": "W03",
+      "question": "Which animal wins with class scores 2.0, 1.0 and 0.1, and what probability does it get?",
+      "category": "worked_example",
+      "expected": "Cat wins at about 66%.",
+      "gold_parent": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+      "http": 200,
+      "status": "missing_approximation",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 1538.2879000389948,
+      "total_ms": 2407.338200020604,
+      "response": {
+        "answer": "I don't know. This information is not available in the provided book.",
+        "sources": [],
+        "evidence": []
+      },
+      "citations": [],
+      "quotes": []
+    },
+    {
+      "id": "W04",
+      "question": "What recall did the fraud detector get when it correctly flagged 80 of the 100 fraudulent transactions?",
+      "category": "worked_example",
+      "expected": "80%.",
+      "gold_parent": "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": true,
+      "gemini_ms": 1415.7395999645814,
+      "total_ms": 1991.7254999745637,
+      "response": {
+        "answer": "The recall is 80% when the fraud detector catches 80 of the 100 frauds.",
+        "sources": [
+          {
+            "section": "5.3 Measuring Classification Performance",
+            "page": 26,
+            "type": "formula",
+            "label": ""
+          }
+        ],
+        "evidence": [
+          [
+            "recall is 80% (80 of 100 frauds caught)"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "page": 26,
+          "printed_page_label": "22",
+          "section": "5.3 Measuring Classification Performance",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "quote": "recall is 80% (80 of 100 frauds caught)"
+        }
+      ]
+    },
+    {
+      "id": "O05",
+      "question": "Give the exact annual salaries of the customers in the k-nearest-neighbours bank example.",
+      "category": "out_of_book",
+      "expected": null,
+      "gold_parent": null,
+      "http": 200,
+      "status": "requested_detail_unsupported",
+      "provider_status": null,
+      "gemini_called": false,
+      "gemini_ms": 0.0,
+      "total_ms": 816.1307999980636,
+      "response": {
+        "answer": "I don't know. This information is not available in the provided book.",
+        "sources": [],
+        "evidence": []
+      },
+      "citations": [],
+      "quotes": []
+    },
+    {
+      "id": "O08",
+      "question": "What were all 30 raw x and y data values in the least-squares plot?",
+      "category": "out_of_book",
+      "expected": null,
+      "gold_parent": null,
+      "http": 200,
+      "status": "requested_detail_unsupported",
+      "provider_status": null,
+      "gemini_called": false,
+      "gemini_ms": 0.0,
+      "total_ms": 751.0949999559671,
+      "response": {
+        "answer": "I don't know. This information is not available in the provided book.",
+        "sources": [],
+        "evidence": []
+      },
+      "citations": [],
+      "quotes": []
+    },
+    {
+      "id": "P09",
+      "question": "By how much does the AUC for the orange ROC trace exceed that of the blue trace in the figure?",
+      "category": "figure",
+      "expected": "0.09.",
+      "gold_parent": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+      "http": 200,
+      "status": "answered",
+      "provider_status": null,
+      "gemini_called": false,
+      "gemini_ms": 0.0,
+      "total_ms": 793.8274999614805,
+      "response": {
+        "answer": "Formula: AUC (k-NN) − AUC (logistic regression)\nSubstitute: 0.95 − 0.86\nStep 1: Subtract the second AUC from the first: 0.09.\nResult: 0.09 AUC units.",
+        "sources": [
+          {
+            "section": "5.3 Measuring Classification Performance",
+            "page": 27,
+            "type": "figure",
+            "label": "Figure 5.3.1"
+          }
+        ],
+        "evidence": [
+          [
+            "k-NN (k=15) (AUC=0.95)",
+            "Logistic regression (AUC=0.86)"
+          ]
+        ]
+      },
+      "citations": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "page": 27,
+          "printed_page_label": "23",
+          "section": "5.3 Measuring Classification Performance",
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "quotes": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "k-NN (k=15) (AUC=0.95)"
+        },
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "Logistic regression (AUC=0.86)"
+        }
+      ]
+    },
+    {
+      "id": "H01",
+      "question": "What exact training and test accuracy percentages did the model reach in the book's overfitting definition?",
+      "category": "out_of_book",
+      "expected": null,
+      "gold_parent": null,
+      "http": 200,
+      "status": "requested_detail_unsupported",
+      "provider_status": null,
+      "gemini_called": false,
+      "gemini_ms": 0.0,
+      "total_ms": 871.6874999809079,
+      "response": {
+        "answer": "I don't know. This information is not available in the provided book.",
+        "sources": [],
+        "evidence": []
+      },
+      "citations": [],
+      "quotes": []
+    },
+    {
+      "id": "J02",
+      "question": "What are the exact numerical initial means and covariance matrices for the Gaussian mixture used in the chapter?",
+      "category": "out_of_book",
+      "expected": null,
+      "gold_parent": null,
+      "http": 200,
+      "status": "requested_detail_unsupported",
+      "provider_status": null,
+      "gemini_called": false,
+      "gemini_ms": 0.0,
+      "total_ms": 867.2219000291079,
+      "response": {
+        "answer": "I don't know. This information is not available in the provided book.",
+        "sources": [],
+        "evidence": []
+      },
+      "citations": [],
+      "quotes": []
+    }
+  ],
+  "protected_file_count": 234,
+  "protected_hashes_unchanged": true
+}

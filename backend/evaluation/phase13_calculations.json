@@ -1,0 +1,70 @@
+[
+  {
+    "question": "House-price model: 70 m², 5 years old. Price?",
+    "expected": "$179,500",
+    "expected_pdf_page": 16,
+    "response": {
+      "answer": "Formula: price (thousands of dollars) = 40 + 2.1 × area (m²) − 1.5 × age (years)\nSubstitute: 40 + 2.1 × 70 − 1.5 × 5\nStep 1: Area contribution = 147 thousand dollars.\nStep 2: Age deduction = 7.5 thousand dollars.\nStep 3: 40 + 147 − 7.5 = 179.5 thousand dollars.\nResult: 179.5 thousand dollars ($179,500).",
+      "sources": [
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "formula",
+          "label": ""
+        }
+      ]
+    },
+    "passed": true
+  },
+  {
+    "question": "Use the house-price model to predict the price for 100 m² and 20 years.",
+    "expected": "$220,000",
+    "expected_pdf_page": 16,
+    "response": {
+      "answer": "Formula: price (thousands of dollars) = 40 + 2.1 × area (m²) − 1.5 × age (years)\nSubstitute: 40 + 2.1 × 100 − 1.5 × 20\nStep 1: Area contribution = 210 thousand dollars.\nStep 2: Age deduction = 30 thousand dollars.\nStep 3: 40 + 210 − 30 = 220 thousand dollars.\nResult: 220 thousand dollars ($220,000).",
+      "sources": [
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "formula",
+          "label": ""
+        }
+      ]
+    },
+    "passed": true
+  },
+  {
+    "question": "By how much does the AUC for the orange ROC trace exceed that of the blue trace in the figure?",
+    "expected": "0.09 AUC units",
+    "expected_pdf_page": 27,
+    "response": {
+      "answer": "Formula: AUC (k-NN) − AUC (logistic regression)\nSubstitute: 0.95 − 0.86\nStep 1: Subtract the second AUC from the first: 0.09.\nResult: 0.09 AUC units.",
+      "sources": [
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 27,
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ]
+    },
+    "passed": true
+  },
+  {
+    "question": "Subtract k-NN AUC from logistic regression AUC in the ROC figure.",
+    "expected": "−0.09 AUC units",
+    "expected_pdf_page": 27,
+    "response": {
+      "answer": "Formula: AUC (logistic regression) − AUC (k-NN)\nSubstitute: 0.86 − 0.95\nStep 1: Subtract the second AUC from the first: -0.09.\nResult: -0.09 AUC units.",
+      "sources": [
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 27,
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ]
+    },
+    "passed": true
+  }
+]

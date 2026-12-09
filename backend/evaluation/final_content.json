@@ -1,0 +1,106 @@
+{
+  "version": "transcription-v2",
+  "status": "PASS",
+  "approved_corrections": 5,
+  "glyph_evidence": {
+    "6": [
+      "Area (m²)"
+    ],
+    "16": [
+      "years. A 100 m² house aged 20 years is therefore predicted at 40 + 210 −30 = 220 thousand"
+    ],
+    "19": [
+      "Coefficient of determination. The coefficient of determination, written R², is the fraction of the",
+      "3.1 Using the house-price model above, predict the price of a 70 m² house aged 5 years.",
+      "3.2 A model has R² of 0.99 on training data and 0.41 on validation data. Diagnose the"
+    ]
+  },
+  "complete_records": 162,
+  "searchable_segments": 177,
+  "record_status": {
+    "PASS": 158,
+    "FAIL": 0,
+    "NEEDS MANUAL REVIEW": 4
+  },
+  "text_records_pass": 112,
+  "tables_pass": 15,
+  "table_cells_verified": 321,
+  "numbered_formulas_pass": 4,
+  "prose_relations_pass": 3,
+  "worked_examples_pass": 10,
+  "figure_descriptions_verified": 18,
+  "manual_review": {
+    "3.4.1": "Sweet-spot x coordinate is unlabelled and its annotation overlaps the legend.",
+    "5.5.1": "The dashed line is near epoch 76, but no exact epoch is printed.",
+    "8.2.1": "The exact negative slope of Leaky ReLU is unlabelled.",
+    "9.3.1": "The 90% crossing is approximate and individual bar heights are unlabelled."
+  },
+  "content_blocks_covered": 724,
+  "retained_headers_or_folios": 47,
+  "verified_metadata_and_parent_links": 177,
+  "maximum_model_word_pieces": 255,
+  "changed_record_ids": 3,
+  "changed_segment_ids": 3,
+  "approved_changes": [
+    {
+      "pdf_page": 6,
+      "printed_page_label": "2",
+      "section": "1.2 Data, Features and Targets",
+      "location": "Table 1.2.1, header column 2",
+      "old": "Area (m2)",
+      "new": "Area (m²)",
+      "old_record_id": "record-3779668f151ba8d2fdf5c9c44d3eaa5cd28af18ac7109cc72c8366a1c2e45b58",
+      "new_record_id": "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+      "old_segment_id": "segment-5c96c74d579bfcbbf625474b96b673c3853849a0745f25cf5ac498762960f0af",
+      "new_segment_id": "segment-abc935353207b5a5a29f6a6fff4962e860b5559df148296068b4ad66410e1ab3"
+    },
+    {
+      "pdf_page": 16,
+      "printed_page_label": "12",
+      "section": "3.2 Fitting by Least Squares",
+      "location": "Reading a fitted model, worked-example body",
+      "old": "100 m2",
+      "new": "100 m²",
+      "old_record_id": "record-5fa66cf0cea070c03de22581e8294894ca17466787084fa69e56856fd3e4cfff",
+      "new_record_id": "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+      "old_segment_id": "segment-1498f9a585fc6027bb506ebe2f114c34cc73c2042debe4d7975e7cf17ff782e1",
+      "new_segment_id": "segment-d6b2e41cbc30553201c01d98c55b667d90b7e8eec75c3c0f11554fd0764721f4"
+    },
+    {
+      "pdf_page": 19,
+      "printed_page_label": "15",
+      "section": "3.6 Measuring Regression Quality",
+      "location": "Coefficient of determination",
+      "old": "R2",
+      "new": "R²",
+      "old_record_id": "record-57e08175ede4a64c99299422222780e1e632126012cbafb0f79a3228199b8e59",
+      "new_record_id": "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+      "old_segment_id": "segment-511e19f64d1eec02bb0080f20b2b3be93f2712b709b5171850f43a81d504fb96",
+      "new_segment_id": "segment-67ffa89a85f9539af76b27a2655bb12daab0ef19b16c8df110769e1520aef862"
+    },
+    {
+      "pdf_page": 19,
+      "printed_page_label": "15",
+      "section": "3.6 Measuring Regression Quality",
+      "location": "Exercise 3.2",
+      "old": "R2",
+      "new": "R²",
+      "old_record_id": "record-57e08175ede4a64c99299422222780e1e632126012cbafb0f79a3228199b8e59",
+      "new_record_id": "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+      "old_segment_id": "segment-511e19f64d1eec02bb0080f20b2b3be93f2712b709b5171850f43a81d504fb96",
+      "new_segment_id": "segment-67ffa89a85f9539af76b27a2655bb12daab0ef19b16c8df110769e1520aef862"
+    },
+    {
+      "pdf_page": 19,
+      "printed_page_label": "15",
+      "section": "3.6 Measuring Regression Quality",
+      "location": "Exercise 3.1",
+      "old": "70 m2",
+      "new": "70 m²",
+      "old_record_id": "record-57e08175ede4a64c99299422222780e1e632126012cbafb0f79a3228199b8e59",
+      "new_record_id": "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+      "old_segment_id": "segment-511e19f64d1eec02bb0080f20b2b3be93f2712b709b5171850f43a81d504fb96",
+      "new_segment_id": "segment-67ffa89a85f9539af76b27a2655bb12daab0ef19b16c8df110769e1520aef862"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "unique_records": 177,
+  "dimensions": 384,
+  "exact_original_vector_matches": 177,
+  "exact_document_matches": 177,
+  "bitwise_equal_search_vectors": 142,
+  "cosine_index_max_component_delta": 1.4901161193847656e-08,
+  "cosine_index_component_tolerance": 1e-07,
+  "exact_metadata_matches": 177,
+  "valid_parent_references": 177,
+  "protected_file_count": 234,
+  "protected_hashes_unchanged": true
+}

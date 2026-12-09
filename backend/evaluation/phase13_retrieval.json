@@ -1,0 +1,2393 @@
+{
+  "consistent_query_vector": true,
+  "metrics_42": {
+    "hybrid": {
+      "recall_at_1": 0.785714,
+      "recall_at_3": 0.857143,
+      "recall_at_5": 0.904762,
+      "mean_reciprocal_rank": 0.832317,
+      "answerable_questions": 42,
+      "correct_sources_at_5": 38
+    },
+    "cross_encoder_12": {
+      "recall_at_1": 0.833333,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mean_reciprocal_rank": 0.912698,
+      "answerable_questions": 42,
+      "correct_sources_at_5": 42
+    }
+  },
+  "metrics_phase8_overlap": {
+    "hybrid": {
+      "recall_at_1": 0.866667,
+      "recall_at_3": 0.933333,
+      "recall_at_5": 0.966667,
+      "mean_reciprocal_rank": 0.903194,
+      "answerable_questions": 30,
+      "correct_sources_at_5": 29
+    },
+    "cross_encoder_12": {
+      "recall_at_1": 0.9,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mean_reciprocal_rank": 0.95,
+      "answerable_questions": 30,
+      "correct_sources_at_5": 30
+    }
+  },
+  "median_ms": {
+    "hybrid": {
+      "ms": 31.450349983060732,
+      "embedding_ms": 15.982699987944216
+    },
+    "cross_encoder_12": {
+      "ms": 693.8309000106528,
+      "embedding_ms": 15.21460001822561
+    }
+  },
+  "rows": [
+    {
+      "id": "T01",
+      "category": "text",
+      "gold_parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+      "hybrid": {
+        "rank": 4,
+        "top5": [
+          "record-483bfa0dfff843aa4a1854c8186633c5a7548046f68dd2f9eaf9b4e1f7ca68b5",
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "record-b4aba7daeb62410d0b6356e29c150445a1a512da97cc11d187146349014c6661",
+          "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589"
+        ],
+        "ms": 32.91229996830225,
+        "embedding_ms": 14.87680000718683
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-81145db8e0a090dff15cc3305defab846df8d0441609b729d9039d7760348373",
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9"
+        ],
+        "ms": 766.6614999761805,
+        "embedding_ms": 13.22940003592521,
+        "cross_encoder_ms": 735.9847000334412
+      }
+    },
+    {
+      "id": "T02",
+      "category": "text",
+      "gold_parent": "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "record-56eee786f26c8e21668f552ac54874803703897d2b3b8b15d4ac15eecbb46997",
+          "record-429f010be3f79733a5a758d920c9e669173c6b3a74ed9c27ec11e794a0e37535",
+          "record-6a31a9eaef171593424321eb80042109045f7218eb358859eda324e90701991b",
+          "record-825c35148defcac29f3aeaa6ad62427e2615fb006b88124d06ff6a6f3542bb54"
+        ],
+        "ms": 27.703900006599724,
+        "embedding_ms": 13.55830003740266
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "record-5e496585fbb011ce5ab47aaffe8fe045c09e55a1ae596022e5164d666b0d8610",
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "record-56eee786f26c8e21668f552ac54874803703897d2b3b8b15d4ac15eecbb46997",
+          "record-483bfa0dfff843aa4a1854c8186633c5a7548046f68dd2f9eaf9b4e1f7ca68b5"
+        ],
+        "ms": 665.6555000226945,
+        "embedding_ms": 14.172299997881055,
+        "cross_encoder_ms": 638.2539999904111
+      }
+    },
+    {
+      "id": "T03",
+      "category": "text",
+      "gold_parent": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "record-9d120c3903de3a5bf33a3e0bb175e13d8cdc5ac166e7eaeb7a6bf10fd2a9e877",
+          "record-f85a050d37d5adff3a24096074378b0a82e8ca69eddc4f06dc5d195ddca3c750",
+          "record-da787f31e8b5c80514a614abe3f5d4e33a71f89e227ee8f95851b46c97985aaa",
+          "record-bce795b9cc6bd8d7b3c5d89ab7c33ef982a08c0632d2c139ca8975b99629f91c"
+        ],
+        "ms": 27.864100004080683,
+        "embedding_ms": 12.235999980475754
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "record-9d120c3903de3a5bf33a3e0bb175e13d8cdc5ac166e7eaeb7a6bf10fd2a9e877",
+          "record-3e7def23af27c80ebae00d95dbf05d14268dfe783b955d632864a7ddf82ac1e0",
+          "record-f85a050d37d5adff3a24096074378b0a82e8ca69eddc4f06dc5d195ddca3c750",
+          "record-bce795b9cc6bd8d7b3c5d89ab7c33ef982a08c0632d2c139ca8975b99629f91c"
+        ],
+        "ms": 777.4724999908358,
+        "embedding_ms": 15.371299989055842,
+        "cross_encoder_ms": 745.7409999915399
+      }
+    },
+    {
+      "id": "T04",
+      "category": "text",
+      "gold_parent": "record-8c3217c13b8750e329e1f5b6b05987d7c01da8475a082ba9f2a055f81ee7562a",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-8c3217c13b8750e329e1f5b6b05987d7c01da8475a082ba9f2a055f81ee7562a",
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616",
+          "record-6544253643d65f99cda70fa789a01e03e663dba01a644a67ed92ab6d428f756f",
+          "record-8fb200387c58c04ecd655972fc3b7998a5f2590e492fda4d3925ad49ed1dbd84",
+          "record-7bebcb67360a05600654db51c66052df611c751e593b2d7b82aa46dc673dd93c"
+        ],
+        "ms": 31.761999998707324,
+        "embedding_ms": 16.738300037104636
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-8c3217c13b8750e329e1f5b6b05987d7c01da8475a082ba9f2a055f81ee7562a",
+          "record-7bebcb67360a05600654db51c66052df611c751e593b2d7b82aa46dc673dd93c",
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616",
+          "record-8fb200387c58c04ecd655972fc3b7998a5f2590e492fda4d3925ad49ed1dbd84",
+          "record-0346cf7b5bd026c9d61748d9c15b2404a0cfdd1f246da0b14102b87ac3ca67fd"
+        ],
+        "ms": 691.3831999991089,
+        "embedding_ms": 15.06779994815588,
+        "cross_encoder_ms": 658.0962999723852
+      }
+    },
+    {
+      "id": "T05",
+      "category": "text",
+      "gold_parent": "record-055c8ead60bedb6babb34dc430f6470dc40a84b8dd307262160a3ea8317e9fba",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-055c8ead60bedb6babb34dc430f6470dc40a84b8dd307262160a3ea8317e9fba",
+          "record-5a900ed6aa51e14644e7e2c682e1593169a7c8f6f8edeab1b9a6b3da886ffbeb",
+          "record-0cb2ccaef5145f0c3545f28180a9c3ccfabc9bc589b21b3b4ba0c584b9235d84",
+          "record-0635c226af28d529abab6dcaad9467dca3e24f8d4de7b65e6ef32aa338518c0a",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589"
+        ],
+        "ms": 39.59900001063943,
+        "embedding_ms": 22.916999994777143
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-055c8ead60bedb6babb34dc430f6470dc40a84b8dd307262160a3ea8317e9fba",
+          "record-0cb2ccaef5145f0c3545f28180a9c3ccfabc9bc589b21b3b4ba0c584b9235d84",
+          "record-2a7948078673a65b371905313fbe003635950e0ff5d5713756a5e0f787cb4b6c",
+          "record-825c35148defcac29f3aeaa6ad62427e2615fb006b88124d06ff6a6f3542bb54",
+          "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba"
+        ],
+        "ms": 713.0206999718212,
+        "embedding_ms": 17.707600025460124,
+        "cross_encoder_ms": 673.4278000076301
+      }
+    },
+    {
+      "id": "T06",
+      "category": "text",
+      "gold_parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+      "hybrid": {
+        "rank": 80,
+        "top5": [
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-0cb2ccaef5145f0c3545f28180a9c3ccfabc9bc589b21b3b4ba0c584b9235d84",
+          "record-5e496585fbb011ce5ab47aaffe8fe045c09e55a1ae596022e5164d666b0d8610",
+          "record-055c8ead60bedb6babb34dc430f6470dc40a84b8dd307262160a3ea8317e9fba",
+          "record-4a3d4e7a9dd843859ce6aed6d4a6e9d54596913b2bb82615b2e6a86c100aae6d"
+        ],
+        "ms": 36.79839998949319,
+        "embedding_ms": 16.641700000036508
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-0cb2ccaef5145f0c3545f28180a9c3ccfabc9bc589b21b3b4ba0c584b9235d84",
+          "record-47edd9cfb563db616052f2ac126525a9bebbc04c17ab8e2c028d49c76d45697e",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589"
+        ],
+        "ms": 832.5410000397824,
+        "embedding_ms": 42.45670000091195,
+        "cross_encoder_ms": 754.5875000068918
+      }
+    },
+    {
+      "id": "TB01",
+      "category": "table",
+      "gold_parent": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "record-4d52dac30ef280567b0c7ce7d09fbe84107865fb695b49d5557a913906e8accc",
+          "record-f8869e959edd9484b2431e0192ef244a3aba6ebf7d81fbd6a05a373dff4e0afb",
+          "record-55a919cab1f1059be2568f8beffb6a70887665a4f83260c903a5c5cac0503e70",
+          "record-56eee786f26c8e21668f552ac54874803703897d2b3b8b15d4ac15eecbb46997"
+        ],
+        "ms": 31.340799992904067,
+        "embedding_ms": 14.209100045263767
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "record-56eee786f26c8e21668f552ac54874803703897d2b3b8b15d4ac15eecbb46997",
+          "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0",
+          "record-f8869e959edd9484b2431e0192ef244a3aba6ebf7d81fbd6a05a373dff4e0afb"
+        ],
+        "ms": 681.4065999933518,
+        "embedding_ms": 12.37589999800548,
+        "cross_encoder_ms": 654.2050000280142
+      }
+    },
+    {
+      "id": "TB02",
+      "category": "table",
+      "gold_parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+      "hybrid": {
+        "rank": 3,
+        "top5": [
+          "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "record-6544253643d65f99cda70fa789a01e03e663dba01a644a67ed92ab6d428f756f",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd"
+        ],
+        "ms": 31.356299994513392,
+        "embedding_ms": 15.90790000045672
+      },
+      "cross_encoder_12": {
+        "rank": 2,
+        "top5": [
+          "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "record-ddfd384a153837ecfcc200965ad4c82cdaa97dd443f97495f9efe4967d30ec51"
+        ],
+        "ms": 683.1539999693632,
+        "embedding_ms": 14.093300036620349,
+        "cross_encoder_ms": 654.0091999922879
+      }
+    },
+    {
+      "id": "TB03",
+      "category": "table",
+      "gold_parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+      "hybrid": {
+        "rank": 2,
+        "top5": [
+          "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "record-429f010be3f79733a5a758d920c9e669173c6b3a74ed9c27ec11e794a0e37535"
+        ],
+        "ms": 28.82040000986308,
+        "embedding_ms": 15.276899968739599
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "record-429f010be3f79733a5a758d920c9e669173c6b3a74ed9c27ec11e794a0e37535"
+        ],
+        "ms": 794.3078999524005,
+        "embedding_ms": 14.488999964669347,
+        "cross_encoder_ms": 760.3538000257686
+      }
+    },
+    {
+      "id": "TB04",
+      "category": "table",
+      "gold_parent": "record-1570d5e4b8cec658b9ab8c08657135494c4e8b19b2b03e010ceda3e33a86d5a1",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-1570d5e4b8cec658b9ab8c08657135494c4e8b19b2b03e010ceda3e33a86d5a1",
+          "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "record-9233ae83c00e0a829b71615e81c9e75bf4f5a5cecc2d85893f9275d8d30c21da",
+          "record-b6aec368235f9b91ecdacd0337c3b29a96401e9ccfa150ad5f5e1e81c26d7c4f",
+          "record-a777027819ea57acef6249a57b7fc358311fedfc3d925508fde436d0c34371d1"
+        ],
+        "ms": 44.06570002902299,
+        "embedding_ms": 22.170300013385713
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-1570d5e4b8cec658b9ab8c08657135494c4e8b19b2b03e010ceda3e33a86d5a1",
+          "record-9233ae83c00e0a829b71615e81c9e75bf4f5a5cecc2d85893f9275d8d30c21da",
+          "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "record-b6aec368235f9b91ecdacd0337c3b29a96401e9ccfa150ad5f5e1e81c26d7c4f",
+          "record-df7afb0ba21ce0e5e062a2f19815181323709c67d5e7821d23beab86f7088804"
+        ],
+        "ms": 845.7437999895774,
+        "embedding_ms": 23.606800008565187,
+        "cross_encoder_ms": 796.1716999998316
+      }
+    },
+    {
+      "id": "TB05",
+      "category": "table",
+      "gold_parent": "record-b0437b443efbb9699cf9e209353fd614eed4a3d752b6fcbbd0ac93edfcb5077d",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-b0437b443efbb9699cf9e209353fd614eed4a3d752b6fcbbd0ac93edfcb5077d",
+          "record-cc02cbc7c2b9f6f90793fb3421f9e005a1c7903e058b3efac554c9a53ab5caf6",
+          "record-a7239b9983eab79478ae3809f4e1f985666f7f0a7150ac6c914c85102a81139d",
+          "record-abcf583cae685bd89fa580ffba859a0c7d2044c9313a1dc5052b6ad540f0a025",
+          "record-62b9ee1b694cb7b3353ad4c5d7500d2d24eb53ada4c22bbd68f0e0262075519e"
+        ],
+        "ms": 42.55459998967126,
+        "embedding_ms": 20.896000030916184
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-b0437b443efbb9699cf9e209353fd614eed4a3d752b6fcbbd0ac93edfcb5077d",
+          "record-cc02cbc7c2b9f6f90793fb3421f9e005a1c7903e058b3efac554c9a53ab5caf6",
+          "record-a7239b9983eab79478ae3809f4e1f985666f7f0a7150ac6c914c85102a81139d",
+          "record-bab4838ad4153abc8cadac6080a6be2d41f16525ee12ceb018c17a02e29ff751",
+          "record-7a80a1fdcbd58c4525e743d0f7ed321c8975548cff78346adb448231aaa2418f"
+        ],
+        "ms": 696.2786000221968,
+        "embedding_ms": 21.298799954820424,
+        "cross_encoder_ms": 647.0456999959424
+      }
+    },
+    {
+      "id": "TB06",
+      "category": "table",
+      "gold_parent": "record-cbf094b4202fce7844e34f1ec181a55bf00a1ad1ffaade72d14a982c083828f4",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-cbf094b4202fce7844e34f1ec181a55bf00a1ad1ffaade72d14a982c083828f4",
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "record-f85a050d37d5adff3a24096074378b0a82e8ca69eddc4f06dc5d195ddca3c750",
+          "record-549b8f811205ef49fbc07581d727dad3b72e1d25a6b26d88cce5d47d6db02353",
+          "record-2e87b9de0fa0cb77f9708475f67099847eaba50afd6b0eb42abb349df2682871"
+        ],
+        "ms": 27.34000002965331,
+        "embedding_ms": 14.640900015365332
+      },
+      "cross_encoder_12": {
+        "rank": 2,
+        "top5": [
+          "record-82024f112855f1661d4a88b5556934a214ba4fe928740aff09b38494c4d06707",
+          "record-cbf094b4202fce7844e34f1ec181a55bf00a1ad1ffaade72d14a982c083828f4",
+          "record-46ddf7246c76bb0305a48492480d9e20f9aa1cc6ee44f98d3bbaf84774cdf49a",
+          "record-2e87b9de0fa0cb77f9708475f67099847eaba50afd6b0eb42abb349df2682871",
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2"
+        ],
+        "ms": 554.60510001285,
+        "embedding_ms": 12.510999978985637,
+        "cross_encoder_ms": 526.9759999937378
+      }
+    },
+    {
+      "id": "TB07",
+      "category": "table",
+      "gold_parent": "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616",
+          "record-b0437b443efbb9699cf9e209353fd614eed4a3d752b6fcbbd0ac93edfcb5077d",
+          "record-a7239b9983eab79478ae3809f4e1f985666f7f0a7150ac6c914c85102a81139d"
+        ],
+        "ms": 31.55250003328547,
+        "embedding_ms": 16.248400032054633
+      },
+      "cross_encoder_12": {
+        "rank": 2,
+        "top5": [
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536"
+        ],
+        "ms": 723.8464000402018,
+        "embedding_ms": 15.112499997485429,
+        "cross_encoder_ms": 691.8926000362262
+      }
+    },
+    {
+      "id": "F01",
+      "category": "figure",
+      "gold_parent": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "record-91bb715a6c44c35123c035ee45b4c6abc30f99fb443bf6313a9690503d12f095",
+          "record-e491737ad93b6f13e25229991808d44f51cbe925f60d20fecee61c095a2fc005",
+          "record-466d5a8915adafdcd891f50e1e7074f822cf7c4ebe264cd7945e6b50fadf68d8",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739"
+        ],
+        "ms": 30.695100023876876,
+        "embedding_ms": 14.747400011401623
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "record-e491737ad93b6f13e25229991808d44f51cbe925f60d20fecee61c095a2fc005",
+          "record-91bb715a6c44c35123c035ee45b4c6abc30f99fb443bf6313a9690503d12f095",
+          "record-72f8005565843cb9677a353c4a2adf9e46dbc0c4717641390ec1674897f6f0ca",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739"
+        ],
+        "ms": 654.8246999736875,
+        "embedding_ms": 15.688600018620491,
+        "cross_encoder_ms": 623.857400030829
+      }
+    },
+    {
+      "id": "F02",
+      "category": "figure",
+      "gold_parent": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+          "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "record-5e496585fbb011ce5ab47aaffe8fe045c09e55a1ae596022e5164d666b0d8610",
+          "record-b3cb0f541f6a56a336f3acce2f26e120ef2d9e8405ecef4622ae3ed40a866a9a"
+        ],
+        "ms": 30.31070000724867,
+        "embedding_ms": 14.503600017633289
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+          "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "record-67ab1f22cf8c4a9865cfa44680f3c4be1b9880803f696527fb91fe9c71a63d34",
+          "record-4dcd054da80efeb943b25a96552023a6cf815473f5ff779d11519f9d3d7c893c"
+        ],
+        "ms": 752.6544999564067,
+        "embedding_ms": 18.350599973928183,
+        "cross_encoder_ms": 717.071000020951
+      }
+    },
+    {
+      "id": "F03",
+      "category": "figure",
+      "gold_parent": "record-483bfa0dfff843aa4a1854c8186633c5a7548046f68dd2f9eaf9b4e1f7ca68b5",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-483bfa0dfff843aa4a1854c8186633c5a7548046f68dd2f9eaf9b4e1f7ca68b5",
+          "record-9230beb80a57104d818ec880555ea98f09d7e3db336a3bd1960d1abf0bff70f0",
+          "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+          "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "record-9b90b32a0f847ba94831882f26443f63783cda081b7fe70582d39cc1dc7ac6eb"
+        ],
+        "ms": 29.960400017444044,
+        "embedding_ms": 13.233500008936971
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-483bfa0dfff843aa4a1854c8186633c5a7548046f68dd2f9eaf9b4e1f7ca68b5",
+          "record-1b49d0e9b0df71654e669fd6226a01387cb019e1c7139832244bb211c0c88518",
+          "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+          "record-d91a0771b13b6d38b12986642759c63a43d6e6164c03cd0a6def3bf1bd488a9b",
+          "record-6efe812e90195b962977e947180fa62e8c3c74af1ea47c7aad1f080e86480b1a"
+        ],
+        "ms": 625.5108999903314,
+        "embedding_ms": 14.325500000268221,
+        "cross_encoder_ms": 594.0028000040911
+      }
+    },
+    {
+      "id": "F04",
+      "category": "figure",
+      "gold_parent": "record-9230beb80a57104d818ec880555ea98f09d7e3db336a3bd1960d1abf0bff70f0",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-9230beb80a57104d818ec880555ea98f09d7e3db336a3bd1960d1abf0bff70f0",
+          "record-8fb200387c58c04ecd655972fc3b7998a5f2590e492fda4d3925ad49ed1dbd84",
+          "record-0346cf7b5bd026c9d61748d9c15b2404a0cfdd1f246da0b14102b87ac3ca67fd",
+          "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61",
+          "record-6544253643d65f99cda70fa789a01e03e663dba01a644a67ed92ab6d428f756f"
+        ],
+        "ms": 25.00339999096468,
+        "embedding_ms": 10.448599990922958
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-9230beb80a57104d818ec880555ea98f09d7e3db336a3bd1960d1abf0bff70f0",
+          "record-6544253643d65f99cda70fa789a01e03e663dba01a644a67ed92ab6d428f756f",
+          "record-8fb200387c58c04ecd655972fc3b7998a5f2590e492fda4d3925ad49ed1dbd84",
+          "record-8c3217c13b8750e329e1f5b6b05987d7c01da8475a082ba9f2a055f81ee7562a",
+          "record-7bebcb67360a05600654db51c66052df611c751e593b2d7b82aa46dc673dd93c"
+        ],
+        "ms": 662.5513999606483,
+        "embedding_ms": 13.007400033529848,
+        "cross_encoder_ms": 633.9595000026748
+      }
+    },
+    {
+      "id": "F05",
+      "category": "figure",
+      "gold_parent": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0",
+          "record-47edd9cfb563db616052f2ac126525a9bebbc04c17ab8e2c028d49c76d45697e",
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61"
+        ],
+        "ms": 39.78880000067875,
+        "embedding_ms": 20.02260001609102
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0",
+          "record-c6fe1a303fbf42beb4d998579c8bb425a10fd2b6eae1d2f074c100ebc8cd601b",
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61"
+        ],
+        "ms": 724.4348999811336,
+        "embedding_ms": 20.359700021799654,
+        "cross_encoder_ms": 684.7239999915473
+      }
+    },
+    {
+      "id": "F06",
+      "category": "figure",
+      "gold_parent": "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "record-ddfd384a153837ecfcc200965ad4c82cdaa97dd443f97495f9efe4967d30ec51",
+          "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61"
+        ],
+        "ms": 27.85690000746399,
+        "embedding_ms": 12.174900039099157
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "record-bab4838ad4153abc8cadac6080a6be2d41f16525ee12ceb018c17a02e29ff751",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-f440b50a0d5fa06cee347e63db88fda8fcffdc1c37aa7b2db578ad08c92de928",
+          "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed"
+        ],
+        "ms": 688.3135999669321,
+        "embedding_ms": 14.939900022000074,
+        "cross_encoder_ms": 654.0996999829076
+      }
+    },
+    {
+      "id": "F07",
+      "category": "figure",
+      "gold_parent": "record-72f8005565843cb9677a353c4a2adf9e46dbc0c4717641390ec1674897f6f0ca",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-72f8005565843cb9677a353c4a2adf9e46dbc0c4717641390ec1674897f6f0ca",
+          "record-c6fe1a303fbf42beb4d998579c8bb425a10fd2b6eae1d2f074c100ebc8cd601b",
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61",
+          "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569"
+        ],
+        "ms": 36.58389998599887,
+        "embedding_ms": 18.215799995232373
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-72f8005565843cb9677a353c4a2adf9e46dbc0c4717641390ec1674897f6f0ca",
+          "record-c6fe1a303fbf42beb4d998579c8bb425a10fd2b6eae1d2f074c100ebc8cd601b",
+          "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+          "record-2a7948078673a65b371905313fbe003635950e0ff5d5713756a5e0f787cb4b6c",
+          "record-825c35148defcac29f3aeaa6ad62427e2615fb006b88124d06ff6a6f3542bb54"
+        ],
+        "ms": 827.7209000079893,
+        "embedding_ms": 23.28640001360327,
+        "cross_encoder_ms": 779.5042000361718
+      }
+    },
+    {
+      "id": "M01",
+      "category": "formula",
+      "gold_parent": "record-aa82a388a19103777888e80c1399a12348faaeb2d0b4a8d3fd2a6a741b1e9379",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-aa82a388a19103777888e80c1399a12348faaeb2d0b4a8d3fd2a6a741b1e9379",
+          "record-aac9a46cd2ffaea9fc5d5d8007bd609ec924fad553f89d18b64137c4b5ad8bce",
+          "record-a7239b9983eab79478ae3809f4e1f985666f7f0a7150ac6c914c85102a81139d",
+          "record-c85d35a508f2828e090bf3e9bb7ca44d148709ea1e55b738ba4708241eda6635",
+          "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8"
+        ],
+        "ms": 32.975199981592596,
+        "embedding_ms": 18.562100012786686
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-aa82a388a19103777888e80c1399a12348faaeb2d0b4a8d3fd2a6a741b1e9379",
+          "record-aac9a46cd2ffaea9fc5d5d8007bd609ec924fad553f89d18b64137c4b5ad8bce",
+          "record-bf08e1184663da8fed4079b2accd8048cc3298519d580906ef3b81c257464383",
+          "record-81145db8e0a090dff15cc3305defab846df8d0441609b729d9039d7760348373",
+          "record-aac9a46cd2ffaea9fc5d5d8007bd609ec924fad553f89d18b64137c4b5ad8bce"
+        ],
+        "ms": 639.3890000181273,
+        "embedding_ms": 14.623099996242672,
+        "cross_encoder_ms": 607.4065000284463
+      }
+    },
+    {
+      "id": "M02",
+      "category": "formula",
+      "gold_parent": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "record-5c8ddd0f2d890193ffeb97b7b3fd1bf4c07584289f13fdc7ef39d3ad3eca3915",
+          "record-4ee73c9f699bb881d8616cebc09e3a7c06a6272d7ca2731ce7c1210da23c46e3",
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616"
+        ],
+        "ms": 26.777999999467283,
+        "embedding_ms": 13.956999988295138
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "record-4ee73c9f699bb881d8616cebc09e3a7c06a6272d7ca2731ce7c1210da23c46e3",
+          "record-5c8ddd0f2d890193ffeb97b7b3fd1bf4c07584289f13fdc7ef39d3ad3eca3915",
+          "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0"
+        ],
+        "ms": 615.7755000167526,
+        "embedding_ms": 12.690499948803335,
+        "cross_encoder_ms": 585.605000029318
+      }
+    },
+    {
+      "id": "M03",
+      "category": "formula",
+      "gold_parent": "record-6efe812e90195b962977e947180fa62e8c3c74af1ea47c7aad1f080e86480b1a",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-6efe812e90195b962977e947180fa62e8c3c74af1ea47c7aad1f080e86480b1a",
+          "record-681d5d9d203de0310136e923b9b18114ab75610efe32c86016445272d0e96e2c",
+          "record-ddfd384a153837ecfcc200965ad4c82cdaa97dd443f97495f9efe4967d30ec51",
+          "record-f5cb8de2909623dbc1f37d9033f22d0d8b6bb8503080fcd8e37f9b7c1110c599",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739"
+        ],
+        "ms": 30.480499961413443,
+        "embedding_ms": 16.129199997521937
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-6efe812e90195b962977e947180fa62e8c3c74af1ea47c7aad1f080e86480b1a",
+          "record-ddfd384a153837ecfcc200965ad4c82cdaa97dd443f97495f9efe4967d30ec51",
+          "record-681d5d9d203de0310136e923b9b18114ab75610efe32c86016445272d0e96e2c",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd"
+        ],
+        "ms": 650.3206000197679,
+        "embedding_ms": 12.744400009978563,
+        "cross_encoder_ms": 622.7456999476999
+      }
+    },
+    {
+      "id": "M04",
+      "category": "formula",
+      "gold_parent": "record-218cde96d1b25b30b474c6ba0b9740a1e66f192d7c0a5570a4d60b8753672418",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-218cde96d1b25b30b474c6ba0b9740a1e66f192d7c0a5570a4d60b8753672418",
+          "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61",
+          "record-4dcd054da80efeb943b25a96552023a6cf815473f5ff779d11519f9d3d7c893c",
+          "record-7bebcb67360a05600654db51c66052df611c751e593b2d7b82aa46dc673dd93c",
+          "record-abcf583cae685bd89fa580ffba859a0c7d2044c9313a1dc5052b6ad540f0a025"
+        ],
+        "ms": 42.10910003166646,
+        "embedding_ms": 20.76179999858141
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-218cde96d1b25b30b474c6ba0b9740a1e66f192d7c0a5570a4d60b8753672418",
+          "record-4dcd054da80efeb943b25a96552023a6cf815473f5ff779d11519f9d3d7c893c",
+          "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61",
+          "record-654fb7673ebdcb7f6e9687384c6b2737adc71aa9db9d32af668c5ecae5560329",
+          "record-abcf583cae685bd89fa580ffba859a0c7d2044c9313a1dc5052b6ad540f0a025"
+        ],
+        "ms": 830.060800013598,
+        "embedding_ms": 19.574400037527084,
+        "cross_encoder_ms": 777.2714999737218
+      }
+    },
+    {
+      "id": "M05",
+      "category": "formula",
+      "gold_parent": "record-77144ed832d284862759d03fbc792f3624ddc06ae989a84f41d16de806d89f87",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-77144ed832d284862759d03fbc792f3624ddc06ae989a84f41d16de806d89f87",
+          "record-91bb715a6c44c35123c035ee45b4c6abc30f99fb443bf6313a9690503d12f095",
+          "record-63b88c64d84a5cce52ae5211f6d6f0802d3698a197777a2b3188574ef4231cd4",
+          "record-aac9a46cd2ffaea9fc5d5d8007bd609ec924fad553f89d18b64137c4b5ad8bce",
+          "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c"
+        ],
+        "ms": 35.95399996265769,
+        "embedding_ms": 17.174400039948523
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-77144ed832d284862759d03fbc792f3624ddc06ae989a84f41d16de806d89f87",
+          "record-91bb715a6c44c35123c035ee45b4c6abc30f99fb443bf6313a9690503d12f095",
+          "record-4dcd054da80efeb943b25a96552023a6cf815473f5ff779d11519f9d3d7c893c",
+          "record-aac9a46cd2ffaea9fc5d5d8007bd609ec924fad553f89d18b64137c4b5ad8bce",
+          "record-aa82a388a19103777888e80c1399a12348faaeb2d0b4a8d3fd2a6a741b1e9379"
+        ],
+        "ms": 688.8362999889068,
+        "embedding_ms": 22.01529999729246,
+        "cross_encoder_ms": 646.4060000143945
+      }
+    },
+    {
+      "id": "W01",
+      "category": "worked_example",
+      "gold_parent": "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616",
+          "record-91bb715a6c44c35123c035ee45b4c6abc30f99fb443bf6313a9690503d12f095"
+        ],
+        "ms": 31.11209999769926,
+        "embedding_ms": 14.778300013858825
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "record-0346cf7b5bd026c9d61748d9c15b2404a0cfdd1f246da0b14102b87ac3ca67fd",
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616"
+        ],
+        "ms": 653.013400034979,
+        "embedding_ms": 15.463099989574403,
+        "cross_encoder_ms": 619.4772000308149
+      }
+    },
+    {
+      "id": "W02",
+      "category": "worked_example",
+      "gold_parent": "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "record-b0437b443efbb9699cf9e209353fd614eed4a3d752b6fcbbd0ac93edfcb5077d",
+          "record-cc02cbc7c2b9f6f90793fb3421f9e005a1c7903e058b3efac554c9a53ab5caf6",
+          "record-e4b9bd7bbbef7cbf87f8893e68a1762ba0498294bbdb56a02207a56cfc875ff8"
+        ],
+        "ms": 35.085299983620644,
+        "embedding_ms": 18.98059999803081
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "record-81145db8e0a090dff15cc3305defab846df8d0441609b729d9039d7760348373",
+          "record-cc02cbc7c2b9f6f90793fb3421f9e005a1c7903e058b3efac554c9a53ab5caf6",
+          "record-62b9ee1b694cb7b3353ad4c5d7500d2d24eb53ada4c22bbd68f0e0262075519e",
+          "record-a7239b9983eab79478ae3809f4e1f985666f7f0a7150ac6c914c85102a81139d"
+        ],
+        "ms": 608.5838999715634,
+        "embedding_ms": 15.191100013907999,
+        "cross_encoder_ms": 576.002600020729
+      }
+    },
+    {
+      "id": "W03",
+      "category": "worked_example",
+      "gold_parent": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+          "record-ddbe58e2aab2f852295ba385806c16921fa9cdea42bd1d1845b2a96267bfb4f1",
+          "record-654fb7673ebdcb7f6e9687384c6b2737adc71aa9db9d32af668c5ecae5560329",
+          "record-72f8005565843cb9677a353c4a2adf9e46dbc0c4717641390ec1674897f6f0ca",
+          "record-4dcd054da80efeb943b25a96552023a6cf815473f5ff779d11519f9d3d7c893c"
+        ],
+        "ms": 40.734299982432276,
+        "embedding_ms": 21.570299984887242
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+          "record-4dcd054da80efeb943b25a96552023a6cf815473f5ff779d11519f9d3d7c893c",
+          "record-654fb7673ebdcb7f6e9687384c6b2737adc71aa9db9d32af668c5ecae5560329",
+          "record-72f8005565843cb9677a353c4a2adf9e46dbc0c4717641390ec1674897f6f0ca",
+          "record-63b88c64d84a5cce52ae5211f6d6f0802d3698a197777a2b3188574ef4231cd4"
+        ],
+        "ms": 734.0154999983497,
+        "embedding_ms": 20.129600015934557,
+        "cross_encoder_ms": 693.2946000015363
+      }
+    },
+    {
+      "id": "W04",
+      "category": "worked_example",
+      "gold_parent": "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "record-c85d35a508f2828e090bf3e9bb7ca44d148709ea1e55b738ba4708241eda6635",
+          "record-5e496585fbb011ce5ab47aaffe8fe045c09e55a1ae596022e5164d666b0d8610",
+          "record-62b9ee1b694cb7b3353ad4c5d7500d2d24eb53ada4c22bbd68f0e0262075519e",
+          "record-cc02cbc7c2b9f6f90793fb3421f9e005a1c7903e058b3efac554c9a53ab5caf6"
+        ],
+        "ms": 32.97739999834448,
+        "embedding_ms": 18.616799963638186
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "record-5e496585fbb011ce5ab47aaffe8fe045c09e55a1ae596022e5164d666b0d8610",
+          "record-62b9ee1b694cb7b3353ad4c5d7500d2d24eb53ada4c22bbd68f0e0262075519e",
+          "record-f8aa6ce8829b5b446a476942ebb46bd99a9ca15626059daa0b4b02c858c56487",
+          "record-cc02cbc7c2b9f6f90793fb3421f9e005a1c7903e058b3efac554c9a53ab5caf6"
+        ],
+        "ms": 470.9561000345275,
+        "embedding_ms": 12.487499974668026,
+        "cross_encoder_ms": 442.2739999718033
+      }
+    },
+    {
+      "id": "W05",
+      "category": "worked_example",
+      "gold_parent": "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "record-259998d80bdd357d550700e05d1917e860899289fe6965a8ced172f35897e610",
+          "record-3ba249e509b1e6e061ac1f3e1227c446d5847b72d702afbb39128dd04f43596a",
+          "record-2e87b9de0fa0cb77f9708475f67099847eaba50afd6b0eb42abb349df2682871"
+        ],
+        "ms": 35.85749998455867,
+        "embedding_ms": 18.643399991560727
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "record-259998d80bdd357d550700e05d1917e860899289fe6965a8ced172f35897e610",
+          "record-1285ccb032fd1c4f89a1d17d4a5728a31a5f8eec2e725b43319a8323f99d4a97",
+          "record-3ba249e509b1e6e061ac1f3e1227c446d5847b72d702afbb39128dd04f43596a"
+        ],
+        "ms": 599.7904000105336,
+        "embedding_ms": 21.444599959068,
+        "cross_encoder_ms": 560.5383000220172
+      }
+    },
+    {
+      "id": "O01",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-a05029ab78cba3d6b580bbebd8ba556ce9e53b6dfeb0be2841ffa36e3945b5b5",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "record-6951e8eb8aa19dcbe71302986696b375bde2e20afb6ce2208a3571ac72f57bde",
+          "record-0346cf7b5bd026c9d61748d9c15b2404a0cfdd1f246da0b14102b87ac3ca67fd"
+        ],
+        "ms": 30.35210003145039,
+        "embedding_ms": 12.782399950083345
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-0346cf7b5bd026c9d61748d9c15b2404a0cfdd1f246da0b14102b87ac3ca67fd",
+          "record-947726661996dc82efdaad8af55a55e9b21cb6a6f6407436fb6fbbab8ff7a839",
+          "record-82024f112855f1661d4a88b5556934a214ba4fe928740aff09b38494c4d06707",
+          "record-5a900ed6aa51e14644e7e2c682e1593169a7c8f6f8edeab1b9a6b3da886ffbeb",
+          "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e"
+        ],
+        "ms": 533.574300003238,
+        "embedding_ms": 12.70469999872148,
+        "cross_encoder_ms": 502.7330999728292
+      }
+    },
+    {
+      "id": "O02",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-f6743140357196086ba1c8a8ed3d3bf68fb1888d8562a6fe7cee985c604dbc91",
+          "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "record-66096228bab1cc3c84ef9baa72fd0dba299f7032141008b4438b67494959a831",
+          "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "record-0346cf7b5bd026c9d61748d9c15b2404a0cfdd1f246da0b14102b87ac3ca67fd"
+        ],
+        "ms": 35.11729999445379,
+        "embedding_ms": 16.678699990734458
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "record-f440b50a0d5fa06cee347e63db88fda8fcffdc1c37aa7b2db578ad08c92de928",
+          "record-0346cf7b5bd026c9d61748d9c15b2404a0cfdd1f246da0b14102b87ac3ca67fd",
+          "record-5c8ddd0f2d890193ffeb97b7b3fd1bf4c07584289f13fdc7ef39d3ad3eca3915",
+          "record-77144ed832d284862759d03fbc792f3624ddc06ae989a84f41d16de806d89f87"
+        ],
+        "ms": 795.034599956125,
+        "embedding_ms": 17.531100020278245,
+        "cross_encoder_ms": 755.2795999799855
+      }
+    },
+    {
+      "id": "O03",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "record-4d52dac30ef280567b0c7ce7d09fbe84107865fb695b49d5557a913906e8accc",
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-3ba249e509b1e6e061ac1f3e1227c446d5847b72d702afbb39128dd04f43596a"
+        ],
+        "ms": 31.064400041941553,
+        "embedding_ms": 14.807500003371388
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-055c8ead60bedb6babb34dc430f6470dc40a84b8dd307262160a3ea8317e9fba",
+          "record-317ff34900f8f6ae4b846657cac39debd06fcd9763a1e9b606f5289dbfdc22b4",
+          "record-d47d9e23127a1d57272e194835ca4f97de745b41303d15ce03cd00edb53cf707",
+          "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64"
+        ],
+        "ms": 590.0007000309415,
+        "embedding_ms": 15.238100022543222,
+        "cross_encoder_ms": 555.3427999839187
+      }
+    },
+    {
+      "id": "O04",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "record-d2cfafa0d47c22873445f422ef747a14ad2fde1f5beeb9b608381bfd5abe35eb",
+          "record-6951e8eb8aa19dcbe71302986696b375bde2e20afb6ce2208a3571ac72f57bde",
+          "record-bd064fa4d28f153f23fc838982e2f4c937dd6186002cf3b73d318075b818f97c",
+          "record-d91a0771b13b6d38b12986642759c63a43d6e6164c03cd0a6def3bf1bd488a9b"
+        ],
+        "ms": 31.17869998095557,
+        "embedding_ms": 15.629099973011762
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "record-6951e8eb8aa19dcbe71302986696b375bde2e20afb6ce2208a3571ac72f57bde",
+          "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42",
+          "record-45f1d592faa684ad737cb10880edd9a0c9c2f76db078124b0beaefde6011e394"
+        ],
+        "ms": 419.38189999200404,
+        "embedding_ms": 14.152000017929822,
+        "cross_encoder_ms": 389.08860000083223
+      }
+    },
+    {
+      "id": "O05",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-e491737ad93b6f13e25229991808d44f51cbe925f60d20fecee61c095a2fc005",
+          "record-2fb346ed4e1e887c54a0e3e62c5c93a983f3947f7c9ba5650632d4b73075ae55",
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "record-67ab1f22cf8c4a9865cfa44680f3c4be1b9880803f696527fb91fe9c71a63d34",
+          "record-cbf094b4202fce7844e34f1ec181a55bf00a1ad1ffaade72d14a982c083828f4"
+        ],
+        "ms": 30.216899991501123,
+        "embedding_ms": 14.90650000050664
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-e491737ad93b6f13e25229991808d44f51cbe925f60d20fecee61c095a2fc005",
+          "record-67ab1f22cf8c4a9865cfa44680f3c4be1b9880803f696527fb91fe9c71a63d34",
+          "record-bce795b9cc6bd8d7b3c5d89ab7c33ef982a08c0632d2c139ca8975b99629f91c",
+          "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "record-f85a050d37d5adff3a24096074378b0a82e8ca69eddc4f06dc5d195ddca3c750"
+        ],
+        "ms": 742.7381000015885,
+        "embedding_ms": 14.13309999043122,
+        "cross_encoder_ms": 712.9853999940678
+      }
+    },
+    {
+      "id": "O06",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "record-0635c226af28d529abab6dcaad9467dca3e24f8d4de7b65e6ef32aa338518c0a",
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616"
+        ],
+        "ms": 36.52159997727722,
+        "embedding_ms": 18.021800031419843
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "record-f5cb8de2909623dbc1f37d9033f22d0d8b6bb8503080fcd8e37f9b7c1110c599",
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616"
+        ],
+        "ms": 818.9124999917112,
+        "embedding_ms": 16.435899946372956,
+        "cross_encoder_ms": 779.4586999807507
+      }
+    },
+    {
+      "id": "O07",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "record-e4b9bd7bbbef7cbf87f8893e68a1762ba0498294bbdb56a02207a56cfc875ff8",
+          "record-d2cfafa0d47c22873445f422ef747a14ad2fde1f5beeb9b608381bfd5abe35eb",
+          "record-f440b50a0d5fa06cee347e63db88fda8fcffdc1c37aa7b2db578ad08c92de928",
+          "record-b48a8492eb651d071d63f8caff840080d546b64b281529d313e5bfd78f752820"
+        ],
+        "ms": 42.23660001298413,
+        "embedding_ms": 23.59170001000166
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "record-f440b50a0d5fa06cee347e63db88fda8fcffdc1c37aa7b2db578ad08c92de928",
+          "record-81145db8e0a090dff15cc3305defab846df8d0441609b729d9039d7760348373",
+          "record-e4b9bd7bbbef7cbf87f8893e68a1762ba0498294bbdb56a02207a56cfc875ff8",
+          "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5"
+        ],
+        "ms": 769.0677999635227,
+        "embedding_ms": 19.025899993721396,
+        "cross_encoder_ms": 727.3473999812268
+      }
+    },
+    {
+      "id": "O08",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "record-c6fe1a303fbf42beb4d998579c8bb425a10fd2b6eae1d2f074c100ebc8cd601b",
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3"
+        ],
+        "ms": 51.994599984027445,
+        "embedding_ms": 28.440100024454296
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "record-bab4838ad4153abc8cadac6080a6be2d41f16525ee12ceb018c17a02e29ff751",
+          "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42"
+        ],
+        "ms": 753.0095999827608,
+        "embedding_ms": 23.555500025395304,
+        "cross_encoder_ms": 706.795800011605
+      }
+    },
+    {
+      "id": "P01",
+      "category": "text",
+      "gold_parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+      "hybrid": {
+        "rank": 42,
+        "top5": [
+          "record-9d2a5725501cf56496134e42af67fc9e0d2a27a3505ca6d36a3713a808ce921b",
+          "record-49cdb34355c29d9b8c97092b5ff1edba98617b6aebe50738a2338f4d5fee934d",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-0cb2ccaef5145f0c3545f28180a9c3ccfabc9bc589b21b3b4ba0c584b9235d84"
+        ],
+        "ms": 32.41480002179742,
+        "embedding_ms": 17.861100030131638
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "record-9d2a5725501cf56496134e42af67fc9e0d2a27a3505ca6d36a3713a808ce921b",
+          "record-0cb2ccaef5145f0c3545f28180a9c3ccfabc9bc589b21b3b4ba0c584b9235d84",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589"
+        ],
+        "ms": 759.9155000061728,
+        "embedding_ms": 38.968299981206656,
+        "cross_encoder_ms": 691.1021000123583
+      }
+    },
+    {
+      "id": "P02",
+      "category": "text",
+      "gold_parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+      "hybrid": {
+        "rank": 8,
+        "top5": [
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-d8db500325f24be62ff74729797c0622030d301da0ff40c6a731da99bea6b927",
+          "record-f8aa6ce8829b5b446a476942ebb46bd99a9ca15626059daa0b4b02c858c56487",
+          "record-8c3217c13b8750e329e1f5b6b05987d7c01da8475a082ba9f2a055f81ee7562a"
+        ],
+        "ms": 28.610099980141968,
+        "embedding_ms": 16.33010001387447
+      },
+      "cross_encoder_12": {
+        "rank": 2,
+        "top5": [
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-d8db500325f24be62ff74729797c0622030d301da0ff40c6a731da99bea6b927",
+          "record-df7afb0ba21ce0e5e062a2f19815181323709c67d5e7821d23beab86f7088804"
+        ],
+        "ms": 871.5968999895267,
+        "embedding_ms": 28.536700003314763,
+        "cross_encoder_ms": 814.9220999912359
+      }
+    },
+    {
+      "id": "P03",
+      "category": "text",
+      "gold_parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+      "hybrid": {
+        "rank": 79,
+        "top5": [
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-d8db500325f24be62ff74729797c0622030d301da0ff40c6a731da99bea6b927",
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "record-3d5d7bb16790c0672f73468e24a106921ead4e7976b11c3dd6ac9f49fb862dfd"
+        ],
+        "ms": 34.54389999387786,
+        "embedding_ms": 18.430399999488145
+      },
+      "cross_encoder_12": {
+        "rank": 3,
+        "top5": [
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-d8db500325f24be62ff74729797c0622030d301da0ff40c6a731da99bea6b927",
+          "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-47edd9cfb563db616052f2ac126525a9bebbc04c17ab8e2c028d49c76d45697e"
+        ],
+        "ms": 766.9393000542186,
+        "embedding_ms": 34.50620005605742,
+        "cross_encoder_ms": 700.1539000193588
+      }
+    },
+    {
+      "id": "P04",
+      "category": "text",
+      "gold_parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+      "hybrid": {
+        "rank": 5,
+        "top5": [
+          "record-f5cb8de2909623dbc1f37d9033f22d0d8b6bb8503080fcd8e37f9b7c1110c599",
+          "record-6951e8eb8aa19dcbe71302986696b375bde2e20afb6ce2208a3571ac72f57bde",
+          "record-429f010be3f79733a5a758d920c9e669173c6b3a74ed9c27ec11e794a0e37535",
+          "record-b3cb0f541f6a56a336f3acce2f26e120ef2d9e8405ecef4622ae3ed40a866a9a",
+          "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2"
+        ],
+        "ms": 34.7745000035502,
+        "embedding_ms": 16.136999998707324
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "record-2d32af9f0ec4338d4a3d09144222666324d8c2940e3605270db47b1ec81899c7",
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9"
+        ],
+        "ms": 733.5843000328168,
+        "embedding_ms": 18.159199971705675,
+        "cross_encoder_ms": 699.0147000178695
+      }
+    },
+    {
+      "id": "P05",
+      "category": "text",
+      "gold_parent": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "record-cbf37ac68e57883155f4cce2f3225f06a8cbb5ed42e40d2c9931be68b4f9e0f0",
+          "record-3e7def23af27c80ebae00d95dbf05d14268dfe783b955d632864a7ddf82ac1e0",
+          "record-9d120c3903de3a5bf33a3e0bb175e13d8cdc5ac166e7eaeb7a6bf10fd2a9e877",
+          "record-8c3217c13b8750e329e1f5b6b05987d7c01da8475a082ba9f2a055f81ee7562a"
+        ],
+        "ms": 29.179700009990484,
+        "embedding_ms": 15.922599995974451
+      },
+      "cross_encoder_12": {
+        "rank": 2,
+        "top5": [
+          "record-3e7def23af27c80ebae00d95dbf05d14268dfe783b955d632864a7ddf82ac1e0",
+          "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "record-9d120c3903de3a5bf33a3e0bb175e13d8cdc5ac166e7eaeb7a6bf10fd2a9e877",
+          "record-cbf37ac68e57883155f4cce2f3225f06a8cbb5ed42e40d2c9931be68b4f9e0f0",
+          "record-56eee786f26c8e21668f552ac54874803703897d2b3b8b15d4ac15eecbb46997"
+        ],
+        "ms": 749.5782999903895,
+        "embedding_ms": 12.744000006932765,
+        "cross_encoder_ms": 721.7285000369884
+      }
+    },
+    {
+      "id": "P06",
+      "category": "table",
+      "gold_parent": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "record-f8869e959edd9484b2431e0192ef244a3aba6ebf7d81fbd6a05a373dff4e0afb",
+          "record-aca9ed536c899dff1085d39ae7d3646bddd4f1dbf3b240fe7dd7aaa95ce80dc5",
+          "record-4d52dac30ef280567b0c7ce7d09fbe84107865fb695b49d5557a913906e8accc",
+          "record-56eee786f26c8e21668f552ac54874803703897d2b3b8b15d4ac15eecbb46997"
+        ],
+        "ms": 31.330999976489693,
+        "embedding_ms": 16.41500002006069
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "record-f8869e959edd9484b2431e0192ef244a3aba6ebf7d81fbd6a05a373dff4e0afb",
+          "record-aca9ed536c899dff1085d39ae7d3646bddd4f1dbf3b240fe7dd7aaa95ce80dc5",
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "record-56eee786f26c8e21668f552ac54874803703897d2b3b8b15d4ac15eecbb46997"
+        ],
+        "ms": 580.1273999968544,
+        "embedding_ms": 15.562299988232553,
+        "cross_encoder_ms": 551.0534000350162
+      }
+    },
+    {
+      "id": "P07",
+      "category": "table",
+      "gold_parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "record-b0437b443efbb9699cf9e209353fd614eed4a3d752b6fcbbd0ac93edfcb5077d",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "record-91bb715a6c44c35123c035ee45b4c6abc30f99fb443bf6313a9690503d12f095"
+        ],
+        "ms": 36.78399999625981,
+        "embedding_ms": 18.676000006962568
+      },
+      "cross_encoder_12": {
+        "rank": 2,
+        "top5": [
+          "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+          "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "record-429f010be3f79733a5a758d920c9e669173c6b3a74ed9c27ec11e794a0e37535"
+        ],
+        "ms": 717.8722999524325,
+        "embedding_ms": 16.544199956115335,
+        "cross_encoder_ms": 684.4330999883823
+      }
+    },
+    {
+      "id": "P08",
+      "category": "table",
+      "gold_parent": "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-b0437b443efbb9699cf9e209353fd614eed4a3d752b6fcbbd0ac93edfcb5077d",
+          "record-a7239b9983eab79478ae3809f4e1f985666f7f0a7150ac6c914c85102a81139d",
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616"
+        ],
+        "ms": 37.25749999284744,
+        "embedding_ms": 18.848399980925024
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-0346cf7b5bd026c9d61748d9c15b2404a0cfdd1f246da0b14102b87ac3ca67fd",
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd"
+        ],
+        "ms": 741.2234999937937,
+        "embedding_ms": 16.477799974381924,
+        "cross_encoder_ms": 707.8585000126623
+      }
+    },
+    {
+      "id": "P09",
+      "category": "figure",
+      "gold_parent": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569"
+        ],
+        "ms": 35.61620000982657,
+        "embedding_ms": 20.613000029698014
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+          "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "record-c6fe1a303fbf42beb4d998579c8bb425a10fd2b6eae1d2f074c100ebc8cd601b",
+          "record-66096228bab1cc3c84ef9baa72fd0dba299f7032141008b4438b67494959a831"
+        ],
+        "ms": 745.0241000042297,
+        "embedding_ms": 18.837600015103817,
+        "cross_encoder_ms": 708.3323000115342
+      }
+    },
+    {
+      "id": "P10",
+      "category": "figure",
+      "gold_parent": "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+      "hybrid": {
+        "rank": 2,
+        "top5": [
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "record-6efe812e90195b962977e947180fa62e8c3c74af1ea47c7aad1f080e86480b1a",
+          "record-4dcd054da80efeb943b25a96552023a6cf815473f5ff779d11519f9d3d7c893c",
+          "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61"
+        ],
+        "ms": 33.9434000197798,
+        "embedding_ms": 17.471299972385168
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "record-ddfd384a153837ecfcc200965ad4c82cdaa97dd443f97495f9efe4967d30ec51",
+          "record-4dcd054da80efeb943b25a96552023a6cf815473f5ff779d11519f9d3d7c893c",
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30"
+        ],
+        "ms": 678.1206000014208,
+        "embedding_ms": 14.714299992192537,
+        "cross_encoder_ms": 648.1346000218764
+      }
+    },
+    {
+      "id": "P11",
+      "category": "formula",
+      "gold_parent": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "record-5c8ddd0f2d890193ffeb97b7b3fd1bf4c07584289f13fdc7ef39d3ad3eca3915",
+          "record-6efe812e90195b962977e947180fa62e8c3c74af1ea47c7aad1f080e86480b1a",
+          "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0"
+        ],
+        "ms": 30.987000034656376,
+        "embedding_ms": 15.352499962318689
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "record-5c8ddd0f2d890193ffeb97b7b3fd1bf4c07584289f13fdc7ef39d3ad3eca3915",
+          "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0",
+          "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "record-4ee73c9f699bb881d8616cebc09e3a7c06a6272d7ca2731ce7c1210da23c46e3"
+        ],
+        "ms": 528.7512000068091,
+        "embedding_ms": 14.34930000687018,
+        "cross_encoder_ms": 496.86359998304397
+      }
+    },
+    {
+      "id": "P12",
+      "category": "worked_example",
+      "gold_parent": "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+      "hybrid": {
+        "rank": 1,
+        "top5": [
+          "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "record-e4b9bd7bbbef7cbf87f8893e68a1762ba0498294bbdb56a02207a56cfc875ff8",
+          "record-a7239b9983eab79478ae3809f4e1f985666f7f0a7150ac6c914c85102a81139d",
+          "record-b0437b443efbb9699cf9e209353fd614eed4a3d752b6fcbbd0ac93edfcb5077d",
+          "record-c85d35a508f2828e090bf3e9bb7ca44d148709ea1e55b738ba4708241eda6635"
+        ],
+        "ms": 30.219100008253008,
+        "embedding_ms": 13.800700020510703
+      },
+      "cross_encoder_12": {
+        "rank": 1,
+        "top5": [
+          "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "record-81145db8e0a090dff15cc3305defab846df8d0441609b729d9039d7760348373",
+          "record-a7239b9983eab79478ae3809f4e1f985666f7f0a7150ac6c914c85102a81139d",
+          "record-62b9ee1b694cb7b3353ad4c5d7500d2d24eb53ada4c22bbd68f0e0262075519e",
+          "record-cc02cbc7c2b9f6f90793fb3421f9e005a1c7903e058b3efac554c9a53ab5caf6"
+        ],
+        "ms": 546.961400017608,
+        "embedding_ms": 13.910899986512959,
+        "cross_encoder_ms": 517.1100000152364
+      }
+    },
+    {
+      "id": "N01",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-e491737ad93b6f13e25229991808d44f51cbe925f60d20fecee61c095a2fc005",
+          "record-91bb715a6c44c35123c035ee45b4c6abc30f99fb443bf6313a9690503d12f095",
+          "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2"
+        ],
+        "ms": 26.020799996331334,
+        "embedding_ms": 13.489399978425354
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-e491737ad93b6f13e25229991808d44f51cbe925f60d20fecee61c095a2fc005",
+          "record-67ab1f22cf8c4a9865cfa44680f3c4be1b9880803f696527fb91fe9c71a63d34",
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739"
+        ],
+        "ms": 788.2627000217326,
+        "embedding_ms": 12.29430001694709,
+        "cross_encoder_ms": 762.4477000208572
+      }
+    },
+    {
+      "id": "N02",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "record-c6fe1a303fbf42beb4d998579c8bb425a10fd2b6eae1d2f074c100ebc8cd601b",
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3"
+        ],
+        "ms": 42.76320000644773,
+        "embedding_ms": 24.402700015343726
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "record-bab4838ad4153abc8cadac6080a6be2d41f16525ee12ceb018c17a02e29ff751",
+          "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "record-f440b50a0d5fa06cee347e63db88fda8fcffdc1c37aa7b2db578ad08c92de928",
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42"
+        ],
+        "ms": 650.8934000157751,
+        "embedding_ms": 14.656499959528446,
+        "cross_encoder_ms": 621.6031999792904
+      }
+    },
+    {
+      "id": "N03",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "record-e491737ad93b6f13e25229991808d44f51cbe925f60d20fecee61c095a2fc005",
+          "record-f440b50a0d5fa06cee347e63db88fda8fcffdc1c37aa7b2db578ad08c92de928",
+          "record-e4b9bd7bbbef7cbf87f8893e68a1762ba0498294bbdb56a02207a56cfc875ff8",
+          "record-d2cfafa0d47c22873445f422ef747a14ad2fde1f5beeb9b608381bfd5abe35eb"
+        ],
+        "ms": 29.451899987179786,
+        "embedding_ms": 15.376499970443547
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-81145db8e0a090dff15cc3305defab846df8d0441609b729d9039d7760348373",
+          "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "record-f440b50a0d5fa06cee347e63db88fda8fcffdc1c37aa7b2db578ad08c92de928",
+          "record-b48a8492eb651d071d63f8caff840080d546b64b281529d313e5bfd78f752820"
+        ],
+        "ms": 827.4061999982223,
+        "embedding_ms": 14.548400009516627,
+        "cross_encoder_ms": 796.0944999940693
+      }
+    },
+    {
+      "id": "N04",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616",
+          "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "record-b3cb0f541f6a56a336f3acce2f26e120ef2d9e8405ecef4622ae3ed40a866a9a",
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30"
+        ],
+        "ms": 32.632899994496256,
+        "embedding_ms": 15.651399968191981
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-acb858dd1b85aa8b5556b7f051fea6a1de0851345880ef9896a73e8766bb65fd",
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "record-f5cb8de2909623dbc1f37d9033f22d0d8b6bb8503080fcd8e37f9b7c1110c599"
+        ],
+        "ms": 603.2962000463158,
+        "embedding_ms": 15.49749996047467,
+        "cross_encoder_ms": 572.2687999950722
+      }
+    },
+    {
+      "id": "N05",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-9b90b32a0f847ba94831882f26443f63783cda081b7fe70582d39cc1dc7ac6eb",
+          "record-9233ae83c00e0a829b71615e81c9e75bf4f5a5cecc2d85893f9275d8d30c21da",
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "record-483bfa0dfff843aa4a1854c8186633c5a7548046f68dd2f9eaf9b4e1f7ca68b5"
+        ],
+        "ms": 30.366299964953214,
+        "embedding_ms": 15.175300010014325
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-9b90b32a0f847ba94831882f26443f63783cda081b7fe70582d39cc1dc7ac6eb",
+          "record-47edd9cfb563db616052f2ac126525a9bebbc04c17ab8e2c028d49c76d45697e",
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-e4b9bd7bbbef7cbf87f8893e68a1762ba0498294bbdb56a02207a56cfc875ff8",
+          "record-66096228bab1cc3c84ef9baa72fd0dba299f7032141008b4438b67494959a831"
+        ],
+        "ms": 679.8162999912165,
+        "embedding_ms": 14.849700033664703,
+        "cross_encoder_ms": 648.4302000026219
+      }
+    },
+    {
+      "id": "N06",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "record-4f5d6c09c8f236e7405f4048930499111de18efe7d281f23ed97c47ca154e0a0",
+          "record-9233ae83c00e0a829b71615e81c9e75bf4f5a5cecc2d85893f9275d8d30c21da",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42"
+        ],
+        "ms": 32.904300023801625,
+        "embedding_ms": 15.406000020448118
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-9233ae83c00e0a829b71615e81c9e75bf4f5a5cecc2d85893f9275d8d30c21da",
+          "record-4f5d6c09c8f236e7405f4048930499111de18efe7d281f23ed97c47ca154e0a0",
+          "record-b3cb0f541f6a56a336f3acce2f26e120ef2d9e8405ecef4622ae3ed40a866a9a"
+        ],
+        "ms": 623.844999994617,
+        "embedding_ms": 17.380500037688762,
+        "cross_encoder_ms": 591.3980000186712
+      }
+    },
+    {
+      "id": "N07",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-483bfa0dfff843aa4a1854c8186633c5a7548046f68dd2f9eaf9b4e1f7ca68b5",
+          "record-9230beb80a57104d818ec880555ea98f09d7e3db336a3bd1960d1abf0bff70f0",
+          "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "record-9684d7562df57bfe14b39802fba845eb9d33241d04f521aa60a6d92ee23abb85"
+        ],
+        "ms": 36.841000022832304,
+        "embedding_ms": 19.152400025632232
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+          "record-483bfa0dfff843aa4a1854c8186633c5a7548046f68dd2f9eaf9b4e1f7ca68b5",
+          "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "record-aca9ed536c899dff1085d39ae7d3646bddd4f1dbf3b240fe7dd7aaa95ce80dc5",
+          "record-9684d7562df57bfe14b39802fba845eb9d33241d04f521aa60a6d92ee23abb85"
+        ],
+        "ms": 665.2849999954924,
+        "embedding_ms": 17.203399969730526,
+        "cross_encoder_ms": 633.1570000038482
+      }
+    },
+    {
+      "id": "N08",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-2fb346ed4e1e887c54a0e3e62c5c93a983f3947f7c9ba5650632d4b73075ae55",
+          "record-e491737ad93b6f13e25229991808d44f51cbe925f60d20fecee61c095a2fc005",
+          "record-4f5d6c09c8f236e7405f4048930499111de18efe7d281f23ed97c47ca154e0a0",
+          "record-6a31a9eaef171593424321eb80042109045f7218eb358859eda324e90701991b",
+          "record-1285ccb032fd1c4f89a1d17d4a5728a31a5f8eec2e725b43319a8323f99d4a97"
+        ],
+        "ms": 33.98659999947995,
+        "embedding_ms": 17.428699997253716
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-2fb346ed4e1e887c54a0e3e62c5c93a983f3947f7c9ba5650632d4b73075ae55",
+          "record-e491737ad93b6f13e25229991808d44f51cbe925f60d20fecee61c095a2fc005",
+          "record-4f5d6c09c8f236e7405f4048930499111de18efe7d281f23ed97c47ca154e0a0",
+          "record-6a31a9eaef171593424321eb80042109045f7218eb358859eda324e90701991b",
+          "record-1285ccb032fd1c4f89a1d17d4a5728a31a5f8eec2e725b43319a8323f99d4a97"
+        ],
+        "ms": 647.3067000042647,
+        "embedding_ms": 17.75130000896752,
+        "cross_encoder_ms": 612.945300003048
+      }
+    },
+    {
+      "id": "N09",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-6951e8eb8aa19dcbe71302986696b375bde2e20afb6ce2208a3571ac72f57bde",
+          "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42",
+          "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "record-a7239b9983eab79478ae3809f4e1f985666f7f0a7150ac6c914c85102a81139d",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64"
+        ],
+        "ms": 34.65440002037212,
+        "embedding_ms": 17.85780000500381
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42",
+          "record-6951e8eb8aa19dcbe71302986696b375bde2e20afb6ce2208a3571ac72f57bde",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "record-1285ccb032fd1c4f89a1d17d4a5728a31a5f8eec2e725b43319a8323f99d4a97",
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30"
+        ],
+        "ms": 711.646199983079,
+        "embedding_ms": 18.521999998483807,
+        "cross_encoder_ms": 676.7556999693625
+      }
+    },
+    {
+      "id": "N10",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-0346cf7b5bd026c9d61748d9c15b2404a0cfdd1f246da0b14102b87ac3ca67fd",
+          "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "record-46ddf7246c76bb0305a48492480d9e20f9aa1cc6ee44f98d3bbaf84774cdf49a",
+          "record-9684d7562df57bfe14b39802fba845eb9d33241d04f521aa60a6d92ee23abb85",
+          "record-2178cf37ad316697ebb899f7b3b35d3a4d6362e99e2b290cbceb3ebc2f621de5"
+        ],
+        "ms": 31.026899989228696,
+        "embedding_ms": 14.367000025231391
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-0346cf7b5bd026c9d61748d9c15b2404a0cfdd1f246da0b14102b87ac3ca67fd",
+          "record-259998d80bdd357d550700e05d1917e860899289fe6965a8ced172f35897e610",
+          "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "record-46ddf7246c76bb0305a48492480d9e20f9aa1cc6ee44f98d3bbaf84774cdf49a",
+          "record-6a31a9eaef171593424321eb80042109045f7218eb358859eda324e90701991b"
+        ],
+        "ms": 554.2921999585815,
+        "embedding_ms": 12.812100001610816,
+        "cross_encoder_ms": 524.4201000314206
+      }
+    },
+    {
+      "id": "N11",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "record-91bb715a6c44c35123c035ee45b4c6abc30f99fb443bf6313a9690503d12f095",
+          "record-f440b50a0d5fa06cee347e63db88fda8fcffdc1c37aa7b2db578ad08c92de928",
+          "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "record-4dcd054da80efeb943b25a96552023a6cf815473f5ff779d11519f9d3d7c893c"
+        ],
+        "ms": 32.9941000090912,
+        "embedding_ms": 15.47089999075979
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-f440b50a0d5fa06cee347e63db88fda8fcffdc1c37aa7b2db578ad08c92de928",
+          "record-4dcd054da80efeb943b25a96552023a6cf815473f5ff779d11519f9d3d7c893c",
+          "record-c5764760bb1bac2eecdb222de8d8f174d817501dd803b091ffdc7df2a86d5d51",
+          "record-075c982f9ca5d3378e0776ece8cd32c259bb74d2bcb67a92a454124b09d71eea",
+          "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739"
+        ],
+        "ms": 739.6261999965645,
+        "embedding_ms": 13.145500037353486,
+        "cross_encoder_ms": 708.7793999817222
+      }
+    },
+    {
+      "id": "N12",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61",
+          "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "record-7bebcb67360a05600654db51c66052df611c751e593b2d7b82aa46dc673dd93c",
+          "record-6efe812e90195b962977e947180fa62e8c3c74af1ea47c7aad1f080e86480b1a"
+        ],
+        "ms": 30.90030001476407,
+        "embedding_ms": 15.055600029882044
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61",
+          "record-abcf583cae685bd89fa580ffba859a0c7d2044c9313a1dc5052b6ad540f0a025",
+          "record-7bebcb67360a05600654db51c66052df611c751e593b2d7b82aa46dc673dd93c",
+          "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+          "record-c6fe1a303fbf42beb4d998579c8bb425a10fd2b6eae1d2f074c100ebc8cd601b"
+        ],
+        "ms": 696.836200018879,
+        "embedding_ms": 14.619300025515258,
+        "cross_encoder_ms": 665.0058000232093
+      }
+    },
+    {
+      "id": "H01",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-e4b9bd7bbbef7cbf87f8893e68a1762ba0498294bbdb56a02207a56cfc875ff8",
+          "record-6951e8eb8aa19dcbe71302986696b375bde2e20afb6ce2208a3571ac72f57bde",
+          "record-d91a0771b13b6d38b12986642759c63a43d6e6164c03cd0a6def3bf1bd488a9b",
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "record-47edd9cfb563db616052f2ac126525a9bebbc04c17ab8e2c028d49c76d45697e"
+        ],
+        "ms": 29.772199981380254,
+        "embedding_ms": 16.04279997991398
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-47edd9cfb563db616052f2ac126525a9bebbc04c17ab8e2c028d49c76d45697e",
+          "record-e4b9bd7bbbef7cbf87f8893e68a1762ba0498294bbdb56a02207a56cfc875ff8",
+          "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "record-d91a0771b13b6d38b12986642759c63a43d6e6164c03cd0a6def3bf1bd488a9b",
+          "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42"
+        ],
+        "ms": 843.0513000348583,
+        "embedding_ms": 35.53500003181398,
+        "cross_encoder_ms": 777.960899984464
+      }
+    },
+    {
+      "id": "H02",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "record-9d2a5725501cf56496134e42af67fc9e0d2a27a3505ca6d36a3713a808ce921b",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-0cb2ccaef5145f0c3545f28180a9c3ccfabc9bc589b21b3b4ba0c584b9235d84"
+        ],
+        "ms": 33.27129996614531,
+        "embedding_ms": 18.052400031592697
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589",
+          "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "record-0cb2ccaef5145f0c3545f28180a9c3ccfabc9bc589b21b3b4ba0c584b9235d84",
+          "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "record-b2b75da4a5458a296a0c5627152b01cfa948c4d32e3dad07794d867ef9e0d589"
+        ],
+        "ms": 686.0894999699667,
+        "embedding_ms": 17.861200030893087,
+        "cross_encoder_ms": 652.4398000328802
+      }
+    },
+    {
+      "id": "H03",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "record-317ff34900f8f6ae4b846657cac39debd06fcd9763a1e9b606f5289dbfdc22b4",
+          "record-72f8005565843cb9677a353c4a2adf9e46dbc0c4717641390ec1674897f6f0ca",
+          "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "record-466d5a8915adafdcd891f50e1e7074f822cf7c4ebe264cd7945e6b50fadf68d8"
+        ],
+        "ms": 27.519000053871423,
+        "embedding_ms": 12.428199988789856
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "record-b48a8492eb651d071d63f8caff840080d546b64b281529d313e5bfd78f752820",
+          "record-51570057150f004c7f5e0fc65c2f76b785e0ecc5304f2bbd8dad759eabc84ea6",
+          "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "record-317ff34900f8f6ae4b846657cac39debd06fcd9763a1e9b606f5289dbfdc22b4"
+        ],
+        "ms": 773.9273000042886,
+        "embedding_ms": 15.058399992994964,
+        "cross_encoder_ms": 743.2727999985218
+      }
+    },
+    {
+      "id": "H04",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "record-5c8ddd0f2d890193ffeb97b7b3fd1bf4c07584289f13fdc7ef39d3ad3eca3915",
+          "record-ab9102055ffcd15cba2a61f9c27894d840521a5d994d4011ebb0f43c28c74616",
+          "record-4d52dac30ef280567b0c7ce7d09fbe84107865fb695b49d5557a913906e8accc"
+        ],
+        "ms": 26.88949997536838,
+        "embedding_ms": 13.832599972374737
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-5c8ddd0f2d890193ffeb97b7b3fd1bf4c07584289f13fdc7ef39d3ad3eca3915",
+          "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0",
+          "record-4ee73c9f699bb881d8616cebc09e3a7c06a6272d7ca2731ce7c1210da23c46e3"
+        ],
+        "ms": 654.7931999666616,
+        "embedding_ms": 11.707000026945025,
+        "cross_encoder_ms": 625.6227999692783
+      }
+    },
+    {
+      "id": "H05",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-9233ae83c00e0a829b71615e81c9e75bf4f5a5cecc2d85893f9275d8d30c21da",
+          "record-df7afb0ba21ce0e5e062a2f19815181323709c67d5e7821d23beab86f7088804",
+          "record-1570d5e4b8cec658b9ab8c08657135494c4e8b19b2b03e010ceda3e33a86d5a1",
+          "record-681d5d9d203de0310136e923b9b18114ab75610efe32c86016445272d0e96e2c",
+          "record-b6aec368235f9b91ecdacd0337c3b29a96401e9ccfa150ad5f5e1e81c26d7c4f"
+        ],
+        "ms": 29.13880004780367,
+        "embedding_ms": 14.92849999340251
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-9233ae83c00e0a829b71615e81c9e75bf4f5a5cecc2d85893f9275d8d30c21da",
+          "record-df7afb0ba21ce0e5e062a2f19815181323709c67d5e7821d23beab86f7088804",
+          "record-fcb194ebaf13453469e73ddd84adf6aa6c90c7ca46f37667d49ff6d2d31e12ea",
+          "record-1570d5e4b8cec658b9ab8c08657135494c4e8b19b2b03e010ceda3e33a86d5a1",
+          "record-504a24b8a27be1db073d7f7248179d763d095d9fcc1f64b2056725138e0cc19b"
+        ],
+        "ms": 782.3324999772012,
+        "embedding_ms": 14.976300008129328,
+        "cross_encoder_ms": 753.082999959588
+      }
+    },
+    {
+      "id": "H06",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "record-bab4838ad4153abc8cadac6080a6be2d41f16525ee12ceb018c17a02e29ff751",
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "record-9d2a5725501cf56496134e42af67fc9e0d2a27a3505ca6d36a3713a808ce921b",
+          "record-f76e644d475ab4832aa4e39a633398a6a53ce7a3022ff1cd4e19e306f43539dd"
+        ],
+        "ms": 28.038999997079372,
+        "embedding_ms": 13.726199977099895
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "record-bab4838ad4153abc8cadac6080a6be2d41f16525ee12ceb018c17a02e29ff751",
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "record-f440b50a0d5fa06cee347e63db88fda8fcffdc1c37aa7b2db578ad08c92de928",
+          "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed"
+        ],
+        "ms": 725.5282000405714,
+        "embedding_ms": 10.332299978472292,
+        "cross_encoder_ms": 702.8214999591
+      }
+    },
+    {
+      "id": "H07",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+          "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "record-66096228bab1cc3c84ef9baa72fd0dba299f7032141008b4438b67494959a831",
+          "record-5e496585fbb011ce5ab47aaffe8fe045c09e55a1ae596022e5164d666b0d8610"
+        ],
+        "ms": 31.544399971608073,
+        "embedding_ms": 16.92859997274354
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+          "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "record-b3cb0f541f6a56a336f3acce2f26e120ef2d9e8405ecef4622ae3ed40a866a9a",
+          "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8"
+        ],
+        "ms": 771.8596999766305,
+        "embedding_ms": 13.711500039789826,
+        "cross_encoder_ms": 745.3777999617159
+      }
+    },
+    {
+      "id": "H08",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+          "record-e84221fb62ce99d8f044c5d0930607f149765b1bcc6a4178c82ef1442615b473",
+          "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "record-b0437b443efbb9699cf9e209353fd614eed4a3d752b6fcbbd0ac93edfcb5077d"
+        ],
+        "ms": 32.13469998445362,
+        "embedding_ms": 16.300100018270314
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-e84221fb62ce99d8f044c5d0930607f149765b1bcc6a4178c82ef1442615b473",
+          "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "record-b3cb0f541f6a56a336f3acce2f26e120ef2d9e8405ecef4622ae3ed40a866a9a"
+        ],
+        "ms": 632.4249999597669,
+        "embedding_ms": 18.21060001384467,
+        "cross_encoder_ms": 598.2403999660164
+      }
+    },
+    {
+      "id": "H09",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-9b90b32a0f847ba94831882f26443f63783cda081b7fe70582d39cc1dc7ac6eb",
+          "record-47edd9cfb563db616052f2ac126525a9bebbc04c17ab8e2c028d49c76d45697e",
+          "record-6951e8eb8aa19dcbe71302986696b375bde2e20afb6ce2208a3571ac72f57bde",
+          "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "record-49cdb34355c29d9b8c97092b5ff1edba98617b6aebe50738a2338f4d5fee934d"
+        ],
+        "ms": 29.3876999639906,
+        "embedding_ms": 15.3273000032641
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-9b90b32a0f847ba94831882f26443f63783cda081b7fe70582d39cc1dc7ac6eb",
+          "record-47edd9cfb563db616052f2ac126525a9bebbc04c17ab8e2c028d49c76d45697e",
+          "record-e4b9bd7bbbef7cbf87f8893e68a1762ba0498294bbdb56a02207a56cfc875ff8",
+          "record-66096228bab1cc3c84ef9baa72fd0dba299f7032141008b4438b67494959a831",
+          "record-317ff34900f8f6ae4b846657cac39debd06fcd9763a1e9b606f5289dbfdc22b4"
+        ],
+        "ms": 586.525899998378,
+        "embedding_ms": 14.936000050511211,
+        "cross_encoder_ms": 557.0841999724507
+      }
+    },
+    {
+      "id": "H10",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "record-f8aa6ce8829b5b446a476942ebb46bd99a9ca15626059daa0b4b02c858c56487",
+          "record-3ba249e509b1e6e061ac1f3e1227c446d5847b72d702afbb39128dd04f43596a",
+          "record-d2cfafa0d47c22873445f422ef747a14ad2fde1f5beeb9b608381bfd5abe35eb"
+        ],
+        "ms": 27.32390002347529,
+        "embedding_ms": 14.99080000212416
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42",
+          "record-f8aa6ce8829b5b446a476942ebb46bd99a9ca15626059daa0b4b02c858c56487",
+          "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "record-3e41ef02e783b1e0a76aebb081dd0a192a46cccf2e866c22a38ed3d4d06339bb",
+          "record-1285ccb032fd1c4f89a1d17d4a5728a31a5f8eec2e725b43319a8323f99d4a97"
+        ],
+        "ms": 650.6300999899395,
+        "embedding_ms": 17.06629997352138,
+        "cross_encoder_ms": 618.3381000300869
+      }
+    },
+    {
+      "id": "H11",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-2fb346ed4e1e887c54a0e3e62c5c93a983f3947f7c9ba5650632d4b73075ae55",
+          "record-6a31a9eaef171593424321eb80042109045f7218eb358859eda324e90701991b",
+          "record-4f5d6c09c8f236e7405f4048930499111de18efe7d281f23ed97c47ca154e0a0",
+          "record-1285ccb032fd1c4f89a1d17d4a5728a31a5f8eec2e725b43319a8323f99d4a97",
+          "record-c017c4ec3681d8673ff5081d5a2c2c718992e3db40bc868fc75bfa18bed29ca0"
+        ],
+        "ms": 26.24829998239875,
+        "embedding_ms": 13.875000004190952
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-2fb346ed4e1e887c54a0e3e62c5c93a983f3947f7c9ba5650632d4b73075ae55",
+          "record-4f5d6c09c8f236e7405f4048930499111de18efe7d281f23ed97c47ca154e0a0",
+          "record-6a31a9eaef171593424321eb80042109045f7218eb358859eda324e90701991b",
+          "record-1285ccb032fd1c4f89a1d17d4a5728a31a5f8eec2e725b43319a8323f99d4a97",
+          "record-3ba249e509b1e6e061ac1f3e1227c446d5847b72d702afbb39128dd04f43596a"
+        ],
+        "ms": 603.3747000037692,
+        "embedding_ms": 10.93559997389093,
+        "cross_encoder_ms": 578.4867000184022
+      }
+    },
+    {
+      "id": "H12",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "record-5e496585fbb011ce5ab47aaffe8fe045c09e55a1ae596022e5164d666b0d8610",
+          "record-f8aa6ce8829b5b446a476942ebb46bd99a9ca15626059daa0b4b02c858c56487",
+          "record-c85d35a508f2828e090bf3e9bb7ca44d148709ea1e55b738ba4708241eda6635",
+          "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8"
+        ],
+        "ms": 34.95820000534877,
+        "embedding_ms": 16.94379997206852
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "record-5e496585fbb011ce5ab47aaffe8fe045c09e55a1ae596022e5164d666b0d8610",
+          "record-f8aa6ce8829b5b446a476942ebb46bd99a9ca15626059daa0b4b02c858c56487",
+          "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "record-cc02cbc7c2b9f6f90793fb3421f9e005a1c7903e058b3efac554c9a53ab5caf6"
+        ],
+        "ms": 532.6560999965295,
+        "embedding_ms": 16.503099992405623,
+        "cross_encoder_ms": 498.060500016436
+      }
+    },
+    {
+      "id": "J01",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "record-6951e8eb8aa19dcbe71302986696b375bde2e20afb6ce2208a3571ac72f57bde",
+          "record-f440b50a0d5fa06cee347e63db88fda8fcffdc1c37aa7b2db578ad08c92de928",
+          "record-d91a0771b13b6d38b12986642759c63a43d6e6164c03cd0a6def3bf1bd488a9b"
+        ],
+        "ms": 26.864999963436276,
+        "embedding_ms": 12.38759997067973
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "record-c60716d6b24e60f8e7940a16d9a4401bb4a278e92d2e0602792644534bb48091",
+          "record-e4b9bd7bbbef7cbf87f8893e68a1762ba0498294bbdb56a02207a56cfc875ff8",
+          "record-47edd9cfb563db616052f2ac126525a9bebbc04c17ab8e2c028d49c76d45697e",
+          "record-5e496585fbb011ce5ab47aaffe8fe045c09e55a1ae596022e5164d666b0d8610"
+        ],
+        "ms": 725.4516999819316,
+        "embedding_ms": 14.602100010961294,
+        "cross_encoder_ms": 694.9746999889612
+      }
+    },
+    {
+      "id": "J02",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-2a95852a95842aad8162bb23cc32208da2b1d8d67f632c7281044c1b70a3d64e",
+          "record-1285ccb032fd1c4f89a1d17d4a5728a31a5f8eec2e725b43319a8323f99d4a97",
+          "record-c6fe1a303fbf42beb4d998579c8bb425a10fd2b6eae1d2f074c100ebc8cd601b",
+          "record-3ba249e509b1e6e061ac1f3e1227c446d5847b72d702afbb39128dd04f43596a",
+          "record-63078b319b0b29358d4a9d091b2294c80ee0f1790fafd12ddfb992b944cfda9e"
+        ],
+        "ms": 25.453399983234704,
+        "embedding_ms": 12.160299986135215
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-1285ccb032fd1c4f89a1d17d4a5728a31a5f8eec2e725b43319a8323f99d4a97",
+          "record-63078b319b0b29358d4a9d091b2294c80ee0f1790fafd12ddfb992b944cfda9e",
+          "record-2a95852a95842aad8162bb23cc32208da2b1d8d67f632c7281044c1b70a3d64e",
+          "record-c6fe1a303fbf42beb4d998579c8bb425a10fd2b6eae1d2f074c100ebc8cd601b",
+          "record-3ba249e509b1e6e061ac1f3e1227c446d5847b72d702afbb39128dd04f43596a"
+        ],
+        "ms": 731.4843999920413,
+        "embedding_ms": 15.612199960742146,
+        "cross_encoder_ms": 701.1928000138141
+      }
+    },
+    {
+      "id": "J03",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-72f8005565843cb9677a353c4a2adf9e46dbc0c4717641390ec1674897f6f0ca",
+          "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+          "record-6951e8eb8aa19dcbe71302986696b375bde2e20afb6ce2208a3571ac72f57bde",
+          "record-a7239b9983eab79478ae3809f4e1f985666f7f0a7150ac6c914c85102a81139d"
+        ],
+        "ms": 27.606100018601865,
+        "embedding_ms": 14.517500007059425
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+          "record-beab127df3e49804b6d47b75aa1fd6455bccd40d92785a5a7ebd036049225662",
+          "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "record-bce795b9cc6bd8d7b3c5d89ab7c33ef982a08c0632d2c139ca8975b99629f91c"
+        ],
+        "ms": 662.9146999912336,
+        "embedding_ms": 14.590600039809942,
+        "cross_encoder_ms": 633.662500011269
+      }
+    },
+    {
+      "id": "J04",
+      "category": "out_of_book",
+      "gold_parent": null,
+      "hybrid": {
+        "rank": null,
+        "top5": [
+          "record-91bb715a6c44c35123c035ee45b4c6abc30f99fb443bf6313a9690503d12f095",
+          "record-e491737ad93b6f13e25229991808d44f51cbe925f60d20fecee61c095a2fc005",
+          "record-6efe812e90195b962977e947180fa62e8c3c74af1ea47c7aad1f080e86480b1a",
+          "record-4dcd054da80efeb943b25a96552023a6cf815473f5ff779d11519f9d3d7c893c",
+          "record-218cde96d1b25b30b474c6ba0b9740a1e66f192d7c0a5570a4d60b8753672418"
+        ],
+        "ms": 34.90209998562932,
+        "embedding_ms": 17.04140001675114
+      },
+      "cross_encoder_12": {
+        "rank": null,
+        "top5": [
+          "record-91bb715a6c44c35123c035ee45b4c6abc30f99fb443bf6313a9690503d12f095",
+          "record-654fb7673ebdcb7f6e9687384c6b2737adc71aa9db9d32af668c5ecae5560329",
+          "record-6efe812e90195b962977e947180fa62e8c3c74af1ea47c7aad1f080e86480b1a",
+          "record-ddfd384a153837ecfcc200965ad4c82cdaa97dd443f97495f9efe4967d30ec51",
+          "record-218cde96d1b25b30b474c6ba0b9740a1e66f192d7c0a5570a4d60b8753672418"
+        ],
+        "ms": 743.997199984733,
+        "embedding_ms": 17.090699984692037,
+        "cross_encoder_ms": 708.9776999782771
+      }
+    }
+  ],
+  "protected_file_count": 234,
+  "protected_hashes_unchanged": true
+}

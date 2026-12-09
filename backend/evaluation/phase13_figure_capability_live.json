@@ -1,0 +1,698 @@
+{
+  "mode": "live",
+  "frozen_ranking": {},
+  "rows": [
+    {
+      "id": "CONTOUR",
+      "question": "In Figure 2.3.1, which learning rate yields a smooth approach to the minimum and which zigzags across the valley?",
+      "expected_pages": [
+        13
+      ],
+      "plan": [
+        {
+          "question": "In Figure 2.3.1, which learning rate yields a smooth approach to the minimum",
+          "search": "In Figure 2.3.1, which learning rate yields a smooth approach to the minimum",
+          "interpretation": null
+        },
+        {
+          "question": "which zigzags across the valley?",
+          "search": "which zigzags across the valley?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "page": 13,
+          "facets": {
+            "1": {
+              "question": "In Figure 2.3.1, which learning rate yields a smooth approach to the minimum",
+              "interpretation": null
+            },
+            "2": {
+              "question": "which zigzags across the valley?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 14,
+          "text_chars": 624
+        },
+        {
+          "source_id": "record-1e52fc0b19f774082531db53aed97162e86e014e1ff42b8f521012ec4f8281d0",
+          "page": 13,
+          "facets": {
+            "1": {
+              "question": "In Figure 2.3.1, which learning rate yields a smooth approach to the minimum",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 6,
+          "text_chars": 249
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"In Figure 2.3.1, a learning rate of eta = 0.1 yields a smooth approach to the minimum, while a learning rate of eta = 0.6 causes the steps to zigzag across the valley.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569\",\n          \"excerpt_id\": \"e-7ebb74810568863379cf\"\n        },\n        {\n          \"source_id\": \"record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569\",\n          \"excerpt_id\": \"e-3ae41376f1302fbe1146\"\n        }\n      ],\n      \"facet_ids\": [\n        1,\n        2\n      ]\n    }\n  ]\n}",
+      "answer": "In Figure 2.3.1, a learning rate of eta = 0.1 yields a smooth approach to the minimum, while a learning rate of eta = 0.6 causes the steps to zigzag across the valley.",
+      "sources": [
+        {
+          "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "page": 13,
+          "printed_page_label": "9",
+          "section": "2.3 Optimisation",
+          "type": "figure",
+          "label": "Figure 2.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 2.1050015999935567,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "quote": "With learning rate η = 0.1 the orange steps approach the red star smoothly."
+        },
+        {
+          "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "quote": "With η = 0.6 the steps zigzag across the valley before approaching the star."
+        }
+      ],
+      "calculation": null,
+      "ms": 3384.337100025732
+    },
+    {
+      "id": "ROC",
+      "question": "In Figure 5.3.1, what AUC is printed for each classifier and what does the dashed diagonal represent?",
+      "expected_pages": [
+        27
+      ],
+      "plan": [
+        {
+          "question": "In Figure 5.3.1, what AUC is printed for each classifier",
+          "search": "In Figure 5.3.1, what AUC is printed for each classifier",
+          "interpretation": null
+        },
+        {
+          "question": "what does the dashed diagonal represent?",
+          "search": "what does the dashed diagonal represent?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "page": 27,
+          "facets": {
+            "1": {
+              "question": "In Figure 5.3.1, what AUC is printed for each classifier",
+              "interpretation": null
+            },
+            "2": {
+              "question": "what does the dashed diagonal represent?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 10,
+          "text_chars": 497
+        },
+        {
+          "source_id": "record-56a85e4f01ac5620d9f61b1d8420ae59b7ca457d397b5f079ee99b525083645e",
+          "page": 26,
+          "facets": {
+            "1": {
+              "question": "In Figure 5.3.1, what AUC is printed for each classifier",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 12,
+          "text_chars": 593
+        },
+        {
+          "source_id": "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "page": 17,
+          "facets": {
+            "2": {
+              "question": "what does the dashed diagonal represent?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 16,
+          "text_chars": 602
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"For Figure 5.3.1, the printed AUC for logistic regression is 0.86 and for k-NN (k = 15) it is 0.95.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30\",\n          \"excerpt_id\": \"e-3632107533cc74e7f7a9\"\n        }\n      ],\n      \"facet_ids\": [\n        1\n      ]\n    },\n    {\n      \"text\": \"The dashed diagonal represents the random-guess reference.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30\",\n          \"excerpt_id\": \"e-48f71111b0b0a250bfa3\"\n        }\n      ],\n      \"facet_ids\": [\n        2\n      ]\n    }\n  ]\n}",
+      "answer": "For Figure 5.3.1, the printed AUC for logistic regression is 0.86 and for k-NN (k = 15) it is 0.95. The dashed diagonal represents the random-guess reference.",
+      "sources": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "page": 27,
+          "printed_page_label": "23",
+          "section": "5.3 Measuring Classification Performance",
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 5.826272600039374,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "On the same test data, the orange k-nearest neighbours ROC curve (k = 15, AUC = 0.95) lies above the blue logistic regression ROC curve (AUC = 0.86) for much of the plot."
+        },
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "The dashed diagonal is the random-guess reference."
+        }
+      ],
+      "calculation": null,
+      "ms": 7054.858800023794
+    },
+    {
+      "id": "LOAN",
+      "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+      "expected_pages": [
+        33
+      ],
+      "plan": [
+        {
+          "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+          "search": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "page": 33,
+          "facets": {
+            "1": {
+              "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 18,
+          "text_chars": 766
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"For an income above 40k and a debt ratio above 0.45 (0.5), the decision tree path leads to Reject.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517\",\n          \"excerpt_id\": \"e-05c1dffcf4c40603fd2d\"\n        }\n      ],\n      \"facet_ids\": [\n        1\n      ]\n    }\n  ]\n}",
+      "answer": "For an income above 40k and a debt ratio above 0.45 (0.5), the decision tree path leads to Reject.",
+      "sources": [
+        {
+          "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "page": 33,
+          "printed_page_label": "29",
+          "section": "7.1 Decision Trees",
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.6368390999850817,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "quote": "Income above 40k: yes → Debt ratio above 0.45: yes → Reject"
+        }
+      ],
+      "calculation": null,
+      "ms": 2058.7179999565706
+    },
+    {
+      "id": "ACT",
+      "question": "In Figure 8.2.1, which curve has a shallow negative-side slope while ReLU stays flat?",
+      "expected_pages": [
+        39
+      ],
+      "plan": [
+        {
+          "question": "In Figure 8.2.1, which curve has a shallow negative-side slope while ReLU stays flat?",
+          "search": "In Figure 8.2.1, which curve has a shallow negative-side slope while ReLU stays flat?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61",
+          "page": 39,
+          "facets": {
+            "1": {
+              "question": "In Figure 8.2.1, which curve has a shallow negative-side slope while ReLU stays flat?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 12,
+          "text_chars": 495
+        },
+        {
+          "source_id": "record-abcf583cae685bd89fa580ffba859a0c7d2044c9313a1dc5052b6ad540f0a025",
+          "page": 40,
+          "facets": {
+            "1": {
+              "question": "In Figure 8.2.1, which curve has a shallow negative-side slope while ReLU stays flat?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 10,
+          "text_chars": 455
+        },
+        {
+          "source_id": "record-7bebcb67360a05600654db51c66052df611c751e593b2d7b82aa46dc673dd93c",
+          "page": 39,
+          "facets": {
+            "1": {
+              "question": "In Figure 8.2.1, which curve has a shallow negative-side slope while ReLU stays flat?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 20,
+          "text_chars": 780
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"The dashed Leaky ReLU curve retains a shallow slope on the negative side while ReLU stays flat at zero.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61\",\n          \"excerpt_id\": \"e-fd9a16b96856e59a1929\"\n        }\n      ],\n      \"facet_ids\": [1]\n    }\n  ]\n}",
+      "answer": "The dashed Leaky ReLU curve retains a shallow slope on the negative side while ReLU stays flat at zero.",
+      "sources": [
+        {
+          "source_id": "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61",
+          "page": 39,
+          "printed_page_label": "35",
+          "section": "8.2 Activation Functions",
+          "type": "figure",
+          "label": "Figure 8.2.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.8795425000134856,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-4c6cb60d1f7aa4ba943c2493bf13fe065b61d5321a7ce916bbeb14cad86efd61",
+          "quote": "ReLU is flat at zero for negative z, while the dashed Leaky ReLU retains a shallow slope there."
+        }
+      ],
+      "calculation": null,
+      "ms": 2358.4461999707855
+    },
+    {
+      "id": "PCA",
+      "question": "In Figure 9.3.1, approximately how many components out of 64 retain 90% of the variance?",
+      "expected_pages": [
+        45
+      ],
+      "plan": [
+        {
+          "question": "In Figure 9.3.1, approximately how many components out of 64 retain 90% of the variance?",
+          "search": "In Figure 9.3.1, approximately how many components out of 64 retain 90% of the variance?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "page": 45,
+          "facets": {
+            "1": {
+              "question": "In Figure 9.3.1, approximately how many components out of 64 retain 90% of the variance?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 16,
+          "text_chars": 874
+        },
+        {
+          "source_id": "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42",
+          "page": 45,
+          "facets": {
+            "1": {
+              "question": "In Figure 9.3.1, approximately how many components out of 64 retain 90% of the variance?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 9,
+          "text_chars": 396
+        },
+        {
+          "source_id": "record-259998d80bdd357d550700e05d1917e860899289fe6965a8ced172f35897e610",
+          "page": 45,
+          "facets": {
+            "1": {
+              "question": "In Figure 9.3.1, approximately how many components out of 64 retain 90% of the variance?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 21,
+          "text_chars": 921
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"In Figure 9.3.1, about 20 of the 64 components retain 90% of the variation.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64\",\n          \"excerpt_id\": \"e-4c9f2ec83e8790a2b41b\"\n        }\n      ],\n      \"facet_ids\": [\n        1\n      ]\n    }\n  ]\n}",
+      "answer": "In Figure 9.3.1, about 20 of the 64 components retain 90% of the variation.",
+      "sources": [
+        {
+          "source_id": "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "page": 45,
+          "printed_page_label": "41",
+          "section": "9.3 Dimensionality Reduction",
+          "type": "figure",
+          "label": "Figure 9.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.9205751999979839,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "quote": "Figure 9.3.1 9.3 Dimensionality Reduction Left: the two principal directions of correlated two-dimensional data. Right: explained variance for small images of handwritten digits; about 20 of the 64 components retain 90% of the variation. The principal-directions panel shows a positively correlated point cloud. PC1 lies along its long diagonal and PC2 points across that direction. The scree plot for 8×8 digit images shows declining individual variance contributions as blue bars and a rising orange cumulative curve. A dotted 0.9 guide intersects the cumulative curve at about 20 components out of 64, as the caption states. Principal directions PC1 PC2 Scree plot (8×8 digit images) Cumulative Individual Left: x₁ ticks −4, −2, 0, 2, 4, 6 and x₂ ticks −2, 0, 2, 4. Right: Component ticks 0 to 60 in steps of 10. Explained variance ratio ticks 0.0 to 1.0 in steps of 0.2."
+        }
+      ],
+      "calculation": null,
+      "ms": 2410.550400032662
+    },
+    {
+      "id": "STOP",
+      "question": "What exact epoch is printed for the early-stop marker in Figure 5.5.1?",
+      "expected_pages": [],
+      "plan": [
+        {
+          "question": "What exact epoch is printed for the early-stop marker in Figure 5.5.1?",
+          "search": "What exact epoch is printed for the early-stop marker in Figure 5.5.1?",
+          "interpretation": null
+        }
+      ],
+      "context": [],
+      "raw": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null,
+      "ms": 405.2881000097841
+    },
+    {
+      "id": "BIAS",
+      "question": "What exact numeric model complexity is printed for the sweet spot in Figure 3.4.1?",
+      "expected_pages": [],
+      "plan": [
+        {
+          "question": "What exact numeric model complexity is printed for the sweet spot in Figure 3.4.1?",
+          "search": "What exact numeric model complexity is printed for the sweet spot in Figure 3.4.1?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-5a900ed6aa51e14644e7e2c682e1593169a7c8f6f8edeab1b9a6b3da886ffbeb",
+          "page": 18,
+          "facets": {
+            "1": {
+              "question": "What exact numeric model complexity is printed for the sweet spot in Figure 3.4.1?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 15,
+          "text_chars": 544
+        }
+      ],
+      "raw": "{\n  \"status\": \"insufficient\",\n  \"claims\": []\n}",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "model_insufficient",
+      "gemini_called": true,
+      "gemini_seconds": 1.6719313000212424,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null,
+      "ms": 2168.2716999785043
+    },
+    {
+      "id": "ACTEXACT",
+      "question": "What is the exact numerical slope of the negative side of Leaky ReLU in Figure 8.2.1?",
+      "expected_pages": [],
+      "plan": [
+        {
+          "question": "What is the exact numerical slope of the negative side of Leaky ReLU in Figure 8.2.1?",
+          "search": "What is the exact numerical slope of the negative side of Leaky ReLU in Figure 8.2.1?",
+          "interpretation": null
+        }
+      ],
+      "context": [],
+      "raw": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null,
+      "ms": 386.9099000003189
+    },
+    {
+      "id": "PCAEXACT",
+      "question": "What is the exact explained variance ratio for each individual bar in Figure 9.3.1?",
+      "expected_pages": [],
+      "plan": [
+        {
+          "question": "What is the exact explained variance ratio for each individual bar in Figure 9.3.1?",
+          "search": "What is the exact explained variance ratio for each individual bar in Figure 9.3.1?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-c3f9e1b2354577cf53f62543ecbf5338bdea558414a2a32862cb59f5cc610f64",
+          "page": 45,
+          "facets": {
+            "1": {
+              "question": "What is the exact explained variance ratio for each individual bar in Figure 9.3.1?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 16,
+          "text_chars": 874
+        },
+        {
+          "source_id": "record-259998d80bdd357d550700e05d1917e860899289fe6965a8ced172f35897e610",
+          "page": 45,
+          "facets": {
+            "1": {
+              "question": "What is the exact explained variance ratio for each individual bar in Figure 9.3.1?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 21,
+          "text_chars": 921
+        }
+      ],
+      "raw": "{\n  \"status\": \"insufficient\",\n  \"claims\": []\n}",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "model_insufficient",
+      "gemini_called": true,
+      "gemini_seconds": 1.4857803999911994,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null,
+      "ms": 1936.3820000435226
+    },
+    {
+      "id": "COMPARE",
+      "question": "In Figure 3.3.1, describe the degree 1 and degree 12 fits, and in Figure 6.1.1, contrast the boundaries for k = 1 and k = 75.",
+      "expected_pages": [
+        17,
+        29
+      ],
+      "plan": [
+        {
+          "question": "In Figure 3.3.1, describe the degree 1 and degree 12 fits, and in Figure 6.1.1, contrast the boundaries for k = 1 and k = 75.",
+          "search": "In Figure 3.3.1, describe the degree 1 and degree 12 fits, and in Figure 6.1.1, contrast the boundaries for k = 1 and k = 75.",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "page": 17,
+          "facets": {
+            "1": {
+              "question": "In Figure 3.3.1, describe the degree 1 and degree 12 fits, and in Figure 6.1.1, contrast the boundaries for k = 1 and k = 75.",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 16,
+          "text_chars": 602
+        },
+        {
+          "source_id": "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "page": 29,
+          "facets": {
+            "1": {
+              "question": "In Figure 3.3.1, describe the degree 1 and degree 12 fits, and in Figure 6.1.1, contrast the boundaries for k = 1 and k = 75.",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 11,
+          "text_chars": 553
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"In Figure 3.3.1, degree 1 is an underfit straight line that misses the wave, and degree 12 is an overfit that oscillates sharply.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42\",\n          \"excerpt_id\": \"e-ee0af1a4e49b5f3813ba\"\n        },\n        {\n          \"source_id\": \"record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42\",\n          \"excerpt_id\": \"e-57819e4a8afd052bb7ec\"\n        },\n        {\n          \"source_id\": \"record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42\",\n          \"excerpt_id\": \"e-0d6dfe37375939137d90\"\n        }\n      ],\n      \"facet_ids\": [1]\n    },\n    {\n      \"text\": \"In Figure 6.1.1, with k = 1 the boundary is jagged and has small isolated pockets, whereas at k = 75 it is broad and oversmoothed, with less detail in the overlap region.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3\",\n          \"excerpt_id\": \"e-66b67f70d59a2a921aad\"\n        },\n        {\n          \"source_id\": \"record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3\",\n          \"excerpt_id\": \"e-181a549814d273b5a76e\"\n        }\n      ],\n      \"facet_ids\": [1]\n    }\n  ]\n}",
+      "answer": "In Figure 3.3.1, degree 1 is an underfit straight line that misses the wave, and degree 12 is an overfit that oscillates sharply. In Figure 6.1.1, with k = 1 the boundary is jagged and has small isolated pockets, whereas at k = 75 it is broad and oversmoothed, with less detail in the overlap region.",
+      "sources": [
+        {
+          "source_id": "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "page": 17,
+          "printed_page_label": "13",
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "figure",
+          "label": "Figure 3.3.1"
+        },
+        {
+          "source_id": "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "page": 29,
+          "printed_page_label": "25",
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "figure",
+          "label": "Figure 6.1.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 2.488636099966243,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "quote": "Degree 1 is a straight line that misses the wave, degree 3 follows the broad shape, and degree 12 oscillates sharply."
+        },
+        {
+          "source_id": "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "quote": "Degree 1 (underfit)"
+        },
+        {
+          "source_id": "record-f1c3d2e848a96c1aa0b853d6e0f35691d933b67fcedb14bf6e0d792ce37e5b42",
+          "quote": "Degree 12 (overfit)"
+        },
+        {
+          "source_id": "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "quote": "With k = 1 the boundary is jagged and has small isolated pockets."
+        },
+        {
+          "source_id": "record-178267c6ef219b636986ffc3c35c67d0fe9bf94fa2c85fe1d9d723d34751ced3",
+          "quote": "At k = 75 it is broad and oversmoothed, with less detail in the overlap region."
+        }
+      ],
+      "calculation": null,
+      "ms": 3117.154199979268
+    },
+    {
+      "id": "AXES",
+      "question": "What are the horizontal and vertical axes in Figure 5.3.1?",
+      "expected_pages": [
+        27
+      ],
+      "plan": [
+        {
+          "question": "What are the horizontal and vertical axes in Figure 5.3.1?",
+          "search": "What are the horizontal and vertical axes in Figure 5.3.1?",
+          "interpretation": null
+        }
+      ],
+      "context": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "page": 27,
+          "facets": {
+            "1": {
+              "question": "What are the horizontal and vertical axes in Figure 5.3.1?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 10,
+          "text_chars": 497
+        },
+        {
+          "source_id": "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "page": 16,
+          "facets": {
+            "1": {
+              "question": "What are the horizontal and vertical axes in Figure 5.3.1?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 13,
+          "text_chars": 598
+        },
+        {
+          "source_id": "record-9233ae83c00e0a829b71615e81c9e75bf4f5a5cecc2d85893f9275d8d30c21da",
+          "page": 36,
+          "facets": {
+            "1": {
+              "question": "What are the horizontal and vertical axes in Figure 5.3.1?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 14,
+          "text_chars": 703
+        },
+        {
+          "source_id": "record-72f8005565843cb9677a353c4a2adf9e46dbc0c4717641390ec1674897f6f0ca",
+          "page": 34,
+          "facets": {
+            "1": {
+              "question": "What are the horizontal and vertical axes in Figure 5.3.1?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 10,
+          "text_chars": 443
+        },
+        {
+          "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "page": 13,
+          "facets": {
+            "1": {
+              "question": "What are the horizontal and vertical axes in Figure 5.3.1?",
+              "interpretation": null
+            }
+          },
+          "excerpt_count": 14,
+          "text_chars": 624
+        }
+      ],
+      "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"In Figure 5.3.1, the horizontal axis is the false positive rate and the vertical axis is the true positive rate, with both axes ranging from 0.0 to 1.0 in steps of 0.2.\",\n      \"evidence\": [\n        {\n          \"source_id\": \"record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30\",\n          \"excerpt_id\": \"e-b52888618e4ae718899a\"\n        }\n      ],\n      \"facet_ids\": [\n        1\n      ]\n    }\n  ]\n}",
+      "answer": "In Figure 5.3.1, the horizontal axis is the false positive rate and the vertical axis is the true positive rate, with both axes ranging from 0.0 to 1.0 in steps of 0.2.",
+      "sources": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "page": 27,
+          "printed_page_label": "23",
+          "section": "5.3 Measuring Classification Performance",
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 3.1211743999738246,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "False positive rate (horizontal) and true positive rate (vertical), both 0.0 to 1.0 in steps of 0.2."
+        }
+      ],
+      "calculation": null,
+      "ms": 3820.648099994287
+    }
+  ],
+  "original_files_accounted_for": 234,
+  "baseline_unchanged": 232,
+  "hashes_stable_during_run": true
+}

@@ -1,0 +1,177 @@
+{
+  "mode": "live",
+  "queries": {
+    "ML3": {
+      "question": "Define machine learning.",
+      "hybrid": [
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": 0.16280840158462526
+        },
+        {
+          "parent": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "child": "segment-d3ada249853d43197fb7f582a4c0a3309b5ce25d1eb5d694e439d3d76571f414",
+          "page": 5,
+          "section": "Chapter 1",
+          "label": "",
+          "score": 0.20031867742538453
+        },
+        {
+          "parent": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "child": "segment-14445101f31a98446300c747816fe19754958537bcc75b72d81233e68536c55d",
+          "page": 3,
+          "section": "Contents",
+          "label": "",
+          "score": 0.24874232530593873
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": 0.35041968345642094
+        },
+        {
+          "parent": "record-55a919cab1f1059be2568f8beffb6a70887665a4f83260c903a5c5cac0503e70",
+          "child": "segment-b1c340d22ab49c8f6f5545c741b9905ff3ca7ca76082e8414c2bacfa5a7cef25",
+          "page": 10,
+          "section": "Chapter 2",
+          "label": "",
+          "score": 0.40226249217987065
+        }
+      ],
+      "cross": [
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": -10.302057266235352
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": -8.170732498168945
+        },
+        {
+          "parent": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "child": "segment-14445101f31a98446300c747816fe19754958537bcc75b72d81233e68536c55d",
+          "page": 3,
+          "section": "Contents",
+          "label": "",
+          "score": -6.010135650634766
+        },
+        {
+          "parent": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "child": "segment-d3ada249853d43197fb7f582a4c0a3309b5ce25d1eb5d694e439d3d76571f414",
+          "page": 5,
+          "section": "Chapter 1",
+          "label": "",
+          "score": -5.8564839363098145
+        },
+        {
+          "parent": "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+          "child": "segment-e2890aed9b8172ee7364c6cbfa575dd8c5cc06737c5829e8b77358e51b6d3c7d",
+          "page": 7,
+          "section": "1.5 The Machine Learning Workflow",
+          "label": "",
+          "score": -4.426474571228027
+        }
+      ],
+      "multi_parent": [
+        {
+          "parent": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+          "child": "segment-ec891c4600c8aced83cc665e2fa2da03b6b0b1e984b970edaca19b5a20b6a2be",
+          "page": 5,
+          "section": "1.1 Defining Machine Learning",
+          "label": "",
+          "score": -10.302057266235352
+        },
+        {
+          "parent": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+          "child": "segment-b6477a611c75cd5a13d7636bcaa419610c7b21693935ea9a3cc142f2f64ea86a",
+          "page": 2,
+          "section": "Preface",
+          "label": "",
+          "score": -8.170732498168945
+        },
+        {
+          "parent": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+          "child": "segment-14445101f31a98446300c747816fe19754958537bcc75b72d81233e68536c55d",
+          "page": 3,
+          "section": "Contents",
+          "label": "",
+          "score": -6.010135650634766
+        },
+        {
+          "parent": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+          "child": "segment-d3ada249853d43197fb7f582a4c0a3309b5ce25d1eb5d694e439d3d76571f414",
+          "page": 5,
+          "section": "Chapter 1",
+          "label": "",
+          "score": -5.8564839363098145
+        },
+        {
+          "parent": "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+          "child": "segment-e2890aed9b8172ee7364c6cbfa575dd8c5cc06737c5829e8b77358e51b6d3c7d",
+          "page": 7,
+          "section": "1.5 The Machine Learning Workflow",
+          "label": "",
+          "score": -4.426474571228027
+        }
+      ],
+      "result": {
+        "answer": "I don't know. This information is not available in the provided book.",
+        "sources": [],
+        "status": "gemini_api_error",
+        "gemini_called": true,
+        "gemini_seconds": 2.9722367000067607,
+        "provider_status": 503,
+        "verified_quotes": [],
+        "calculation": null
+      },
+      "model_inputs": [
+        {
+          "parents": [
+            {
+              "source_id": "record-f89d044e0ba63fdae631a008b9d1dbe10b577289c9c7f93de51404b505f4a12c",
+              "text": "1.1 Defining Machine Learning Definition 1.1.1 (Machine learning). Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer. A system is said to learn when, for a clearly defined task and a clearly defined measure of success, its measured performance improves as it is given more relevant data. Model. A model is the learned object that a machine learning algorithm produces: a function, rule set or structure that takes the description of a new case as input and returns a prediction, a score or a decision as output. Learning algorithm. A learning algorithm is the procedure that constructs a model from data. It specifies which family of models is considered, how the quality of a candidate model is measured, and how the best candidate is searched for.",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-6493dffb1fa955baaed09f0fe5442cc3fcfa5731277676d459b691422a17a5e5",
+              "text": "Preface Machine learning is the discipline of building programs whose behaviour is shaped by data rather than written out rule by rule. In little more than a decade it has moved from research laboratories into search engines, medical imaging, fraud detection, translation and almost every field that handles data at scale. As a result, many students, managers and practitioners now need a clear and precise understanding of the subject—what each method does, why it works, and when it is likely to fail. This book is written to provide that understanding with a minimum of mathematics. Every important idea is introduced through a carefully worded, numbered definition, so that the vocabulary of the field is stated exactly and can be looked up quickly. Each chapter then builds on these definitions with explanation, figures that show the geometry of the methods, tables that compare alternatives side by side, worked examples drawn from realistic situations, and boxed Key Ideas. A small number of essential formulas are included where they genuinely aid understanding; all other ideas are expressed in words. How to read this book. Chapter 1 introduces the vocabulary and the overall workflow. Chapter 2 covers the core ideas from data representation, probability and optimisation. Chapters 3–4 develop linear models for regression and classification, the foundation for much of what follows. Chapter 5 explains how to evaluate and compare models honestly. Chapters 6–8 cover the main families of supervised learners: nearest neighbours and Naïve Bayes; trees, ensembles and support vector machines; and neural networks. Chapter 9 turns to unsupervised learning. The appendix offers an algorithm selection guide, a project checklist and notes on responsible practice. Prerequisites. None beyond school-level arithmetic and curiosity. Readers who later want the full mathematical treatment will find suggestions in the appendix. Niduslab, December 2026",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-bc109f4bcfd892203aef574a0a1f167268b7412e658b10acec7a27e2109bf536",
+              "text": "Contents 1 What Is Machine Learning? 1 1.1 Defining Machine Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 1.2 Data, Features and Targets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 1.3 Types of Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 1.4 Learning and Generalisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 1.5 The Machine Learning Workflow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 1.6 Parameters and Hyperparameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 2 Foundations: Data, Probability and Optimisation 6 2.1 Representing Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 2.2 Probability and Uncertainty . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 2.3 Optimisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8 Exercises . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-8b9e5e67796a71c6b3de9711f714dcae1678110df8b160e5b3130166a7593447",
+              "text": "1 What Is Machine Learning? Imagine being asked to write a program that decides whether an incoming e-mail is spam. A first attempt might list suspicious words and flag any message that contains them. The list soon grows unmanageable, spammers change their vocabulary, and genuine messages are caught by mistake. The alternative is to collect thousands of e-mails that people have already marked as spam or not spam, and let an algorithm discover for itself which patterns separate the two groups. That alternative is machine learning.",
+              "manual_review": []
+            },
+            {
+              "source_id": "record-eccf4329a5e779306c9238a412cf2f453355a3798dcd5e8cea7004015a77152c",
+              "text": "1.5 The Machine Learning Workflow Machine learning pipeline. A pipeline is the ordered sequence of steps that turns raw data into a working prediction system: collecting and cleaning data, transforming features, training a model, evaluating it, and deploying it. Every step that learns anything from data is part of the model and must be fitted on training data only.",
+              "manual_review": []
+            }
+          ],
+          "provider_status": 503
+        }
+      ]
+    }
+  },
+  "protected_files_count": 234
+}
