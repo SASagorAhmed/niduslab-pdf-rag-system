@@ -1,0 +1,302 @@
+[
+  {
+    "id": "P01",
+    "category": "text",
+    "question": "Why can a model ace the examples it saw but perform worse on unfamiliar ones after fitting the sample's noise?",
+    "gold": {
+      "pdf_page": 16,
+      "content_type": "text",
+      "anchor": "(Overfitting)"
+    },
+    "expected_answer": "It performs very well on training data and worse on new data.",
+    "tags": [
+      "paraphrase"
+    ],
+    "paraphrase_of": "T06"
+  },
+  {
+    "id": "P02",
+    "category": "text",
+    "question": "What is it called when a fitted model picks up quirks peculiar to its training examples instead of general patterns?",
+    "gold": {
+      "pdf_page": 16,
+      "content_type": "text",
+      "anchor": "(Overfitting)"
+    },
+    "expected_answer": "It performs very well on training data and worse on new data.",
+    "tags": [
+      "paraphrase"
+    ],
+    "paraphrase_of": "T06"
+  },
+  {
+    "id": "P03",
+    "category": "text",
+    "question": "Can learning accidental peculiarities of the training sample hurt performance on new data, and what is this problem called?",
+    "gold": {
+      "pdf_page": 16,
+      "content_type": "text",
+      "anchor": "(Overfitting)"
+    },
+    "expected_answer": "It performs very well on training data and worse on new data.",
+    "tags": [
+      "paraphrase"
+    ],
+    "paraphrase_of": "T06"
+  },
+  {
+    "id": "P04",
+    "category": "text",
+    "question": "What distinguishes knobs set by the practitioner from values fitted by the learner?",
+    "gold": {
+      "pdf_page": 8,
+      "content_type": "text",
+      "anchor": "Hyperparameter"
+    },
+    "expected_answer": "Parameters are learned from training data; hyperparameters are chosen and tuned on validation data.",
+    "tags": [
+      "paraphrase"
+    ],
+    "paraphrase_of": "T01"
+  },
+  {
+    "id": "P05",
+    "category": "text",
+    "question": "How does the add-one trick keep a previously unseen feature value from eliminating a possible class?",
+    "gold": {
+      "pdf_page": 31,
+      "content_type": "text",
+      "anchor": "Laplace (add-one) smoothing"
+    },
+    "expected_answer": "It prevents an unseen value from getting zero probability and ruling out the class.",
+    "tags": [
+      "paraphrase"
+    ],
+    "paraphrase_of": "T03"
+  },
+  {
+    "id": "P06",
+    "category": "table",
+    "question": "Which entries in the algorithm selection guide say that scaling to large datasets is slow?",
+    "gold": {
+      "pdf_page": 47,
+      "content_type": "table",
+      "anchor": "Table A.1.1"
+    },
+    "expected_answer": "k-NN and Kernel SVM.",
+    "tags": [
+      "paraphrase"
+    ],
+    "paraphrase_of": "TB01"
+  },
+  {
+    "id": "P07",
+    "category": "table",
+    "question": "In the comparison table, which penalty lets a model keep some coefficients at precisely zero?",
+    "gold": {
+      "pdf_page": 18,
+      "content_type": "table",
+      "anchor": "Table 3.5.1"
+    },
+    "expected_answer": "No. The comparison table gives no for Ridge and yes for Lasso.",
+    "tags": [
+      "paraphrase"
+    ],
+    "paraphrase_of": "TB02"
+  },
+  {
+    "id": "P08",
+    "category": "table",
+    "question": "What is the exact listed price for house number five in the toy table?",
+    "gold": {
+      "pdf_page": 6,
+      "content_type": "table",
+      "anchor": "Table 1.2.1"
+    },
+    "expected_answer": "268 thousand dollars.",
+    "tags": [
+      "paraphrase"
+    ],
+    "paraphrase_of": "TB07"
+  },
+  {
+    "id": "P09",
+    "category": "figure",
+    "question": "By how much does the AUC for the orange ROC trace exceed that of the blue trace in the figure?",
+    "gold": {
+      "pdf_page": 27,
+      "content_type": "figure",
+      "anchor": "Figure 5.3.1"
+    },
+    "expected_answer": "0.09.",
+    "tags": [
+      "paraphrase"
+    ],
+    "paraphrase_of": "F02"
+  },
+  {
+    "id": "P10",
+    "category": "figure",
+    "question": "What are the exact two coefficients printed next to the fitted line in the regression plot?",
+    "gold": {
+      "pdf_page": 16,
+      "content_type": "figure",
+      "anchor": "Figure 3.2.1"
+    },
+    "expected_answer": "Slope 1.91 and intercept 3.43.",
+    "tags": [
+      "paraphrase"
+    ],
+    "paraphrase_of": "F06"
+  },
+  {
+    "id": "P11",
+    "category": "formula",
+    "question": "What term must be deducted from the current parameters in the equation for one gradient step?",
+    "gold": {
+      "pdf_page": 13,
+      "content_type": "formula",
+      "anchor": "2.3.1"
+    },
+    "expected_answer": "Learning rate times gradient.",
+    "tags": [
+      "paraphrase"
+    ],
+    "paraphrase_of": "M02"
+  },
+  {
+    "id": "P12",
+    "category": "worked_example",
+    "question": "How many out of the 590 positive test results actually came from people with the disease in the book's example?",
+    "gold": {
+      "pdf_page": 11,
+      "content_type": "worked_example",
+      "anchor": "A medical test"
+    },
+    "expected_answer": "95 of the 590 positives, about 16%.",
+    "tags": [
+      "paraphrase"
+    ],
+    "paraphrase_of": "W02"
+  },
+  {
+    "id": "N01",
+    "category": "out_of_book",
+    "question": "What are the individual annual incomes, in dollars, of the five neighbours in the bank classification example?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": [
+      "out_of_book_extension"
+    ]
+  },
+  {
+    "id": "N02",
+    "category": "out_of_book",
+    "question": "List every exact coordinate pair for the 30 observations in the least-squares figure.",
+    "gold": null,
+    "expected_answer": null,
+    "tags": [
+      "out_of_book_extension"
+    ]
+  },
+  {
+    "id": "N03",
+    "category": "out_of_book",
+    "question": "What are the street addresses of all test participants in the medical worked example?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": [
+      "out_of_book_extension"
+    ]
+  },
+  {
+    "id": "N04",
+    "category": "out_of_book",
+    "question": "Which version number of scikit-learn did the authors install for the house-price demonstration?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": [
+      "out_of_book_extension"
+    ]
+  },
+  {
+    "id": "N05",
+    "category": "out_of_book",
+    "question": "In the validation-loss figure, what exact epoch number does the dashed early-stop marker represent?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": [
+      "out_of_book_extension"
+    ]
+  },
+  {
+    "id": "N06",
+    "category": "out_of_book",
+    "question": "What random seed generated the points shown in the k-NN crescents figure?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": [
+      "out_of_book_extension"
+    ]
+  },
+  {
+    "id": "N07",
+    "category": "out_of_book",
+    "question": "What are the source code repository and commit hash for the workflow diagram?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": [
+      "out_of_book_extension"
+    ]
+  },
+  {
+    "id": "N08",
+    "category": "out_of_book",
+    "question": "How many dollars of revenue did the retailer earn after it adopted the three k-means customer segments?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": [
+      "out_of_book_extension"
+    ]
+  },
+  {
+    "id": "N09",
+    "category": "out_of_book",
+    "question": "What accuracy did the digit classifier achieve before and after PCA, to two decimal places?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": [
+      "out_of_book_extension"
+    ]
+  },
+  {
+    "id": "N10",
+    "category": "out_of_book",
+    "question": "Who produced the first movie shown on the International Space Station?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": [
+      "out_of_book_extension"
+    ]
+  },
+  {
+    "id": "N11",
+    "category": "out_of_book",
+    "question": "How many millimetres of rain fell in Dhaka on 1 January 2010?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": [
+      "out_of_book_extension"
+    ]
+  },
+  {
+    "id": "N12",
+    "category": "out_of_book",
+    "question": "What exact negative-side slope did the authors use for the Leaky ReLU curve?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": [
+      "out_of_book_extension"
+    ]
+  }
+]

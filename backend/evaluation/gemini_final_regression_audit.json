@@ -1,0 +1,120 @@
+{
+  "runs": [
+    {
+      "report": "gemini_final_regression_78.json",
+      "audit": {
+        "answerable_questions": 42,
+        "answerable_answered": 17,
+        "single_source_answers": 15,
+        "verified_citations": 20,
+        "verified_quotes": 25,
+        "answers_with_qualified_percentages": 0,
+        "checked_approximate_percentages": 0,
+        "multiple_source_answers": 2,
+        "unsupported_questions": 36,
+        "unsupported_refusals": 36,
+        "unsupported_blocked_before_api": 36,
+        "critical_unsupported_blocked": 4
+      },
+      "statuses": {
+        "answered": 17,
+        "gemini_api_error": 24,
+        "missing_approximation": 1,
+        "no_qualifying_parent": 7,
+        "requested_detail_unsupported": 29
+      },
+      "api_seconds": {
+        "mean": 0.6866,
+        "median": 0.1672,
+        "max": 2.2702
+      }
+    },
+    {
+      "report": "gemini_final_regression_retries.json",
+      "audit": {
+        "answerable_questions": 25,
+        "answerable_answered": 18,
+        "single_source_answers": 18,
+        "verified_citations": 18,
+        "verified_quotes": 22,
+        "answers_with_qualified_percentages": 1,
+        "checked_approximate_percentages": 1
+      },
+      "statuses": {
+        "answered": 18,
+        "unverified_citation": 1,
+        "gemini_api_error": 3,
+        "model_insufficient": 2,
+        "unsupported_number": 1
+      },
+      "api_seconds": {
+        "mean": 1.4124,
+        "median": 1.401,
+        "max": 1.988
+      }
+    },
+    {
+      "report": "gemini_final_regression_targeted_retries.json",
+      "audit": {
+        "answerable_questions": 5,
+        "answerable_answered": 5,
+        "single_source_answers": 5,
+        "verified_citations": 5,
+        "verified_quotes": 5,
+        "answers_with_qualified_percentages": 0,
+        "checked_approximate_percentages": 0
+      },
+      "statuses": {
+        "answered": 5
+      },
+      "api_seconds": {
+        "mean": 1.5887,
+        "median": 1.5241,
+        "max": 1.9291
+      }
+    }
+  ],
+  "latest_result_per_question": {
+    "answerable_questions": 42,
+    "answerable_answered": 40,
+    "single_source_answers": 38,
+    "verified_citations": 43,
+    "verified_quotes": 52,
+    "answers_with_qualified_percentages": 1,
+    "checked_approximate_percentages": 1,
+    "multiple_source_answers": 2,
+    "unsupported_questions": 36,
+    "unsupported_refusals": 36,
+    "unsupported_blocked_before_api": 36,
+    "critical_unsupported_blocked": 4
+  },
+  "provider_errors_across_runs": {
+    "429": 24,
+    "503": 3
+  },
+  "inference_calls": 72,
+  "aggregate_api_ms": {
+    "all_mean": 1001,
+    "all_median": 1273,
+    "answered_median": 1407,
+    "maximum": 2270
+  },
+  "mocked_tests": {
+    "generator": 18,
+    "offline_suite": 53,
+    "live_tests_skipped_in_offline_suite": 1,
+    "invalid_id_only_and_mixed_valid_invalid": "rejected with empty citations"
+  },
+  "manual_review": {
+    "note": "Verified source details and requested answer content separately from provider and validation failures.",
+    "fully_correct": 39,
+    "correct_with_wording_qualification": {
+      "P07": "The answer attributes the comparison to the table, but could preserve the capability qualifier: Lasso can set some weights exactly to zero."
+    },
+    "unanswered": {
+      "W01": "Computed house price requires the planned calculator.",
+      "P09": "Computed difference of 0.09 from the two ROC AUC values requires arithmetic."
+    }
+  },
+  "additional_quota_probe_calls": 1
+}

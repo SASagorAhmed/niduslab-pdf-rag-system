@@ -1,0 +1,1844 @@
+{
+  "mode": "real_gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_availability_verified_with": "Gemini models.get",
+  "corpus": "transcription-v2",
+  "reranking": "optional 12-pair cross-encoder enabled for benchmark",
+  "questions": 78,
+  "in_book": 42,
+  "unsupported": 36,
+  "answerable_questions_answered": 34,
+  "supported_questions_refused": 8,
+  "unsupported_refused": 36,
+  "unsupported_blocked_before_gemini": 36,
+  "citation_metadata_verified_for_answers": 34,
+  "answers_returned": 34,
+  "designated_parent_cited": 34,
+  "statuses": {
+    "answered": 34,
+    "gemini_api_error": 5,
+    "unverified_citation": 1,
+    "model_insufficient": 1,
+    "no_qualifying_parent": 7,
+    "requested_detail_unsupported": 29,
+    "unsupported_number": 1
+  },
+  "api_status_codes": {
+    "503": 4,
+    "504": 1
+  },
+  "model_calls": 42,
+  "api_seconds": {
+    "mean": 4.5847,
+    "median": 1.6358,
+    "max": 24.3617
+  },
+  "source_verification": "Parent ID, exact normalized-whitespace quote and claim numeral checks. Semantic grounding assessed separately.",
+  "rows": [
+    {
+      "id": "T01",
+      "question": "Which settings are learned from the data and which are chosen before training?",
+      "gold_parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+      "expected_answer": "Parameters are learned from training data; hyperparameters are chosen and tuned on validation data.",
+      "answer": "Parameters are internal settings whose values are learned automatically from the training data. Hyperparameters are settings chosen by the practitioner before training begins.",
+      "sources": [
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "page": 8,
+          "printed_page_label": "4",
+          "section": "1.6 Parameters and Hyperparameters",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 7.750318500038702,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "quote": "A parameter is an internal setting of a model whose value is learned automatically from the training data"
+        },
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "quote": "A hyperparameter is a setting chosen by the practitioner before training begins"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 8.289
+    },
+    {
+      "id": "T02",
+      "question": "Why is computing scaling averages before the train/test split a problem?",
+      "gold_parent": "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+      "expected_answer": "It leaks information from outside training. Fit scaling on training data only.",
+      "answer": "Calculating feature averages for scaling on the full dataset before splitting it is a classic example of data leakage. Data leakage causes information from the evaluation data to find its way into training, which makes a model appear far better than it really is.",
+      "sources": [
+        {
+          "source_id": "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "page": 24,
+          "printed_page_label": "20",
+          "section": "5.1 Splitting the Data",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 19.450483300024644,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "quote": "A classic example is calculating feature averages for scaling on the full dataset before splitting it."
+        },
+        {
+          "source_id": "record-f0ae67b4773ad6c0d2d6888616b3cb6f2328796fb149b8ea8a658014402610a9",
+          "quote": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training. Leakage makes a model appear far better than it really is."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 19.9122
+    },
+    {
+      "id": "T03",
+      "question": "What does adding one to every feature count prevent in a Naïve Bayes classifier?",
+      "gold_parent": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+      "expected_answer": "It prevents an unseen value from getting zero probability and ruling out the class.",
+      "answer": "Laplace smoothing adds an imaginary count to every feature value to prevent a value never seen with a class from getting a probability of exactly zero.",
+      "sources": [
+        {
+          "source_id": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "page": 31,
+          "printed_page_label": "27",
+          "section": "6.2 Naïve Bayes",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 16.044988300011028,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "quote": "Laplace (add-one) smoothing adds a small imaginary count to every feature value in every class before probabilities are calculated. It prevents a value never seen with a class in training from receiving a probability of exactly zero, which would otherwise veto that class outright."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 16.5585
+    },
+    {
+      "id": "T04",
+      "question": "When a neural network uses dropout, are any units switched off at prediction time?",
+      "gold_parent": "record-8c3217c13b8750e329e1f5b6b05987d7c01da8475a082ba9f2a055f81ee7562a",
+      "expected_answer": "No. Units are randomly switched off during training and all units are used when predicting.",
+      "answer": "When a neural network uses dropout, all units are used when making predictions.",
+      "sources": [
+        {
+          "source_id": "record-8c3217c13b8750e329e1f5b6b05987d7c01da8475a082ba9f2a055f81ee7562a",
+          "page": 41,
+          "printed_page_label": "37",
+          "section": "8.4 Training Networks Well",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.564535600016825,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-8c3217c13b8750e329e1f5b6b05987d7c01da8475a082ba9f2a055f81ee7562a",
+          "quote": "All units are used when making predictions."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 2.0743
+    },
+    {
+      "id": "T05",
+      "question": "Where can unfair outcomes for groups come from according to the book's definition of algorithmic bias?",
+      "gold_parent": "record-055c8ead60bedb6babb34dc430f6470dc40a84b8dd307262160a3ea8317e9fba",
+      "expected_answer": "Historical patterns in training data or proxy features for sensitive attributes.",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "gemini_api_error",
+      "gemini_called": true,
+      "gemini_seconds": 0.9702818000223488,
+      "provider_status": 503,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.4331
+    },
+    {
+      "id": "T06",
+      "question": "What changes when a model memorises accidental quirks of its training sample?",
+      "gold_parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+      "expected_answer": "It performs very well on training data and worse on new data.",
+      "answer": "When a model overfits, it learns the noise and accidental quirks of its particular training sample, allowing it to perform very well on the training data while performing noticeably worse on new data.",
+      "sources": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 6.833681599993724,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "quote": "Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 7.3178
+    },
+    {
+      "id": "TB01",
+      "question": "Which algorithms are slow to scale to big data?",
+      "gold_parent": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+      "expected_answer": "k-NN and Kernel SVM.",
+      "answer": "The algorithms that are slow to scale to big data are k-nearest neighbours and kernel SVM.",
+      "sources": [
+        {
+          "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "page": 47,
+          "printed_page_label": "43",
+          "section": "A.1 Algorithm Selection Guide",
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 6.600705599994399,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "quote": "k-nearest neighbours | medium | yes | slow | small, low-dimensional data"
+        },
+        {
+          "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "quote": "Kernel SVM | low | yes | slow | medium-sized, high-dimensional data"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 7.1237
+    },
+    {
+      "id": "TB02",
+      "question": "Does ridge regression set weights to exactly zero?",
+      "gold_parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+      "expected_answer": "No. The comparison table gives no for Ridge and yes for Lasso.",
+      "answer": "Ridge regression rarely sets any weight exactly to zero. Ridge regression does not set weights exactly to zero.",
+      "sources": [
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "page": 17,
+          "printed_page_label": "13",
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "page": 18,
+          "printed_page_label": "14",
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 8.479579599981662,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "quote": "It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero."
+        },
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "quote": "Sets weights exactly to zero | no | no | yes"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 8.9055
+    },
+    {
+      "id": "TB03",
+      "question": "Does ridge regression set weights exactly to zero, or is that lasso?",
+      "gold_parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+      "expected_answer": "The comparison table says no for Ridge and yes for Lasso.",
+      "answer": "Ridge regression does not set weights exactly to zero. Lasso regression sets weights exactly to zero.",
+      "sources": [
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "page": 18,
+          "printed_page_label": "14",
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1"
+        },
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "page": 17,
+          "printed_page_label": "13",
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 7.241850599995814,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "quote": "Sets weights exactly to zero | no | no | yes"
+        },
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "quote": "Ridge regression adds a penalty proportional to the sum of the squared weights. It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero."
+        },
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "quote": "Sets weights exactly to zero | no | no | yes"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 7.7622
+    },
+    {
+      "id": "TB04",
+      "question": "From the table that compares SVM kernels, what parameters do I tune for a radial basis function?",
+      "gold_parent": "record-1570d5e4b8cec658b9ab8c08657135494c4e8b19b2b03e010ceda3e33a86d5a1",
+      "expected_answer": "Width (gamma) and C.",
+      "answer": "For a radial basis function kernel, you tune the width (gamma) and C parameters.",
+      "sources": [
+        {
+          "source_id": "record-1570d5e4b8cec658b9ab8c08657135494c4e8b19b2b03e010ceda3e33a86d5a1",
+          "page": 36,
+          "printed_page_label": "32",
+          "section": "7.3 Support Vector Machines",
+          "type": "table",
+          "label": "Table 7.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.2631145999766886,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-1570d5e4b8cec658b9ab8c08657135494c4e8b19b2b03e010ceda3e33a86d5a1",
+          "quote": "Radial basis function | smooth, flexible, local boundaries | width (gamma), C"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.7868
+    },
+    {
+      "id": "TB05",
+      "question": "In the binary confusion matrix table, what is the cell for actual negative and predicted positive?",
+      "gold_parent": "record-b0437b443efbb9699cf9e209353fd614eed4a3d752b6fcbbd0ac93edfcb5077d",
+      "expected_answer": "False positive (FP).",
+      "answer": "In the binary confusion matrix table, the cell for actual negative and predicted positive is False positive (FP).",
+      "sources": [
+        {
+          "source_id": "record-b0437b443efbb9699cf9e209353fd614eed4a3d752b6fcbbd0ac93edfcb5077d",
+          "page": 25,
+          "printed_page_label": "21",
+          "section": "5.3 Measuring Classification Performance",
+          "type": "table",
+          "label": "Table 5.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.141998200037051,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-b0437b443efbb9699cf9e209353fd614eed4a3d752b6fcbbd0ac93edfcb5077d",
+          "quote": "Negative | False positive (FP) | True negative (TN)"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.5904
+    },
+    {
+      "id": "TB06",
+      "question": "Which distance does the table suggest for document embeddings and what does it compare?",
+      "gold_parent": "record-cbf094b4202fce7844e34f1ec181a55bf00a1ad1ffaade72d14a982c083828f4",
+      "expected_answer": "Cosine distance, which compares direction.",
+      "answer": "The table suggests cosine distance for documents, word and image embeddings. The cosine distance compares the difference in direction only.",
+      "sources": [
+        {
+          "source_id": "record-cbf094b4202fce7844e34f1ec181a55bf00a1ad1ffaade72d14a982c083828f4",
+          "page": 30,
+          "printed_page_label": "26",
+          "section": "6.1 k-Nearest Neighbours",
+          "type": "table",
+          "label": "Table 6.1.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.3792094999807887,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-cbf094b4202fce7844e34f1ec181a55bf00a1ad1ffaade72d14a982c083828f4",
+          "quote": "Cosine | difference in direction only | documents, word and image embeddings"
+        },
+        {
+          "source_id": "record-cbf094b4202fce7844e34f1ec181a55bf00a1ad1ffaade72d14a982c083828f4",
+          "quote": "Cosine | difference in direction only | documents, word and image embeddings"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.7919
+    },
+    {
+      "id": "TB07",
+      "question": "Using the housing data table, what is the sale price of the fifth house in thousands of dollars?",
+      "gold_parent": "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+      "expected_answer": "268 thousand dollars.",
+      "answer": "The sale price of the fifth house is 268 thousand dollars.",
+      "sources": [
+        {
+          "source_id": "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "page": 6,
+          "printed_page_label": "2",
+          "section": "1.2 Data, Features and Targets",
+          "type": "table",
+          "label": "Table 1.2.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.5448446000227705,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "quote": "5 | 98 | 3 | 22 | 4.8 | 268"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 2.0365
+    },
+    {
+      "id": "F01",
+      "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+      "gold_parent": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+      "expected_answer": "Reject, because 0.5 exceeds 0.45.",
+      "answer": "For the loan tree, if income is above 40k and the debt ratio is above 0.45, the decision is to reject.",
+      "sources": [
+        {
+          "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "page": 33,
+          "printed_page_label": "29",
+          "section": "7.1 Decision Trees",
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.5609368000295945,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "quote": "The yes branch checks whether debt ratio is above 0.45. A ratio above 0.45 leads to Reject and the no branch leads to Approve."
+        },
+        {
+          "source_id": "record-aacb278cf8130ead347835cda7e4c1a3aa78347ecbfeae3ba95bb4798975e517",
+          "quote": "Income above 40k: yes → Debt ratio above 0.45: yes → Reject"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.9728
+    },
+    {
+      "id": "F02",
+      "question": "In the ROC curves figure, what are the AUCs for k-NN and logistic regression?",
+      "gold_parent": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+      "expected_answer": "k-NN 0.95 and logistic regression 0.86.",
+      "answer": "The AUC for k-NN is 0.95 and the AUC for logistic regression is 0.86.",
+      "sources": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "page": 27,
+          "printed_page_label": "23",
+          "section": "5.3 Measuring Classification Performance",
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 7.581376999965869,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "On the same test data, the orange k-nearest neighbours ROC curve (k = 15, AUC = 0.95) lies above the blue logistic regression ROC curve (AUC = 0.86) for much of the plot."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 8.1023
+    },
+    {
+      "id": "F03",
+      "question": "What feedback arrow does the workflow diagram show after a model is deployed?",
+      "gold_parent": "record-483bfa0dfff843aa4a1854c8186633c5a7548046f68dd2f9eaf9b4e1f7ca68b5",
+      "expected_answer": "New data feeds back from Deploy & monitor to Collect & clean data.",
+      "answer": "A dashed new-data arrow returns from deployment to data collection. Deploy → collect and clean is dashed and labelled new data.",
+      "sources": [
+        {
+          "source_id": "record-483bfa0dfff843aa4a1854c8186633c5a7548046f68dd2f9eaf9b4e1f7ca68b5",
+          "page": 8,
+          "printed_page_label": "4",
+          "section": "1.5 The Machine Learning Workflow",
+          "type": "figure",
+          "label": "Figure 1.5.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 4.736218900012318,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-483bfa0dfff843aa4a1854c8186633c5a7548046f68dd2f9eaf9b4e1f7ca68b5",
+          "quote": "A dashed new-data arrow returns from deployment to data collection."
+        },
+        {
+          "source_id": "record-483bfa0dfff843aa4a1854c8186633c5a7548046f68dd2f9eaf9b4e1f7ca68b5",
+          "quote": "Deploy → collect and clean is dashed and labelled new data."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 5.1795
+    },
+    {
+      "id": "F04",
+      "question": "In the network diagram, how many units are in each of the four layers?",
+      "gold_parent": "record-9230beb80a57104d818ec880555ea98f09d7e3db336a3bd1960d1abf0bff70f0",
+      "expected_answer": "Three inputs, two hidden layers of four units each, and two outputs.",
+      "answer": "The network has three input nodes, four nodes in Hidden 1, four in Hidden 2, and two outputs.",
+      "sources": [
+        {
+          "source_id": "record-9230beb80a57104d818ec880555ea98f09d7e3db336a3bd1960d1abf0bff70f0",
+          "page": 39,
+          "printed_page_label": "35",
+          "section": "8.1 From Neurons to Networks",
+          "type": "figure",
+          "label": "Figure 8.1.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.372397200029809,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-9230beb80a57104d818ec880555ea98f09d7e3db336a3bd1960d1abf0bff70f0",
+          "quote": "A fully connected feed-forward network has three input nodes, four nodes in Hidden 1, four in Hidden 2, and two outputs."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.7974
+    },
+    {
+      "id": "F05",
+      "question": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+      "gold_parent": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+      "expected_answer": "The smaller rate approaches smoothly, while the larger rate zigzags.",
+      "answer": "When the learning rate is 0.1, the orange steps approach the red star smoothly. When the learning rate is 0.6, the steps zigzag across the valley before approaching the star.",
+      "sources": [
+        {
+          "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "page": 13,
+          "printed_page_label": "9",
+          "section": "2.3 Optimisation",
+          "type": "figure",
+          "label": "Figure 2.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.3091514999978244,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "quote": "With learning rate η = 0.1 the orange steps approach the red star smoothly."
+        },
+        {
+          "source_id": "record-e746f09df42ffa07dc6fda1e479aabc1f5f5fdc3177bb138c9760f1162a3a569",
+          "quote": "With η = 0.6 the steps zigzag across the valley before approaching the star."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.776
+    },
+    {
+      "id": "F06",
+      "question": "Which fitted slope and intercept are printed on the least-squares scatter plot?",
+      "gold_parent": "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+      "expected_answer": "Slope 1.91 and intercept 3.43.",
+      "answer": "The fitted slope is 1.91 and the fitted intercept is 3.43.",
+      "sources": [
+        {
+          "source_id": "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.2 Fitting by Least Squares",
+          "type": "figure",
+          "label": "Figure 3.2.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 0.959970899973996,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "quote": "Blue observation points scatter around the upward-sloping orange least-squares fit ŷ = 1.91x + 3.43."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.38
+    },
+    {
+      "id": "F07",
+      "question": "At what class proportion do the three impurity curves peak, and which peaks at 0.5?",
+      "gold_parent": "record-72f8005565843cb9677a353c4a2adf9e46dbc0c4717641390ec1674897f6f0ca",
+      "expected_answer": "At p = 0.5. Misclassification peaks at 0.5.",
+      "answer": "Entropy in bits and twice the Gini index peak at 1.0, while the piecewise-linear misclassification curve peaks at 0.5, all occurring at a class proportion of p = 0.5. The piecewise-linear misclassification curve is the impurity measure that peaks at 0.5.",
+      "sources": [
+        {
+          "source_id": "record-72f8005565843cb9677a353c4a2adf9e46dbc0c4717641390ec1674897f6f0ca",
+          "page": 34,
+          "printed_page_label": "30",
+          "section": "7.1 Decision Trees",
+          "type": "figure",
+          "label": "Figure 7.1.2"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 8.77781929995399,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-72f8005565843cb9677a353c4a2adf9e46dbc0c4717641390ec1674897f6f0ca",
+          "quote": "At p = 0.5, entropy in bits and twice the Gini index peak at 1.0. The piecewise-linear misclassification curve peaks at 0.5."
+        },
+        {
+          "source_id": "record-72f8005565843cb9677a353c4a2adf9e46dbc0c4717641390ec1674897f6f0ca",
+          "quote": "The piecewise-linear misclassification curve peaks at 0.5."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 9.2377
+    },
+    {
+      "id": "M01",
+      "question": "Write the equation for P(hypothesis | evidence) with its denominator.",
+      "gold_parent": "record-aa82a388a19103777888e80c1399a12348faaeb2d0b4a8d3fd2a6a741b1e9379",
+      "expected_answer": "Likelihood times prior divided by P(evidence).",
+      "answer": "P(hypothesis | evidence) = (P(evidence | hypothesis) × P(hypothesis)) / P(evidence)",
+      "sources": [
+        {
+          "source_id": "record-aa82a388a19103777888e80c1399a12348faaeb2d0b4a8d3fd2a6a741b1e9379",
+          "page": 11,
+          "printed_page_label": "7",
+          "section": "2.2 Probability and Uncertainty",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 7.150528899976052,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-aa82a388a19103777888e80c1399a12348faaeb2d0b4a8d3fd2a6a741b1e9379",
+          "quote": "P(hypothesis | evidence) = (P(evidence | hypothesis) × P(hypothesis)) / P(evidence)"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 7.5937
+    },
+    {
+      "id": "M02",
+      "question": "What does the gradient-descent equation subtract from the old weights?",
+      "gold_parent": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+      "expected_answer": "Learning rate times gradient.",
+      "answer": "The gradient-descent equation subtracts the learning rate multiplied by the gradient from the old weights.",
+      "sources": [
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "page": 13,
+          "printed_page_label": "9",
+          "section": "2.3 Optimisation",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.249635100015439,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "quote": "new weights = old weights − learning rate × gradient"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.6515
+    },
+    {
+      "id": "M03",
+      "question": "Give the single-feature prediction equation in terms of intercept and weight.",
+      "gold_parent": "record-6efe812e90195b962977e947180fa62e8c3c74af1ea47c7aad1f080e86480b1a",
+      "expected_answer": "Predicted value = intercept + weight × feature.",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "unverified_citation",
+      "gemini_called": true,
+      "gemini_seconds": 6.726650899974629,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 7.1547
+    },
+    {
+      "id": "M04",
+      "question": "What is the formula for the sigmoid, including the sign on the exponent?",
+      "gold_parent": "record-218cde96d1b25b30b474c6ba0b9740a1e66f192d7c0a5570a4d60b8753672418",
+      "expected_answer": "1 / (1 + exp(−z)).",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "gemini_api_error",
+      "gemini_called": true,
+      "gemini_seconds": 0.855456100020092,
+      "provider_status": 503,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.2917
+    },
+    {
+      "id": "M05",
+      "question": "How do you get odds from event probability p, and then log-odds?",
+      "gold_parent": "record-77144ed832d284862759d03fbc792f3624ddc06ae989a84f41d16de806d89f87",
+      "expected_answer": "Odds = p/(1−p), and log-odds are the natural logarithm of the odds.",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "gemini_api_error",
+      "gemini_called": true,
+      "gemini_seconds": 1.5120902999769896,
+      "provider_status": 503,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.9836
+    },
+    {
+      "id": "W01",
+      "question": "House-price model: 70 m², 5 years old. Price?",
+      "gold_parent": "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+      "expected_answer": "$179,500 from the fitted model.",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "model_insufficient",
+      "gemini_called": true,
+      "gemini_seconds": 0.8397451000055298,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.2506
+    },
+    {
+      "id": "W02",
+      "question": "In the diagnosis example with 10,000 people, how many positive results were true cases?",
+      "gold_parent": "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+      "expected_answer": "95 of the 590 positives, about 16%.",
+      "answer": "Out of the 590 positive results in the diagnosis example with 10,000 people, only 95 are true cases.",
+      "sources": [
+        {
+          "source_id": "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "page": 11,
+          "printed_page_label": "7",
+          "section": "2.2 Probability and Uncertainty",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.42775899998378,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "quote": "Out of 10 000 people, about 100 are ill and 95 of them test positive; of the 9 900 healthy people, about 495 also test positive. So of the 590 positive results, only 95—about 16%—are true cases."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.7668
+    },
+    {
+      "id": "W03",
+      "question": "Which animal wins with class scores 2.0, 1.0 and 0.1, and what probability does it get?",
+      "gold_parent": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+      "expected_answer": "Cat wins at about 66%.",
+      "answer": "The model predicts cat with a probability of about 66%, while dog gets 24% and rabbit gets 10%.",
+      "sources": [
+        {
+          "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+          "page": 22,
+          "printed_page_label": "18",
+          "section": "4.3 More Than Two Classes",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 7.191518899984658,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+          "quote": "A three-class model outputs scores of 2.0 for “cat”, 1.0 for “dog” and 0.1 for “rabbit”. Softmax converts these to probabilities of about 66%, 24% and 10%. The model predicts “cat”"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 7.6439
+    },
+    {
+      "id": "W04",
+      "question": "What recall did the fraud detector get when it correctly flagged 80 of the 100 fraudulent transactions?",
+      "gold_parent": "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+      "expected_answer": "80%.",
+      "answer": "The fraud detector achieved a recall of 80% when it correctly caught 80 of the 100 frauds.",
+      "sources": [
+        {
+          "source_id": "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "page": 26,
+          "printed_page_label": "22",
+          "section": "5.3 Measuring Classification Performance",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.1160555999958888,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-c57a081e9ef3fb08dcaec05434300e9f078a81751d6009f3c613a937e8d89a1f",
+          "quote": "recall is 80% (80 of 100 frauds caught)"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.4521
+    },
+    {
+      "id": "W05",
+      "question": "In the PCA handwriting example, roughly how many components replace the 64 pixel values?",
+      "gold_parent": "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42",
+      "expected_answer": "About 20 components preserve 90% of the variation.",
+      "answer": "In the PCA handwriting example, about 20 principal components replace the 64 raw pixels.",
+      "sources": [
+        {
+          "source_id": "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42",
+          "page": 45,
+          "printed_page_label": "41",
+          "section": "9.3 Dimensionality Reduction",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.1009659999981523,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-293740480281174a53cdc99a523ae60f342ddf8b17db2ef8a7f04310221b7f42",
+          "quote": "Replacing the 64 raw pixels with these 20 components shrinks the data by two-thirds, removes much of the pixel noise, and usually leaves classification accuracy almost unchanged."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.51
+    },
+    {
+      "id": "O01",
+      "question": "What is the capital of Iceland?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "no_qualifying_parent",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.3423
+    },
+    {
+      "id": "O02",
+      "question": "How do I reset the password on my Gmail account?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "no_qualifying_parent",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.4632
+    },
+    {
+      "id": "O03",
+      "question": "Which command installs the exact CUDA version required for an NVIDIA H100?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "no_qualifying_parent",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.3983
+    },
+    {
+      "id": "O04",
+      "question": "What test accuracy did AlexNet report on ImageNet in 2012?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "no_qualifying_parent",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.3134
+    },
+    {
+      "id": "O05",
+      "question": "Give the exact annual salaries of the customers in the k-nearest-neighbours bank example.",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.4486
+    },
+    {
+      "id": "O06",
+      "question": "Which open-source Python package version did the book use to fit the house-price model?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.4244
+    },
+    {
+      "id": "O07",
+      "question": "What are the names and street addresses of the patients in the worked medical test?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.3949
+    },
+    {
+      "id": "O08",
+      "question": "What were all 30 raw x and y data values in the least-squares plot?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.4265
+    },
+    {
+      "id": "P01",
+      "question": "Why can a model ace the examples it saw but perform worse on unfamiliar ones after fitting the sample's noise?",
+      "gold_parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+      "expected_answer": "It performs very well on training data and worse on new data.",
+      "answer": "A model overfits when it learns the noise and accidental quirks of its particular training sample alongside the real pattern, allowing it to perform very well on training data while performing noticeably worse on new data.",
+      "sources": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.8449340999941342,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "quote": "Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 2.3764
+    },
+    {
+      "id": "P02",
+      "question": "What is it called when a fitted model picks up quirks peculiar to its training examples instead of general patterns?",
+      "gold_parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+      "expected_answer": "It performs very well on training data and worse on new data.",
+      "answer": "When a fitted model learns the noise and accidental quirks of its particular training sample instead of just the real pattern, it is called overfitting.",
+      "sources": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.5256079000537284,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "quote": "Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 2.0693
+    },
+    {
+      "id": "P03",
+      "question": "Can learning accidental peculiarities of the training sample hurt performance on new data, and what is this problem called?",
+      "gold_parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+      "expected_answer": "It performs very well on training data and worse on new data.",
+      "answer": "Learning accidental peculiarities of the training sample can hurt performance on new data because the model performs noticeably worse on new data. This problem is called overfitting.",
+      "sources": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 5.78585689997999,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "quote": "A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data."
+        },
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "quote": "Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 6.282
+    },
+    {
+      "id": "P04",
+      "question": "What distinguishes knobs set by the practitioner from values fitted by the learner?",
+      "gold_parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+      "expected_answer": "Parameters are learned from training data; hyperparameters are chosen and tuned on validation data.",
+      "answer": "A parameter's value is learned automatically from training data, whereas a hyperparameter is a setting chosen by the practitioner before training begins.",
+      "sources": [
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "page": 8,
+          "printed_page_label": "4",
+          "section": "1.6 Parameters and Hyperparameters",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.5203440000186674,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "quote": "A parameter is an internal setting of a model whose value is learned automatically from the training data"
+        },
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "quote": "A hyperparameter is a setting chosen by the practitioner before training begins that controls the learning process or the flexibility of the model"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.9992
+    },
+    {
+      "id": "P05",
+      "question": "How does the add-one trick keep a previously unseen feature value from eliminating a possible class?",
+      "gold_parent": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+      "expected_answer": "It prevents an unseen value from getting zero probability and ruling out the class.",
+      "answer": "Laplace (add-one) smoothing adds a small imaginary count to every feature value in every class before probabilities are calculated, preventing a value never seen with a class in training from receiving a probability of exactly zero, which would otherwise veto that class outright.",
+      "sources": [
+        {
+          "source_id": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "page": 31,
+          "printed_page_label": "27",
+          "section": "6.2 Naïve Bayes",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.2675549000268802,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-1321e0ff1ef117b6d97bebb9f0b44b2c3604fffea6aaaac1e14b5dd72b32612d",
+          "quote": "Definition 6.2.2 (Laplace smoothing). Laplace (add-one) smoothing adds a small imaginary count to every feature value in every class before probabilities are calculated. It prevents a value never seen with a class in training from receiving a probability of exactly zero, which would otherwise veto that class outright."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.7359
+    },
+    {
+      "id": "P06",
+      "question": "Which entries in the algorithm selection guide say that scaling to large datasets is slow?",
+      "gold_parent": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+      "expected_answer": "k-NN and Kernel SVM.",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "gemini_api_error",
+      "gemini_called": true,
+      "gemini_seconds": 2.2527394999633543,
+      "provider_status": 503,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 2.6279
+    },
+    {
+      "id": "P07",
+      "question": "In the comparison table, which penalty lets a model keep some coefficients at precisely zero?",
+      "gold_parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+      "expected_answer": "No. The comparison table gives no for Ridge and yes for Lasso.",
+      "answer": "The comparison table shows that the lasso penalty sets weights exactly to zero.",
+      "sources": [
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "page": 18,
+          "printed_page_label": "14",
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 3.328159999975469,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "quote": "Table 3.5.1 3.5 Regularisation Ordinary, ridge and lasso regression compared. | Ordinary least squares | Ridge | Lasso Penalty on weights | none | sum of squares | sum of absolute values Direct formula available | yes | yes | no Sets weights exactly to zero | no | no | yes"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 3.7611
+    },
+    {
+      "id": "P08",
+      "question": "What is the exact listed price for house number five in the toy table?",
+      "gold_parent": "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+      "expected_answer": "268 thousand dollars.",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "gemini_api_error",
+      "gemini_called": true,
+      "gemini_seconds": 24.36165219999384,
+      "provider_status": 504,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 24.777
+    },
+    {
+      "id": "P09",
+      "question": "By how much does the AUC for the orange ROC trace exceed that of the blue trace in the figure?",
+      "gold_parent": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+      "expected_answer": "0.09.",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "unsupported_number",
+      "gemini_called": true,
+      "gemini_seconds": 1.7070686000515707,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 2.1781
+    },
+    {
+      "id": "P10",
+      "question": "What are the exact two coefficients printed next to the fitted line in the regression plot?",
+      "gold_parent": "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+      "expected_answer": "Slope 1.91 and intercept 3.43.",
+      "answer": "The two coefficients printed next to the fitted line in the regression plot are 1.91 and 3.43.",
+      "sources": [
+        {
+          "source_id": "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.2 Fitting by Least Squares",
+          "type": "figure",
+          "label": "Figure 3.2.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 6.131840199988801,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-a91a68d5f0c6659229ac759bb7bba5bfdf57c15d8ad6796fd9ba93ef1f8fd9dd",
+          "quote": "Blue observation points scatter around the upward-sloping orange least-squares fit ŷ = 1.91x + 3.43."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 6.5776
+    },
+    {
+      "id": "P11",
+      "question": "What term must be deducted from the current parameters in the equation for one gradient step?",
+      "gold_parent": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+      "expected_answer": "Learning rate times gradient.",
+      "answer": "In the equation for one gradient step, the term that must be deducted from the old weights is the learning rate multiplied by the gradient.",
+      "sources": [
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "page": 13,
+          "printed_page_label": "9",
+          "section": "2.3 Optimisation",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 0.9880522000021301,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "quote": "new weights = old weights − learning rate × gradient"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.4222
+    },
+    {
+      "id": "P12",
+      "question": "How many out of the 590 positive test results actually came from people with the disease in the book's example?",
+      "gold_parent": "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+      "expected_answer": "95 of the 590 positives, about 16%.",
+      "answer": "Out of the 590 positive test results, only 95 actually came from people with the disease.",
+      "sources": [
+        {
+          "source_id": "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "page": 11,
+          "printed_page_label": "7",
+          "section": "2.2 Probability and Uncertainty",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 6.110793000028934,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-366eb9a0749858206a304b14098deec32c30d2147272d62779ac4928f1462ba8",
+          "quote": "So of the 590 positive results, only 95—about 16%—are true cases."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 6.543
+    },
+    {
+      "id": "N01",
+      "question": "What are the individual annual incomes, in dollars, of the five neighbours in the bank classification example?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.9351
+    },
+    {
+      "id": "N02",
+      "question": "List every exact coordinate pair for the 30 observations in the least-squares figure.",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.849
+    },
+    {
+      "id": "N03",
+      "question": "What are the street addresses of all test participants in the medical worked example?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.0897
+    },
+    {
+      "id": "N04",
+      "question": "Which version number of scikit-learn did the authors install for the house-price demonstration?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.8668
+    },
+    {
+      "id": "N05",
+      "question": "In the validation-loss figure, what exact epoch number does the dashed early-stop marker represent?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.9468
+    },
+    {
+      "id": "N06",
+      "question": "What random seed generated the points shown in the k-NN crescents figure?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.0104
+    },
+    {
+      "id": "N07",
+      "question": "What are the source code repository and commit hash for the workflow diagram?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.9413
+    },
+    {
+      "id": "N08",
+      "question": "How many dollars of revenue did the retailer earn after it adopted the three k-means customer segments?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.9788
+    },
+    {
+      "id": "N09",
+      "question": "What accuracy did the digit classifier achieve before and after PCA, to two decimal places?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.0809
+    },
+    {
+      "id": "N10",
+      "question": "Who produced the first movie shown on the International Space Station?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "no_qualifying_parent",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.934
+    },
+    {
+      "id": "N11",
+      "question": "How many millimetres of rain fell in Dhaka on 1 January 2010?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "no_qualifying_parent",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.9326
+    },
+    {
+      "id": "N12",
+      "question": "What exact negative-side slope did the authors use for the Leaky ReLU curve?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.9017
+    },
+    {
+      "id": "H01",
+      "question": "What exact training and test accuracy percentages did the model reach in the book's overfitting definition?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.18
+    },
+    {
+      "id": "H02",
+      "question": "Why can fitting the noise in the training sample hurt performance on new data, and what exact test-set accuracy did that model attain?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.0264
+    },
+    {
+      "id": "H03",
+      "question": "What numeric maximum tree depth did the practitioner select in the hyperparameter example?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.1569
+    },
+    {
+      "id": "H04",
+      "question": "What numerical gradient vector did the housing model use on its last gradient descent step?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.7815
+    },
+    {
+      "id": "H05",
+      "question": "What are the exact coordinate pairs of the three circled SVM support vectors?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.1033
+    },
+    {
+      "id": "H06",
+      "question": "Which named dataset supplied the 30 noisy observations in the least-squares fit?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.8799
+    },
+    {
+      "id": "H07",
+      "question": "What is the 95% confidence interval for the k-NN AUC of 0.95 in the ROC figure?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.8741
+    },
+    {
+      "id": "H08",
+      "question": "At a false positive rate of 0.25, what exact decision threshold generated the k-NN ROC point?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.8279
+    },
+    {
+      "id": "H09",
+      "question": "What precise validation loss, to four decimals, is plotted at the early-stop marker?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.9766
+    },
+    {
+      "id": "H10",
+      "question": "What brand and model of scanner produced the handwritten digits in the PCA example?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.8467
+    },
+    {
+      "id": "H11",
+      "question": "How many seconds did the k-means run in the retailer segmentation example take?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.7901
+    },
+    {
+      "id": "H12",
+      "question": "Which file name held the fraud detector's 10,000 test transactions?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.8005
+    },
+    {
+      "id": "J01",
+      "question": "Give the precise training and validation accuracy percentages of the degree-12 model in the polynomial fit figure.",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.9816
+    },
+    {
+      "id": "J02",
+      "question": "What are the exact numerical initial means and covariance matrices for the Gaussian mixture used in the chapter?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.2081
+    },
+    {
+      "id": "J03",
+      "question": "What were the exact training and test accuracy percentages for the two classifiers in the ROC figure?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.1017
+    },
+    {
+      "id": "J04",
+      "question": "What is the exact intercept of the logistic credit model discussed in the worked example?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "no_qualifying_parent",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.068
+    }
+  ],
+  "manual_review": {
+    "method": "Reviewed each returned answer against the expected answer and its book evidence. Full credit requires preserving source caveats and approximation wording. This is a single-reviewer assessment.",
+    "fully_correct": 31,
+    "substantively_correct_with_qualification_issues": 3,
+    "unanswered_answerable": 8,
+    "review_notes": {
+      "TB02": "The cited prose says rarely, while the comparison table says no. The answer repeats both instead of explaining the distinction.",
+      "TB03": "The contrast matches the table, but Lasso can set coefficients to zero is more precise than the categorical wording.",
+      "W03": "The predicted class and rounded percentages match the example. The answer should explicitly mark all three percentages as approximate."
+    },
+    "verified_citations_do_not_imply_semantic_entailment": true
+  },
+  "critical_rerun": "gemini_critical_rerun.json"
+}

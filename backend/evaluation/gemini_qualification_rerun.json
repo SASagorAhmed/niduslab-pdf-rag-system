@@ -1,0 +1,320 @@
+{
+  "mode": "real_gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_availability_verified_with": "Gemini models.get",
+  "corpus": "transcription-v2",
+  "reranking": "optional 12-pair cross-encoder enabled for benchmark",
+  "questions": 11,
+  "in_book": 7,
+  "unsupported": 4,
+  "answerable_questions_answered": 6,
+  "supported_questions_refused": 1,
+  "unsupported_refused": 4,
+  "unsupported_blocked_before_gemini": 4,
+  "citation_metadata_verified_for_answers": 6,
+  "answers_returned": 6,
+  "designated_parent_cited": 6,
+  "statuses": {
+    "answered": 6,
+    "unverified_citation": 1,
+    "requested_detail_unsupported": 4
+  },
+  "api_status_codes": {},
+  "model_calls": 7,
+  "api_seconds": {
+    "mean": 1.3494,
+    "median": 1.1476,
+    "max": 2.1726
+  },
+  "source_verification": "Parent ID, exact normalized-whitespace quote and claim numeral checks. Semantic grounding assessed separately.",
+  "rows": [
+    {
+      "id": "TB02",
+      "question": "Does ridge regression set weights to exactly zero?",
+      "gold_parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+      "expected_answer": "No. The comparison table gives no for Ridge and yes for Lasso.",
+      "answer": "Ridge regression shrinks all weights smoothly towards zero and rarely sets any weight exactly to zero, as also shown in the comparison table.",
+      "sources": [
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "page": 17,
+          "printed_page_label": "13",
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "page": 18,
+          "printed_page_label": "14",
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 2.1725911000394262,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "quote": "Ridge regression adds a penalty proportional to the sum of the squared weights. It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero."
+        },
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "quote": "Sets weights exactly to zero | no | no | yes"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 2.862
+    },
+    {
+      "id": "TB03",
+      "question": "Does ridge regression set weights exactly to zero, or is that lasso?",
+      "gold_parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+      "expected_answer": "The comparison table says no for Ridge and yes for Lasso.",
+      "answer": "Ridge regression rarely sets any weight exactly to zero. Lasso regression sets weights exactly to zero.",
+      "sources": [
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "page": 17,
+          "printed_page_label": "13",
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "page": 18,
+          "printed_page_label": "14",
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.997051200014539,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "quote": "Ridge regression adds a penalty proportional to the sum of the squared weights. It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero."
+        },
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "quote": "Sets weights exactly to zero | no | no | yes"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 2.7049
+    },
+    {
+      "id": "F02",
+      "question": "In the ROC curves figure, what are the AUCs for k-NN and logistic regression?",
+      "gold_parent": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+      "expected_answer": "k-NN 0.95 and logistic regression 0.86.",
+      "answer": "For the ROC curves figure, the AUC for k-NN with k = 15 is 0.95 and the AUC for logistic regression is 0.86.",
+      "sources": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "page": 27,
+          "printed_page_label": "23",
+          "section": "5.3 Measuring Classification Performance",
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.1476384000270627,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "On the same test data, the orange k-nearest neighbours ROC curve (k = 15, AUC = 0.95) lies above the blue logistic regression ROC curve (AUC = 0.86) for much of the plot."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.8486
+    },
+    {
+      "id": "W03",
+      "question": "Which animal wins with class scores 2.0, 1.0 and 0.1, and what probability does it get?",
+      "gold_parent": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+      "expected_answer": "Cat wins at about 66%.",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "unverified_citation",
+      "gemini_called": true,
+      "gemini_seconds": 1.0892070999834687,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 1.8012
+    },
+    {
+      "id": "O05",
+      "question": "Give the exact annual salaries of the customers in the k-nearest-neighbours bank example.",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.584
+    },
+    {
+      "id": "O08",
+      "question": "What were all 30 raw x and y data values in the least-squares plot?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.6501
+    },
+    {
+      "id": "P01",
+      "question": "Why can a model ace the examples it saw but perform worse on unfamiliar ones after fitting the sample's noise?",
+      "gold_parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+      "expected_answer": "It performs very well on training data and worse on new data.",
+      "answer": "A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern, allowing it to perform very well on training data while performing noticeably worse on new data.",
+      "sources": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 0.894060900027398,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "quote": "Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.6809
+    },
+    {
+      "id": "P04",
+      "question": "What distinguishes knobs set by the practitioner from values fitted by the learner?",
+      "gold_parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+      "expected_answer": "Parameters are learned from training data; hyperparameters are chosen and tuned on validation data.",
+      "answer": "A parameter is an internal setting of a model whose value is learned automatically from the training data, while a hyperparameter is a setting chosen by the practitioner before training begins.",
+      "sources": [
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "page": 8,
+          "printed_page_label": "4",
+          "section": "1.6 Parameters and Hyperparameters",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.1491843000403605,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "quote": "A parameter is an internal setting of a model whose value is learned automatically from the training data"
+        },
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "quote": "A hyperparameter is a setting chosen by the practitioner before training begins that controls the learning process or the flexibility of the model"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.8201
+    },
+    {
+      "id": "P11",
+      "question": "What term must be deducted from the current parameters in the equation for one gradient step?",
+      "gold_parent": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+      "expected_answer": "Learning rate times gradient.",
+      "answer": "The learning rate multiplied by the gradient is deducted from the old weights in one gradient step.",
+      "sources": [
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "page": 13,
+          "printed_page_label": "9",
+          "section": "2.3 Optimisation",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 0.9960071999812499,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "quote": "new weights = old weights − learning rate × gradient"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.6712
+    },
+    {
+      "id": "H01",
+      "question": "What exact training and test accuracy percentages did the model reach in the book's overfitting definition?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.7205
+    },
+    {
+      "id": "J02",
+      "question": "What are the exact numerical initial means and covariance matrices for the Gaussian mixture used in the chapter?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.7517
+    }
+  ]
+}

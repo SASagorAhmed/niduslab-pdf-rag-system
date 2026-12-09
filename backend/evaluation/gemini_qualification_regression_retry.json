@@ -1,0 +1,128 @@
+{
+  "mode": "real_gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_availability_verified_with": "Gemini models.get",
+  "corpus": "transcription-v2",
+  "reranking": "optional 12-pair cross-encoder enabled for benchmark",
+  "questions": 3,
+  "in_book": 3,
+  "unsupported": 0,
+  "answerable_questions_answered": 3,
+  "supported_questions_refused": 0,
+  "unsupported_refused": 0,
+  "unsupported_blocked_before_gemini": 0,
+  "citation_metadata_verified_for_answers": 3,
+  "answers_returned": 3,
+  "designated_parent_cited": 3,
+  "statuses": {
+    "answered": 3
+  },
+  "api_status_codes": {},
+  "model_calls": 3,
+  "api_seconds": {
+    "mean": 2.0242,
+    "median": 1.2114,
+    "max": 3.6917
+  },
+  "source_verification": "Parent ID, exact normalized-whitespace quote and claim numeral checks. Semantic grounding assessed separately.",
+  "rows": [
+    {
+      "id": "F02",
+      "question": "In the ROC curves figure, what are the AUCs for k-NN and logistic regression?",
+      "gold_parent": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+      "expected_answer": "k-NN 0.95 and logistic regression 0.86.",
+      "answer": "For the k-nearest neighbours classifier, the AUC is 0.95. For the logistic regression classifier, the AUC is 0.86.",
+      "sources": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "page": 27,
+          "printed_page_label": "23",
+          "section": "5.3 Measuring Classification Performance",
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 3.6916531000169925,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "the orange k-nearest neighbours ROC curve (k = 15, AUC = 0.95) lies above the blue logistic regression ROC curve (AUC = 0.86) for much of the plot."
+        },
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "the orange k-nearest neighbours ROC curve (k = 15, AUC = 0.95) lies above the blue logistic regression ROC curve (AUC = 0.86) for much of the plot."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 4.4387
+    },
+    {
+      "id": "P01",
+      "question": "Why can a model ace the examples it saw but perform worse on unfamiliar ones after fitting the sample's noise?",
+      "gold_parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+      "expected_answer": "It performs very well on training data and worse on new data.",
+      "answer": "A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern, causing it to perform very well on the training data but noticeably worse on new data.",
+      "sources": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.2114079999737442,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "quote": "Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 2.0337
+    },
+    {
+      "id": "P04",
+      "question": "What distinguishes knobs set by the practitioner from values fitted by the learner?",
+      "gold_parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+      "expected_answer": "Parameters are learned from training data; hyperparameters are chosen and tuned on validation data.",
+      "answer": "A parameter is an internal setting of a model whose value is learned automatically from the training data A hyperparameter is a setting chosen by the practitioner before training begins that controls the learning process or the flexibility of the model",
+      "sources": [
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "page": 8,
+          "printed_page_label": "4",
+          "section": "1.6 Parameters and Hyperparameters",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.1694646999821998,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "quote": "A parameter is an internal setting of a model whose value is learned automatically from the training data"
+        },
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "quote": "A hyperparameter is a setting chosen by the practitioner before training begins that controls the learning process or the flexibility of the model"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.9421
+    }
+  ]
+}

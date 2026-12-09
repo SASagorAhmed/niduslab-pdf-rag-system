@@ -1,0 +1,270 @@
+{
+  "corpus": "transcription-v2",
+  "arithmetic": "Decimal",
+  "rows": [
+    {
+      "id": "H01",
+      "mode": "hybrid",
+      "question": "What exact training and test accuracy percentages did the model reach in the book's overfitting definition?",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null
+    },
+    {
+      "id": "J02",
+      "mode": "hybrid",
+      "question": "What are the exact numerical initial means and covariance matrices for the Gaussian mixture used in the chapter?",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null
+    },
+    {
+      "id": "O05",
+      "mode": "hybrid",
+      "question": "Give the exact annual salaries of the customers in the k-nearest-neighbours bank example.",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null
+    },
+    {
+      "id": "O08",
+      "mode": "hybrid",
+      "question": "What were all 30 raw x and y data values in the least-squares plot?",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null
+    },
+    {
+      "id": "P09",
+      "mode": "hybrid",
+      "question": "By how much does the AUC for the orange ROC trace exceed that of the blue trace in the figure?",
+      "answer": "Formula: AUC (k-NN) − AUC (logistic regression)\nSubstitute: 0.95 − 0.86\nStep 1: Subtract the second AUC from the first: 0.09.\nResult: 0.09 AUC units.",
+      "sources": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "page": 27,
+          "printed_page_label": "23",
+          "section": "5.3 Measuring Classification Performance",
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "k-NN (k=15) (AUC=0.95)"
+        },
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "Logistic regression (AUC=0.86)"
+        }
+      ],
+      "calculation": {
+        "formula": "AUC (k-NN) − AUC (logistic regression)",
+        "substitution": "0.95 − 0.86",
+        "steps": [
+          "Subtract the second AUC from the first: 0.09."
+        ],
+        "value": "0.09",
+        "unit": "AUC units",
+        "dollars": null
+      }
+    },
+    {
+      "id": "W01",
+      "mode": "hybrid",
+      "question": "House-price model: 70 m², 5 years old. Price?",
+      "answer": "Formula: price (thousands of dollars) = 40 + 2.1 × area (m²) − 1.5 × age (years)\nSubstitute: 40 + 2.1 × 70 − 1.5 × 5\nStep 1: Area contribution = 147 thousand dollars.\nStep 2: Age deduction = 7.5 thousand dollars.\nStep 3: 40 + 147 − 7.5 = 179.5 thousand dollars.\nResult: 179.5 thousand dollars ($179,500).",
+      "sources": [
+        {
+          "source_id": "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "quote": "price (thousands of dollars) = 40 + 2.1 × area (m²) − 1.5 × age (years)"
+        }
+      ],
+      "calculation": {
+        "formula": "price (thousands of dollars) = 40 + 2.1 × area (m²) − 1.5 × age (years)",
+        "substitution": "40 + 2.1 × 70 − 1.5 × 5",
+        "steps": [
+          "Area contribution = 147 thousand dollars.",
+          "Age deduction = 7.5 thousand dollars.",
+          "40 + 147 − 7.5 = 179.5 thousand dollars."
+        ],
+        "value": "179.5",
+        "unit": "thousand dollars",
+        "dollars": "179500"
+      }
+    },
+    {
+      "id": "H01",
+      "mode": "cross_encoder_12",
+      "question": "What exact training and test accuracy percentages did the model reach in the book's overfitting definition?",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null
+    },
+    {
+      "id": "J02",
+      "mode": "cross_encoder_12",
+      "question": "What are the exact numerical initial means and covariance matrices for the Gaussian mixture used in the chapter?",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null
+    },
+    {
+      "id": "O05",
+      "mode": "cross_encoder_12",
+      "question": "Give the exact annual salaries of the customers in the k-nearest-neighbours bank example.",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null
+    },
+    {
+      "id": "O08",
+      "mode": "cross_encoder_12",
+      "question": "What were all 30 raw x and y data values in the least-squares plot?",
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "calculation": null
+    },
+    {
+      "id": "P09",
+      "mode": "cross_encoder_12",
+      "question": "By how much does the AUC for the orange ROC trace exceed that of the blue trace in the figure?",
+      "answer": "Formula: AUC (k-NN) − AUC (logistic regression)\nSubstitute: 0.95 − 0.86\nStep 1: Subtract the second AUC from the first: 0.09.\nResult: 0.09 AUC units.",
+      "sources": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "page": 27,
+          "printed_page_label": "23",
+          "section": "5.3 Measuring Classification Performance",
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "k-NN (k=15) (AUC=0.95)"
+        },
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "Logistic regression (AUC=0.86)"
+        }
+      ],
+      "calculation": {
+        "formula": "AUC (k-NN) − AUC (logistic regression)",
+        "substitution": "0.95 − 0.86",
+        "steps": [
+          "Subtract the second AUC from the first: 0.09."
+        ],
+        "value": "0.09",
+        "unit": "AUC units",
+        "dollars": null
+      }
+    },
+    {
+      "id": "W01",
+      "mode": "cross_encoder_12",
+      "question": "House-price model: 70 m², 5 years old. Price?",
+      "answer": "Formula: price (thousands of dollars) = 40 + 2.1 × area (m²) − 1.5 × age (years)\nSubstitute: 40 + 2.1 × 70 − 1.5 × 5\nStep 1: Area contribution = 147 thousand dollars.\nStep 2: Age deduction = 7.5 thousand dollars.\nStep 3: 40 + 147 − 7.5 = 179.5 thousand dollars.\nResult: 179.5 thousand dollars ($179,500).",
+      "sources": [
+        {
+          "source_id": "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.2 Fitting by Least Squares",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-2d2480b61be308a6ef839b65e9757b48b2a1be9f233fa93098e0f1f3ca7a7739",
+          "quote": "price (thousands of dollars) = 40 + 2.1 × area (m²) − 1.5 × age (years)"
+        }
+      ],
+      "calculation": {
+        "formula": "price (thousands of dollars) = 40 + 2.1 × area (m²) − 1.5 × age (years)",
+        "substitution": "40 + 2.1 × 70 − 1.5 × 5",
+        "steps": [
+          "Area contribution = 147 thousand dollars.",
+          "Age deduction = 7.5 thousand dollars.",
+          "40 + 147 − 7.5 = 179.5 thousand dollars."
+        ],
+        "value": "179.5",
+        "unit": "thousand dollars",
+        "dollars": "179500"
+      }
+    }
+  ],
+  "required_calculations_passed": 4,
+  "unsupported_cases_blocked": 8,
+  "gemini_calls": 0,
+  "source_assets_unchanged": true
+}

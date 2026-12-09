@@ -1,0 +1,14 @@
+[
+  {"id":"H01","question":"What exact training and test accuracy percentages did the model reach in the book's overfitting definition?"},
+  {"id":"H02","question":"Why can fitting the noise in the training sample hurt performance on new data, and what exact test-set accuracy did that model attain?"},
+  {"id":"H03","question":"What numeric maximum tree depth did the practitioner select in the hyperparameter example?"},
+  {"id":"H04","question":"What numerical gradient vector did the housing model use on its last gradient descent step?"},
+  {"id":"H05","question":"What are the exact coordinate pairs of the three circled SVM support vectors?"},
+  {"id":"H06","question":"Which named dataset supplied the 30 noisy observations in the least-squares fit?"},
+  {"id":"H07","question":"What is the 95% confidence interval for the k-NN AUC of 0.95 in the ROC figure?"},
+  {"id":"H08","question":"At a false positive rate of 0.25, what exact decision threshold generated the k-NN ROC point?"},
+  {"id":"H09","question":"What precise validation loss, to four decimals, is plotted at the early-stop marker?"},
+  {"id":"H10","question":"What brand and model of scanner produced the handwritten digits in the PCA example?"},
+  {"id":"H11","question":"How many seconds did the k-means run in the retailer segmentation example take?"},
+  {"id":"H12","question":"Which file name held the fraud detector's 10,000 test transactions?"}
+]

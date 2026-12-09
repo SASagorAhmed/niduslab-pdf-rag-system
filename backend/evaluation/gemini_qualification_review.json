@@ -1,0 +1,203 @@
+{
+  "cases": [
+    {
+      "id": "TB02",
+      "question": "Does ridge regression set weights to exactly zero?",
+      "before": {
+        "answer": "Ridge regression rarely sets any weight exactly to zero. Ridge regression does not set weights exactly to zero.",
+        "sources": [
+          {
+            "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+            "page": 17,
+            "printed_page_label": "13",
+            "section": "3.5 Regularisation",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+            "page": 18,
+            "printed_page_label": "14",
+            "section": "3.5 Regularisation",
+            "type": "table",
+            "label": "Table 3.5.1"
+          }
+        ],
+        "verified_quotes": [
+          {
+            "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+            "quote": "It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero."
+          },
+          {
+            "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+            "quote": "Sets weights exactly to zero | no | no | yes"
+          }
+        ]
+      },
+      "after": {
+        "answer": "Ridge regression rarely sets any weight exactly to zero. The table marks Ridge no for sets weights exactly to zero.",
+        "sources": [
+          {
+            "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+            "page": 17,
+            "printed_page_label": "13",
+            "section": "3.5 Regularisation",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+            "page": 18,
+            "printed_page_label": "14",
+            "section": "3.5 Regularisation",
+            "type": "table",
+            "label": "Table 3.5.1"
+          }
+        ],
+        "verified_quotes": [
+          {
+            "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+            "quote": "Ridge regression adds a penalty proportional to the sum of the squared weights. It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero."
+          },
+          {
+            "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+            "quote": "Sets weights exactly to zero | no | no | yes"
+          }
+        ]
+      },
+      "why_qualification_was_needed": "The original answer presented the prose's 'rarely' and the table's categorical 'no' as equivalent unqualified claims.",
+      "manual_review": "pass",
+      "review_note": "The revised answer preserves the prose wording and explicitly attributes the 'no' to the table."
+    },
+    {
+      "id": "TB03",
+      "question": "Does ridge regression set weights exactly to zero, or is that lasso?",
+      "before": {
+        "answer": "Ridge regression does not set weights exactly to zero. Lasso regression sets weights exactly to zero.",
+        "sources": [
+          {
+            "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+            "page": 18,
+            "printed_page_label": "14",
+            "section": "3.5 Regularisation",
+            "type": "table",
+            "label": "Table 3.5.1"
+          },
+          {
+            "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+            "page": 17,
+            "printed_page_label": "13",
+            "section": "3.5 Regularisation",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "verified_quotes": [
+          {
+            "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+            "quote": "Sets weights exactly to zero | no | no | yes"
+          },
+          {
+            "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+            "quote": "Ridge regression adds a penalty proportional to the sum of the squared weights. It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero."
+          },
+          {
+            "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+            "quote": "Sets weights exactly to zero | no | no | yes"
+          }
+        ]
+      },
+      "after": {
+        "answer": "The table marks Ridge no and Lasso yes for exact zero weights. Ridge shrinks weights toward zero and rarely makes them exactly zero. Lasso can set some weights exactly to zero.",
+        "sources": [
+          {
+            "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+            "page": 18,
+            "printed_page_label": "14",
+            "section": "3.5 Regularisation",
+            "type": "table",
+            "label": "Table 3.5.1"
+          },
+          {
+            "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+            "page": 17,
+            "printed_page_label": "13",
+            "section": "3.5 Regularisation",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "source_id": "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+            "page": 18,
+            "printed_page_label": "14",
+            "section": "3.5 Regularisation",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "verified_quotes": [
+          {
+            "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+            "quote": "Sets weights exactly to zero | no | no | yes"
+          },
+          {
+            "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+            "quote": "Ridge regression adds a penalty proportional to the sum of the squared weights. It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero."
+          },
+          {
+            "source_id": "record-0133da65bcce641caaa68a9776d8272818eacda95c2b844949f78139a02b58c5",
+            "quote": "Lasso regression adds a penalty proportional to the sum of the absolute values of the weights. It tends to drive many weights to exactly zero, so it performs automatic feature selection and produces simpler, more interpretable models."
+          }
+        ]
+      },
+      "why_qualification_was_needed": "The original answer read the Lasso table entry as an unqualified outcome instead of a capability.",
+      "manual_review": "pass",
+      "review_note": "The revised answer attributes the table entries, preserves Ridge's shrinkage and rarity, and describes what Lasso can do to some weights."
+    },
+    {
+      "id": "W03",
+      "question": "Which animal wins with class scores 2.0, 1.0 and 0.1, and what probability does it get?",
+      "before": {
+        "answer": "The model predicts cat with a probability of about 66%, while dog gets 24% and rabbit gets 10%.",
+        "sources": [
+          {
+            "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+            "page": 22,
+            "printed_page_label": "18",
+            "section": "4.3 More Than Two Classes",
+            "type": "formula",
+            "label": ""
+          }
+        ],
+        "verified_quotes": [
+          {
+            "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+            "quote": "A three-class model outputs scores of 2.0 for “cat”, 1.0 for “dog” and 0.1 for “rabbit”. Softmax converts these to probabilities of about 66%, 24% and 10%. The model predicts “cat”"
+          }
+        ]
+      },
+      "after": {
+        "answer": "The model predicts cat with a probability of about 66%, while dog gets about 24% and rabbit gets about 10%.",
+        "sources": [
+          {
+            "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+            "page": 22,
+            "printed_page_label": "18",
+            "section": "4.3 More Than Two Classes",
+            "type": "formula",
+            "label": ""
+          }
+        ],
+        "verified_quotes": [
+          {
+            "source_id": "record-c37d5cd41ec715e143873633942f2c9895e7331d74f12bd1d30cb3e0bce0947c",
+            "quote": "Softmax converts these to probabilities of about 66%, 24% and 10%. The model predicts “cat”"
+          }
+        ]
+      },
+      "why_qualification_was_needed": "The source qualifies the entire Softmax series with 'about'; the original only expressly qualified the first percentage.",
+      "manual_review": "pass",
+      "review_note": "The revised answer qualifies all three reported values individually and correctly identifies cat as the winner."
+    }
+  ]
+}

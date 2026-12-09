@@ -1,0 +1,6 @@
+[
+  {"id":"J01","question":"Give the precise training and validation accuracy percentages of the degree-12 model in the polynomial fit figure."},
+  {"id":"J02","question":"What are the exact numerical initial means and covariance matrices for the Gaussian mixture used in the chapter?"},
+  {"id":"J03","question":"What were the exact training and test accuracy percentages for the two classifiers in the ROC figure?"},
+  {"id":"J04","question":"What is the exact intercept of the logistic credit model discussed in the worked example?"}
+]

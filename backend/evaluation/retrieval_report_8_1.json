@@ -1,0 +1,2821 @@
+{
+  "question_count": 62,
+  "ranking_report": "retrieval_rankings_8_1.json",
+  "calibration_method": "Observed breakpoints from the original 38 questions only. Minimize the sum of false-acceptance and false-rejection rates; ties first retain more gold parent records that pass the evidence rule.",
+  "evidence_definition": "A tentative screen for support. Weighted lexical coverage is computed over distinct complete parent records. Coherent union combines records in one section. Explicit requested fields require visible support.",
+  "comparisons": {
+    "phase8_hybrid": {
+      "cosine_only": {
+        "calibrated_max_cosine_distance": 0.598118,
+        "calibrated_min_weighted_coverage": 0.0,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 6,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [
+            "O05",
+            "O08"
+          ],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 28
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 5,
+          "out_of_book_rejection_rate": 0.416667,
+          "false_acceptance_count": 7,
+          "false_acceptance_rate": 0.583333,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 7,
+          "false_acceptance_ids": [
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 6
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 11,
+          "out_of_book_rejection_rate": 0.55,
+          "false_acceptance_count": 9,
+          "false_acceptance_rate": 0.45,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.047619,
+          "accepted_with_gold_in_top_5": 36,
+          "false_acceptance_ids": [
+            "O05",
+            "O08",
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 34
+        }
+      },
+      "coverage_only": {
+        "calibrated_max_cosine_distance": 2.0,
+        "calibrated_min_weighted_coverage": 0.4726693001999258,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 6,
+          "false_rejection_rate": 0.2,
+          "accepted_with_gold_in_top_5": 24,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03",
+            "W05"
+          ],
+          "gold_parents_passing_evidence_screen": 23
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 9,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 9,
+          "false_rejection_rate": 0.75,
+          "accepted_with_gold_in_top_5": 3,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 3
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 17,
+          "out_of_book_rejection_rate": 0.85,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.15,
+          "false_rejection_count": 15,
+          "false_rejection_rate": 0.357143,
+          "accepted_with_gold_in_top_5": 27,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03",
+            "W05",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 26
+        }
+      },
+      "cosine_and_coverage": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.443547864826329,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 5,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 25,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03"
+          ],
+          "gold_parents_passing_evidence_screen": 24
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 9,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 8,
+          "false_rejection_rate": 0.666667,
+          "accepted_with_gold_in_top_5": 4,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 4
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 17,
+          "out_of_book_rejection_rate": 0.85,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.15,
+          "false_rejection_count": 13,
+          "false_rejection_rate": 0.309524,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 28
+        }
+      },
+      "coherent_multi": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.4726693001999258,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 5,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 25,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03"
+          ],
+          "gold_parents_passing_evidence_screen": 25
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 9,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 9,
+          "false_rejection_rate": 0.75,
+          "accepted_with_gold_in_top_5": 3,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 3
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 17,
+          "out_of_book_rejection_rate": 0.85,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.15,
+          "false_rejection_count": 14,
+          "false_rejection_rate": 0.333333,
+          "accepted_with_gold_in_top_5": 28,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 28
+        }
+      },
+      "coherent_multi_required": {
+        "calibrated_max_cosine_distance": 0.705514,
+        "calibrated_min_weighted_coverage": 0.1557692361585346,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 7,
+          "out_of_book_rejection_rate": 0.875,
+          "false_acceptance_count": 1,
+          "false_acceptance_rate": 0.125,
+          "false_rejection_count": 11,
+          "false_rejection_rate": 0.366667,
+          "accepted_with_gold_in_top_5": 19,
+          "false_acceptance_ids": [
+            "O04"
+          ],
+          "false_rejection_ids": [
+            "T01",
+            "T02",
+            "T06",
+            "TB06",
+            "TB07",
+            "F04",
+            "F06",
+            "F07",
+            "M05",
+            "W01",
+            "W02"
+          ],
+          "gold_parents_passing_evidence_screen": 18
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 9,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 8,
+          "false_rejection_rate": 0.666667,
+          "accepted_with_gold_in_top_5": 4,
+          "false_acceptance_ids": [
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P08",
+            "P10",
+            "P12"
+          ],
+          "gold_parents_passing_evidence_screen": 4
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 16,
+          "out_of_book_rejection_rate": 0.8,
+          "false_acceptance_count": 4,
+          "false_acceptance_rate": 0.2,
+          "false_rejection_count": 19,
+          "false_rejection_rate": 0.452381,
+          "accepted_with_gold_in_top_5": 23,
+          "false_acceptance_ids": [
+            "O04",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T01",
+            "T02",
+            "T06",
+            "TB06",
+            "TB07",
+            "F04",
+            "F06",
+            "F07",
+            "M05",
+            "W01",
+            "W02",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P08",
+            "P10",
+            "P12"
+          ],
+          "gold_parents_passing_evidence_screen": 22
+        }
+      },
+      "field_guard": {
+        "calibrated_max_cosine_distance": 0.598118,
+        "calibrated_min_weighted_coverage": 0.0,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 28
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 12,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 7,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 6
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 20,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.047619,
+          "accepted_with_gold_in_top_5": 36,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 34
+        }
+      },
+      "coverage_and_field_guard": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.18862441367113042,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 29
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 12,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 7,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 4
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 20,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.047619,
+          "accepted_with_gold_in_top_5": 36,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 33
+        }
+      }
+    },
+    "expanded_hybrid": {
+      "cosine_only": {
+        "calibrated_max_cosine_distance": 0.598118,
+        "calibrated_min_weighted_coverage": 0.0,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 6,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [
+            "O05",
+            "O08"
+          ],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 28
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 5,
+          "out_of_book_rejection_rate": 0.416667,
+          "false_acceptance_count": 7,
+          "false_acceptance_rate": 0.583333,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 9,
+          "false_acceptance_ids": [
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 6
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 11,
+          "out_of_book_rejection_rate": 0.55,
+          "false_acceptance_count": 9,
+          "false_acceptance_rate": 0.45,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.047619,
+          "accepted_with_gold_in_top_5": 38,
+          "false_acceptance_ids": [
+            "O05",
+            "O08",
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 34
+        }
+      }
+    },
+    "hybrid_100": {
+      "cosine_only": {
+        "calibrated_max_cosine_distance": 0.598118,
+        "calibrated_min_weighted_coverage": 0.0,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 6,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [
+            "O05",
+            "O08"
+          ],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 28
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 5,
+          "out_of_book_rejection_rate": 0.416667,
+          "false_acceptance_count": 7,
+          "false_acceptance_rate": 0.583333,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 7,
+          "false_acceptance_ids": [
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 6
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 11,
+          "out_of_book_rejection_rate": 0.55,
+          "false_acceptance_count": 9,
+          "false_acceptance_rate": 0.45,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.047619,
+          "accepted_with_gold_in_top_5": 36,
+          "false_acceptance_ids": [
+            "O05",
+            "O08",
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 34
+        }
+      }
+    },
+    "lexical_bm25": {
+      "cosine_only": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.0,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 6,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 30,
+          "false_acceptance_ids": [
+            "O05",
+            "O08"
+          ],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 29
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 5,
+          "out_of_book_rejection_rate": 0.416667,
+          "false_acceptance_count": 7,
+          "false_acceptance_rate": 0.583333,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.25,
+          "accepted_with_gold_in_top_5": 9,
+          "false_acceptance_ids": [
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 6
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 11,
+          "out_of_book_rejection_rate": 0.55,
+          "false_acceptance_count": 9,
+          "false_acceptance_rate": 0.45,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.071429,
+          "accepted_with_gold_in_top_5": 39,
+          "false_acceptance_ids": [
+            "O05",
+            "O08",
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 35
+        }
+      }
+    },
+    "hybrid_rrf": {
+      "cosine_only": {
+        "calibrated_max_cosine_distance": 0.598118,
+        "calibrated_min_weighted_coverage": 0.0,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 6,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 30,
+          "false_acceptance_ids": [
+            "O05",
+            "O08"
+          ],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 28
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 5,
+          "out_of_book_rejection_rate": 0.416667,
+          "false_acceptance_count": 7,
+          "false_acceptance_rate": 0.583333,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 8,
+          "false_acceptance_ids": [
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 6
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 11,
+          "out_of_book_rejection_rate": 0.55,
+          "false_acceptance_count": 9,
+          "false_acceptance_rate": 0.45,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.047619,
+          "accepted_with_gold_in_top_5": 38,
+          "false_acceptance_ids": [
+            "O05",
+            "O08",
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 34
+        }
+      }
+    },
+    "expanded_rrf": {
+      "cosine_only": {
+        "calibrated_max_cosine_distance": 0.598118,
+        "calibrated_min_weighted_coverage": 0.0,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 6,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [
+            "O05",
+            "O08"
+          ],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 28
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 5,
+          "out_of_book_rejection_rate": 0.416667,
+          "false_acceptance_count": 7,
+          "false_acceptance_rate": 0.583333,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.25,
+          "accepted_with_gold_in_top_5": 9,
+          "false_acceptance_ids": [
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 6
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 11,
+          "out_of_book_rejection_rate": 0.55,
+          "false_acceptance_count": 9,
+          "false_acceptance_rate": 0.45,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.071429,
+          "accepted_with_gold_in_top_5": 38,
+          "false_acceptance_ids": [
+            "O05",
+            "O08",
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 34
+        }
+      },
+      "coverage_only": {
+        "calibrated_max_cosine_distance": 2.0,
+        "calibrated_min_weighted_coverage": 0.4726693001999258,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 6,
+          "false_rejection_rate": 0.2,
+          "accepted_with_gold_in_top_5": 24,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03",
+            "W05"
+          ],
+          "gold_parents_passing_evidence_screen": 23
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 9,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 9,
+          "false_rejection_rate": 0.75,
+          "accepted_with_gold_in_top_5": 3,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 3
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 17,
+          "out_of_book_rejection_rate": 0.85,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.15,
+          "false_rejection_count": 15,
+          "false_rejection_rate": 0.357143,
+          "accepted_with_gold_in_top_5": 27,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03",
+            "W05",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 26
+        }
+      },
+      "cosine_and_coverage": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.443547864826329,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 5,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 25,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03"
+          ],
+          "gold_parents_passing_evidence_screen": 24
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 9,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 8,
+          "false_rejection_rate": 0.666667,
+          "accepted_with_gold_in_top_5": 4,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 4
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 17,
+          "out_of_book_rejection_rate": 0.85,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.15,
+          "false_rejection_count": 13,
+          "false_rejection_rate": 0.309524,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 28
+        }
+      },
+      "coherent_multi": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.443547864826329,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 5,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 25,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03"
+          ],
+          "gold_parents_passing_evidence_screen": 25
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 0.666667,
+          "false_acceptance_count": 4,
+          "false_acceptance_rate": 0.333333,
+          "false_rejection_count": 8,
+          "false_rejection_rate": 0.666667,
+          "accepted_with_gold_in_top_5": 4,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N08",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 4
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 16,
+          "out_of_book_rejection_rate": 0.8,
+          "false_acceptance_count": 4,
+          "false_acceptance_rate": 0.2,
+          "false_rejection_count": 13,
+          "false_rejection_rate": 0.309524,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N08",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 29
+        }
+      },
+      "coherent_multi_required": {
+        "calibrated_max_cosine_distance": 0.850446,
+        "calibrated_min_weighted_coverage": 0.4742247867437809,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 12,
+          "false_rejection_rate": 0.4,
+          "accepted_with_gold_in_top_5": 18,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "T01",
+            "T02",
+            "T04",
+            "T05",
+            "T06",
+            "TB07",
+            "F04",
+            "M01",
+            "M04",
+            "W01",
+            "W02",
+            "W03"
+          ],
+          "gold_parents_passing_evidence_screen": 17
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 0.666667,
+          "false_acceptance_count": 4,
+          "false_acceptance_rate": 0.333333,
+          "false_rejection_count": 10,
+          "false_rejection_rate": 0.833333,
+          "accepted_with_gold_in_top_5": 2,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N08",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11",
+            "P12"
+          ],
+          "gold_parents_passing_evidence_screen": 2
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 16,
+          "out_of_book_rejection_rate": 0.8,
+          "false_acceptance_count": 4,
+          "false_acceptance_rate": 0.2,
+          "false_rejection_count": 22,
+          "false_rejection_rate": 0.52381,
+          "accepted_with_gold_in_top_5": 20,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N08",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T01",
+            "T02",
+            "T04",
+            "T05",
+            "T06",
+            "TB07",
+            "F04",
+            "M01",
+            "M04",
+            "W01",
+            "W02",
+            "W03",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11",
+            "P12"
+          ],
+          "gold_parents_passing_evidence_screen": 19
+        }
+      },
+      "field_guard": {
+        "calibrated_max_cosine_distance": 0.598118,
+        "calibrated_min_weighted_coverage": 0.0,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 28
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 12,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.25,
+          "accepted_with_gold_in_top_5": 9,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 6
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 20,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.071429,
+          "accepted_with_gold_in_top_5": 38,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 34
+        }
+      },
+      "coverage_and_field_guard": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.18862441367113042,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 29
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 12,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 10,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 4
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 20,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.047619,
+          "accepted_with_gold_in_top_5": 39,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 33
+        }
+      }
+    },
+    "cross_encoder_12": {
+      "cosine_only": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.0,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 6,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 30,
+          "false_acceptance_ids": [
+            "O05",
+            "O08"
+          ],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 29
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 5,
+          "out_of_book_rejection_rate": 0.416667,
+          "false_acceptance_count": 7,
+          "false_acceptance_rate": 0.583333,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 10,
+          "false_acceptance_ids": [
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 6
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 11,
+          "out_of_book_rejection_rate": 0.55,
+          "false_acceptance_count": 9,
+          "false_acceptance_rate": 0.45,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.047619,
+          "accepted_with_gold_in_top_5": 40,
+          "false_acceptance_ids": [
+            "O05",
+            "O08",
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 35
+        }
+      },
+      "coverage_only": {
+        "calibrated_max_cosine_distance": 2.0,
+        "calibrated_min_weighted_coverage": 0.5488703119779466,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 6,
+          "false_rejection_rate": 0.2,
+          "accepted_with_gold_in_top_5": 24,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "TB07",
+            "F06",
+            "M01",
+            "M04",
+            "W03",
+            "W05"
+          ],
+          "gold_parents_passing_evidence_screen": 23
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 11,
+          "out_of_book_rejection_rate": 0.916667,
+          "false_acceptance_count": 1,
+          "false_acceptance_rate": 0.083333,
+          "false_rejection_count": 9,
+          "false_rejection_rate": 0.75,
+          "accepted_with_gold_in_top_5": 3,
+          "false_acceptance_ids": [
+            "N05"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 3
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 19,
+          "out_of_book_rejection_rate": 0.95,
+          "false_acceptance_count": 1,
+          "false_acceptance_rate": 0.05,
+          "false_rejection_count": 15,
+          "false_rejection_rate": 0.357143,
+          "accepted_with_gold_in_top_5": 27,
+          "false_acceptance_ids": [
+            "N05"
+          ],
+          "false_rejection_ids": [
+            "TB07",
+            "F06",
+            "M01",
+            "M04",
+            "W03",
+            "W05",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 26
+        }
+      },
+      "cosine_and_coverage": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.443547864826329,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 5,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 25,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03"
+          ],
+          "gold_parents_passing_evidence_screen": 24
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 9,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 8,
+          "false_rejection_rate": 0.666667,
+          "accepted_with_gold_in_top_5": 4,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 4
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 17,
+          "out_of_book_rejection_rate": 0.85,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.15,
+          "false_rejection_count": 13,
+          "false_rejection_rate": 0.309524,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 28
+        }
+      },
+      "coherent_multi": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.443547864826329,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 5,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 25,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03"
+          ],
+          "gold_parents_passing_evidence_screen": 25
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 9,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 8,
+          "false_rejection_rate": 0.666667,
+          "accepted_with_gold_in_top_5": 4,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 4
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 17,
+          "out_of_book_rejection_rate": 0.85,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.15,
+          "false_rejection_count": 13,
+          "false_rejection_rate": 0.309524,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 29
+        }
+      },
+      "coherent_multi_required": {
+        "calibrated_max_cosine_distance": 0.850446,
+        "calibrated_min_weighted_coverage": 0.5116145408306232,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 12,
+          "false_rejection_rate": 0.4,
+          "accepted_with_gold_in_top_5": 18,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "T01",
+            "T02",
+            "T04",
+            "T05",
+            "T06",
+            "TB07",
+            "F01",
+            "M01",
+            "M04",
+            "W01",
+            "W02",
+            "W03"
+          ],
+          "gold_parents_passing_evidence_screen": 17
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 10,
+          "out_of_book_rejection_rate": 0.833333,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.166667,
+          "false_rejection_count": 10,
+          "false_rejection_rate": 0.833333,
+          "accepted_with_gold_in_top_5": 2,
+          "false_acceptance_ids": [
+            "N05",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11",
+            "P12"
+          ],
+          "gold_parents_passing_evidence_screen": 2
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 18,
+          "out_of_book_rejection_rate": 0.9,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.1,
+          "false_rejection_count": 22,
+          "false_rejection_rate": 0.52381,
+          "accepted_with_gold_in_top_5": 20,
+          "false_acceptance_ids": [
+            "N05",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T01",
+            "T02",
+            "T04",
+            "T05",
+            "T06",
+            "TB07",
+            "F01",
+            "M01",
+            "M04",
+            "W01",
+            "W02",
+            "W03",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11",
+            "P12"
+          ],
+          "gold_parents_passing_evidence_screen": 19
+        }
+      },
+      "field_guard": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.0,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 30,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 29
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 12,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 10,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 6
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 20,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.047619,
+          "accepted_with_gold_in_top_5": 40,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 35
+        }
+      },
+      "coverage_and_field_guard": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.18862441367113042,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 30,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 29
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 12,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 10,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 4
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 20,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.047619,
+          "accepted_with_gold_in_top_5": 40,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 33
+        }
+      },
+      "cross_relevance": {
+        "calibrated_max_cosine_distance": null,
+        "calibrated_min_weighted_coverage": null,
+        "calibrated_min_cross_encoder_score": -2.330467,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 6,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 30,
+          "false_acceptance_ids": [
+            "O05",
+            "O08"
+          ],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 30
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 5,
+          "out_of_book_rejection_rate": 0.416667,
+          "false_acceptance_count": 7,
+          "false_acceptance_rate": 0.583333,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.25,
+          "accepted_with_gold_in_top_5": 9,
+          "false_acceptance_ids": [
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 9
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 11,
+          "out_of_book_rejection_rate": 0.55,
+          "false_acceptance_count": 9,
+          "false_acceptance_rate": 0.45,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.071429,
+          "accepted_with_gold_in_top_5": 39,
+          "false_acceptance_ids": [
+            "O05",
+            "O08",
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 39
+        }
+      },
+      "cross_field_guard": {
+        "calibrated_max_cosine_distance": null,
+        "calibrated_min_weighted_coverage": null,
+        "calibrated_min_cross_encoder_score": -2.330467,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 30,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 30
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 12,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.25,
+          "accepted_with_gold_in_top_5": 9,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 9
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 20,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.071429,
+          "accepted_with_gold_in_top_5": 39,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 39
+        }
+      }
+    },
+    "cross_encoder_24": {
+      "cosine_only": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.0,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 6,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 30,
+          "false_acceptance_ids": [
+            "O05",
+            "O08"
+          ],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 29
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 5,
+          "out_of_book_rejection_rate": 0.416667,
+          "false_acceptance_count": 7,
+          "false_acceptance_rate": 0.583333,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 10,
+          "false_acceptance_ids": [
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 6
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 11,
+          "out_of_book_rejection_rate": 0.55,
+          "false_acceptance_count": 9,
+          "false_acceptance_rate": 0.45,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.047619,
+          "accepted_with_gold_in_top_5": 40,
+          "false_acceptance_ids": [
+            "O05",
+            "O08",
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 35
+        }
+      },
+      "coverage_only": {
+        "calibrated_max_cosine_distance": 2.0,
+        "calibrated_min_weighted_coverage": 0.5488703119779466,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 6,
+          "false_rejection_rate": 0.2,
+          "accepted_with_gold_in_top_5": 24,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "TB07",
+            "F06",
+            "M01",
+            "M04",
+            "W03",
+            "W05"
+          ],
+          "gold_parents_passing_evidence_screen": 23
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 11,
+          "out_of_book_rejection_rate": 0.916667,
+          "false_acceptance_count": 1,
+          "false_acceptance_rate": 0.083333,
+          "false_rejection_count": 9,
+          "false_rejection_rate": 0.75,
+          "accepted_with_gold_in_top_5": 3,
+          "false_acceptance_ids": [
+            "N05"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 3
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 19,
+          "out_of_book_rejection_rate": 0.95,
+          "false_acceptance_count": 1,
+          "false_acceptance_rate": 0.05,
+          "false_rejection_count": 15,
+          "false_rejection_rate": 0.357143,
+          "accepted_with_gold_in_top_5": 27,
+          "false_acceptance_ids": [
+            "N05"
+          ],
+          "false_rejection_ids": [
+            "TB07",
+            "F06",
+            "M01",
+            "M04",
+            "W03",
+            "W05",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 26
+        }
+      },
+      "cosine_and_coverage": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.443547864826329,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 5,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 25,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03"
+          ],
+          "gold_parents_passing_evidence_screen": 24
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 9,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 8,
+          "false_rejection_rate": 0.666667,
+          "accepted_with_gold_in_top_5": 4,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 4
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 17,
+          "out_of_book_rejection_rate": 0.85,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.15,
+          "false_rejection_count": 13,
+          "false_rejection_rate": 0.309524,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 28
+        }
+      },
+      "coherent_multi": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.443547864826329,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 5,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 25,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03"
+          ],
+          "gold_parents_passing_evidence_screen": 25
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 9,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 8,
+          "false_rejection_rate": 0.666667,
+          "accepted_with_gold_in_top_5": 4,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 4
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 17,
+          "out_of_book_rejection_rate": 0.85,
+          "false_acceptance_count": 3,
+          "false_acceptance_rate": 0.15,
+          "false_rejection_count": 13,
+          "false_rejection_rate": 0.309524,
+          "accepted_with_gold_in_top_5": 29,
+          "false_acceptance_ids": [
+            "N05",
+            "N06",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T06",
+            "TB07",
+            "M01",
+            "M04",
+            "W03",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P10",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 29
+        }
+      },
+      "coherent_multi_required": {
+        "calibrated_max_cosine_distance": 0.850446,
+        "calibrated_min_weighted_coverage": 0.5116145408306232,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 12,
+          "false_rejection_rate": 0.4,
+          "accepted_with_gold_in_top_5": 18,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "T01",
+            "T04",
+            "T05",
+            "T06",
+            "TB01",
+            "TB07",
+            "F01",
+            "M01",
+            "M04",
+            "W01",
+            "W02",
+            "W03"
+          ],
+          "gold_parents_passing_evidence_screen": 16
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 10,
+          "out_of_book_rejection_rate": 0.833333,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.166667,
+          "false_rejection_count": 10,
+          "false_rejection_rate": 0.833333,
+          "accepted_with_gold_in_top_5": 2,
+          "false_acceptance_ids": [
+            "N05",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11",
+            "P12"
+          ],
+          "gold_parents_passing_evidence_screen": 2
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 18,
+          "out_of_book_rejection_rate": 0.9,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.1,
+          "false_rejection_count": 22,
+          "false_rejection_rate": 0.52381,
+          "accepted_with_gold_in_top_5": 20,
+          "false_acceptance_ids": [
+            "N05",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "T01",
+            "T04",
+            "T05",
+            "T06",
+            "TB01",
+            "TB07",
+            "F01",
+            "M01",
+            "M04",
+            "W01",
+            "W02",
+            "W03",
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P07",
+            "P08",
+            "P10",
+            "P11",
+            "P12"
+          ],
+          "gold_parents_passing_evidence_screen": 18
+        }
+      },
+      "field_guard": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.0,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 30,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 29
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 12,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 10,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 6
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 20,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.047619,
+          "accepted_with_gold_in_top_5": 40,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 35
+        }
+      },
+      "coverage_and_field_guard": {
+        "calibrated_max_cosine_distance": 0.644994,
+        "calibrated_min_weighted_coverage": 0.18862441367113042,
+        "calibrated_min_cross_encoder_score": null,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 30,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 29
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 12,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.166667,
+          "accepted_with_gold_in_top_5": 10,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 4
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 20,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 2,
+          "false_rejection_rate": 0.047619,
+          "accepted_with_gold_in_top_5": 40,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P04",
+            "P05"
+          ],
+          "gold_parents_passing_evidence_screen": 33
+        }
+      },
+      "cross_relevance": {
+        "calibrated_max_cosine_distance": null,
+        "calibrated_min_weighted_coverage": null,
+        "calibrated_min_cross_encoder_score": -2.330467,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 6,
+          "out_of_book_rejection_rate": 0.75,
+          "false_acceptance_count": 2,
+          "false_acceptance_rate": 0.25,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 30,
+          "false_acceptance_ids": [
+            "O05",
+            "O08"
+          ],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 30
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 5,
+          "out_of_book_rejection_rate": 0.416667,
+          "false_acceptance_count": 7,
+          "false_acceptance_rate": 0.583333,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.25,
+          "accepted_with_gold_in_top_5": 9,
+          "false_acceptance_ids": [
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 9
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 11,
+          "out_of_book_rejection_rate": 0.55,
+          "false_acceptance_count": 9,
+          "false_acceptance_rate": 0.45,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.071429,
+          "accepted_with_gold_in_top_5": 39,
+          "false_acceptance_ids": [
+            "O05",
+            "O08",
+            "N01",
+            "N02",
+            "N05",
+            "N06",
+            "N08",
+            "N09",
+            "N12"
+          ],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 39
+        }
+      },
+      "cross_field_guard": {
+        "calibrated_max_cosine_distance": null,
+        "calibrated_min_weighted_coverage": null,
+        "calibrated_min_cross_encoder_score": -2.330467,
+        "phase8_calibration": {
+          "answerable": 30,
+          "out_of_book": 8,
+          "out_of_book_rejected": 8,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 0,
+          "false_rejection_rate": 0.0,
+          "accepted_with_gold_in_top_5": 30,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [],
+          "gold_parents_passing_evidence_screen": 30
+        },
+        "extension": {
+          "answerable": 12,
+          "out_of_book": 12,
+          "out_of_book_rejected": 12,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.25,
+          "accepted_with_gold_in_top_5": 9,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 9
+        },
+        "all": {
+          "answerable": 42,
+          "out_of_book": 20,
+          "out_of_book_rejected": 20,
+          "out_of_book_rejection_rate": 1.0,
+          "false_acceptance_count": 0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_count": 3,
+          "false_rejection_rate": 0.071429,
+          "accepted_with_gold_in_top_5": 39,
+          "false_acceptance_ids": [],
+          "false_rejection_ids": [
+            "P01",
+            "P04",
+            "P11"
+          ],
+          "gold_parents_passing_evidence_screen": 39
+        }
+      }
+    }
+  },
+  "requested_fields_without_support": {
+    "phase8_hybrid": {
+      "O05": [
+        "individual earnings"
+      ],
+      "O06": [
+        "software version"
+      ],
+      "O07": [
+        "street addresses"
+      ],
+      "O08": [
+        "exact coordinates"
+      ],
+      "N01": [
+        "individual earnings"
+      ],
+      "N02": [
+        "exact coordinates"
+      ],
+      "N03": [
+        "street addresses"
+      ],
+      "N04": [
+        "software version"
+      ],
+      "N05": [
+        "early-stop epoch (source flags precision as unverified)"
+      ],
+      "N06": [
+        "random seed"
+      ],
+      "N07": [
+        "repository revision"
+      ],
+      "N08": [
+        "business revenue"
+      ],
+      "N09": [
+        "before/after accuracy"
+      ],
+      "N12": [
+        "negative activation slope (source flags precision as unverified)"
+      ]
+    },
+    "cross_encoder_12": {
+      "O05": [
+        "individual earnings"
+      ],
+      "O06": [
+        "software version"
+      ],
+      "O07": [
+        "street addresses"
+      ],
+      "O08": [
+        "exact coordinates"
+      ],
+      "N01": [
+        "individual earnings"
+      ],
+      "N02": [
+        "exact coordinates"
+      ],
+      "N03": [
+        "street addresses"
+      ],
+      "N04": [
+        "software version"
+      ],
+      "N05": [
+        "early-stop epoch (source flags precision as unverified)"
+      ],
+      "N06": [
+        "random seed"
+      ],
+      "N07": [
+        "repository revision"
+      ],
+      "N08": [
+        "business revenue"
+      ],
+      "N09": [
+        "before/after accuracy"
+      ],
+      "N12": [
+        "negative activation slope (source flags precision as unverified)"
+      ]
+    }
+  }
+}

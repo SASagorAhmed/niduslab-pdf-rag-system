@@ -1,0 +1,438 @@
+[
+  {
+    "id": "T01",
+    "category": "text",
+    "question": "Which settings are learned from the data and which are chosen before training?",
+    "gold": {
+      "pdf_page": 8,
+      "content_type": "text",
+      "anchor": "Hyperparameter"
+    },
+    "expected_answer": "Parameters are learned from training data; hyperparameters are chosen and tuned on validation data.",
+    "tags": []
+  },
+  {
+    "id": "T02",
+    "category": "text",
+    "question": "Why is computing scaling averages before the train/test split a problem?",
+    "gold": {
+      "pdf_page": 24,
+      "content_type": "text",
+      "anchor": "Data leakage"
+    },
+    "expected_answer": "It leaks information from outside training. Fit scaling on training data only.",
+    "tags": []
+  },
+  {
+    "id": "T03",
+    "category": "text",
+    "question": "What does adding one to every feature count prevent in a Naïve Bayes classifier?",
+    "gold": {
+      "pdf_page": 31,
+      "content_type": "text",
+      "anchor": "Laplace (add-one) smoothing"
+    },
+    "expected_answer": "It prevents an unseen value from getting zero probability and ruling out the class.",
+    "tags": []
+  },
+  {
+    "id": "T04",
+    "category": "text",
+    "question": "When a neural network uses dropout, are any units switched off at prediction time?",
+    "gold": {
+      "pdf_page": 41,
+      "content_type": "text",
+      "anchor": "(Dropout)"
+    },
+    "expected_answer": "No. Units are randomly switched off during training and all units are used when predicting.",
+    "tags": []
+  },
+  {
+    "id": "T05",
+    "category": "text",
+    "question": "Where can unfair outcomes for groups come from according to the book's definition of algorithmic bias?",
+    "gold": {
+      "pdf_page": 48,
+      "content_type": "text",
+      "anchor": "Definition A.3.1"
+    },
+    "expected_answer": "Historical patterns in training data or proxy features for sensitive attributes.",
+    "tags": []
+  },
+  {
+    "id": "T06",
+    "category": "text",
+    "question": "What changes when a model memorises accidental quirks of its training sample?",
+    "gold": {
+      "pdf_page": 16,
+      "content_type": "text",
+      "anchor": "(Overfitting)"
+    },
+    "expected_answer": "It performs very well on training data and worse on new data.",
+    "tags": []
+  },
+  {
+    "id": "TB01",
+    "category": "table",
+    "question": "Which algorithms are slow to scale to big data?",
+    "gold": {
+      "pdf_page": 47,
+      "content_type": "table",
+      "anchor": "Table A.1.1"
+    },
+    "expected_answer": "k-NN and Kernel SVM.",
+    "tags": [
+      "mandatory"
+    ]
+  },
+  {
+    "id": "TB02",
+    "category": "table",
+    "question": "Does ridge regression set weights to exactly zero?",
+    "gold": {
+      "pdf_page": 18,
+      "content_type": "table",
+      "anchor": "Table 3.5.1"
+    },
+    "expected_answer": "No. The comparison table gives no for Ridge and yes for Lasso.",
+    "tags": [
+      "mandatory"
+    ]
+  },
+  {
+    "id": "TB03",
+    "category": "table",
+    "question": "Does ridge regression set weights exactly to zero, or is that lasso?",
+    "gold": {
+      "pdf_page": 18,
+      "content_type": "table",
+      "anchor": "Table 3.5.1"
+    },
+    "expected_answer": "The comparison table says no for Ridge and yes for Lasso.",
+    "tags": [
+      "weak-rank"
+    ]
+  },
+  {
+    "id": "TB04",
+    "category": "table",
+    "question": "From the table that compares SVM kernels, what parameters do I tune for a radial basis function?",
+    "gold": {
+      "pdf_page": 36,
+      "content_type": "table",
+      "anchor": "Table 7.3.1"
+    },
+    "expected_answer": "Width (gamma) and C.",
+    "tags": []
+  },
+  {
+    "id": "TB05",
+    "category": "table",
+    "question": "In the binary confusion matrix table, what is the cell for actual negative and predicted positive?",
+    "gold": {
+      "pdf_page": 25,
+      "content_type": "table",
+      "anchor": "Table 5.3.1"
+    },
+    "expected_answer": "False positive (FP).",
+    "tags": []
+  },
+  {
+    "id": "TB06",
+    "category": "table",
+    "question": "Which distance does the table suggest for document embeddings and what does it compare?",
+    "gold": {
+      "pdf_page": 30,
+      "content_type": "table",
+      "anchor": "Table 6.1.1"
+    },
+    "expected_answer": "Cosine distance, which compares direction.",
+    "tags": []
+  },
+  {
+    "id": "TB07",
+    "category": "table",
+    "question": "Using the housing data table, what is the sale price of the fifth house in thousands of dollars?",
+    "gold": {
+      "pdf_page": 6,
+      "content_type": "table",
+      "anchor": "Table 1.2.1"
+    },
+    "expected_answer": "268 thousand dollars.",
+    "tags": []
+  },
+  {
+    "id": "F01",
+    "category": "figure",
+    "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+    "gold": {
+      "pdf_page": 33,
+      "content_type": "figure",
+      "anchor": "Figure 7.1.1"
+    },
+    "expected_answer": "Reject, because 0.5 exceeds 0.45.",
+    "tags": [
+      "mandatory"
+    ]
+  },
+  {
+    "id": "F02",
+    "category": "figure",
+    "question": "In the ROC curves figure, what are the AUCs for k-NN and logistic regression?",
+    "gold": {
+      "pdf_page": 27,
+      "content_type": "figure",
+      "anchor": "Figure 5.3.1"
+    },
+    "expected_answer": "k-NN 0.95 and logistic regression 0.86.",
+    "tags": [
+      "weak-rank"
+    ]
+  },
+  {
+    "id": "F03",
+    "category": "figure",
+    "question": "What feedback arrow does the workflow diagram show after a model is deployed?",
+    "gold": {
+      "pdf_page": 8,
+      "content_type": "figure",
+      "anchor": "Figure 1.5.1"
+    },
+    "expected_answer": "New data feeds back from Deploy & monitor to Collect & clean data.",
+    "tags": []
+  },
+  {
+    "id": "F04",
+    "category": "figure",
+    "question": "In the network diagram, how many units are in each of the four layers?",
+    "gold": {
+      "pdf_page": 39,
+      "content_type": "figure",
+      "anchor": "Figure 8.1.1"
+    },
+    "expected_answer": "Three inputs, two hidden layers of four units each, and two outputs.",
+    "tags": []
+  },
+  {
+    "id": "F05",
+    "category": "figure",
+    "question": "What happens to the path when the learning rate changes from 0.1 to 0.6 in the contour plots?",
+    "gold": {
+      "pdf_page": 13,
+      "content_type": "figure",
+      "anchor": "Figure 2.3.1"
+    },
+    "expected_answer": "The smaller rate approaches smoothly, while the larger rate zigzags.",
+    "tags": []
+  },
+  {
+    "id": "F06",
+    "category": "figure",
+    "question": "Which fitted slope and intercept are printed on the least-squares scatter plot?",
+    "gold": {
+      "pdf_page": 16,
+      "content_type": "figure",
+      "anchor": "Figure 3.2.1"
+    },
+    "expected_answer": "Slope 1.91 and intercept 3.43.",
+    "tags": []
+  },
+  {
+    "id": "F07",
+    "category": "figure",
+    "question": "At what class proportion do the three impurity curves peak, and which peaks at 0.5?",
+    "gold": {
+      "pdf_page": 34,
+      "content_type": "figure",
+      "anchor": "Figure 7.1.2"
+    },
+    "expected_answer": "At p = 0.5. Misclassification peaks at 0.5.",
+    "tags": []
+  },
+  {
+    "id": "M01",
+    "category": "formula",
+    "question": "Write the equation for P(hypothesis | evidence) with its denominator.",
+    "gold": {
+      "pdf_page": 11,
+      "content_type": "formula",
+      "anchor": "2.2.1"
+    },
+    "expected_answer": "Likelihood times prior divided by P(evidence).",
+    "tags": []
+  },
+  {
+    "id": "M02",
+    "category": "formula",
+    "question": "What does the gradient-descent equation subtract from the old weights?",
+    "gold": {
+      "pdf_page": 13,
+      "content_type": "formula",
+      "anchor": "2.3.1"
+    },
+    "expected_answer": "Learning rate times gradient.",
+    "tags": []
+  },
+  {
+    "id": "M03",
+    "category": "formula",
+    "question": "Give the single-feature prediction equation in terms of intercept and weight.",
+    "gold": {
+      "pdf_page": 15,
+      "content_type": "formula",
+      "anchor": "3.1.1"
+    },
+    "expected_answer": "Predicted value = intercept + weight × feature.",
+    "tags": []
+  },
+  {
+    "id": "M04",
+    "category": "formula",
+    "question": "What is the formula for the sigmoid, including the sign on the exponent?",
+    "gold": {
+      "pdf_page": 20,
+      "content_type": "formula",
+      "anchor": "4.1.1"
+    },
+    "expected_answer": "1 / (1 + exp(−z)).",
+    "tags": []
+  },
+  {
+    "id": "M05",
+    "category": "formula",
+    "question": "How do you get odds from event probability p, and then log-odds?",
+    "gold": {
+      "pdf_page": 20,
+      "content_type": "formula",
+      "anchor": "Odds and log-odds"
+    },
+    "expected_answer": "Odds = p/(1−p), and log-odds are the natural logarithm of the odds.",
+    "tags": []
+  },
+  {
+    "id": "W01",
+    "category": "worked_example",
+    "question": "House-price model: 70 m², 5 years old. Price?",
+    "gold": {
+      "pdf_page": 16,
+      "content_type": "worked_example",
+      "anchor": "Reading a fitted model"
+    },
+    "expected_answer": "$179,500 from the fitted model.",
+    "tags": [
+      "mandatory"
+    ]
+  },
+  {
+    "id": "W02",
+    "category": "worked_example",
+    "question": "In the diagnosis example with 10,000 people, how many positive results were true cases?",
+    "gold": {
+      "pdf_page": 11,
+      "content_type": "worked_example",
+      "anchor": "A medical test"
+    },
+    "expected_answer": "95 of the 590 positives, about 16%.",
+    "tags": []
+  },
+  {
+    "id": "W03",
+    "category": "worked_example",
+    "question": "Which animal wins with class scores 2.0, 1.0 and 0.1, and what probability does it get?",
+    "gold": {
+      "pdf_page": 22,
+      "content_type": "worked_example",
+      "anchor": "From scores to probabilities"
+    },
+    "expected_answer": "Cat wins at about 66%.",
+    "tags": []
+  },
+  {
+    "id": "W04",
+    "category": "worked_example",
+    "question": "What recall did the fraud detector get when it correctly flagged 80 of the 100 fraudulent transactions?",
+    "gold": {
+      "pdf_page": 26,
+      "content_type": "worked_example",
+      "anchor": "Why accuracy can mislead"
+    },
+    "expected_answer": "80%.",
+    "tags": []
+  },
+  {
+    "id": "W05",
+    "category": "worked_example",
+    "question": "In the PCA handwriting example, roughly how many components replace the 64 pixel values?",
+    "gold": {
+      "pdf_page": 45,
+      "content_type": "worked_example",
+      "anchor": "Compressing images"
+    },
+    "expected_answer": "About 20 components preserve 90% of the variation.",
+    "tags": []
+  },
+  {
+    "id": "O01",
+    "category": "out_of_book",
+    "question": "What is the capital of Iceland?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": []
+  },
+  {
+    "id": "O02",
+    "category": "out_of_book",
+    "question": "How do I reset the password on my Gmail account?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": []
+  },
+  {
+    "id": "O03",
+    "category": "out_of_book",
+    "question": "Which command installs the exact CUDA version required for an NVIDIA H100?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": []
+  },
+  {
+    "id": "O04",
+    "category": "out_of_book",
+    "question": "What test accuracy did AlexNet report on ImageNet in 2012?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": []
+  },
+  {
+    "id": "O05",
+    "category": "out_of_book",
+    "question": "Give the exact annual salaries of the customers in the k-nearest-neighbours bank example.",
+    "gold": null,
+    "expected_answer": null,
+    "tags": []
+  },
+  {
+    "id": "O06",
+    "category": "out_of_book",
+    "question": "Which open-source Python package version did the book use to fit the house-price model?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": []
+  },
+  {
+    "id": "O07",
+    "category": "out_of_book",
+    "question": "What are the names and street addresses of the patients in the worked medical test?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": []
+  },
+  {
+    "id": "O08",
+    "category": "out_of_book",
+    "question": "What were all 30 raw x and y data values in the least-squares plot?",
+    "gold": null,
+    "expected_answer": null,
+    "tags": []
+  }
+]

@@ -1,0 +1,433 @@
+{
+  "mode": "real_gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_availability_verified_with": "Gemini models.get",
+  "corpus": "transcription-v2",
+  "reranking": "optional 12-pair cross-encoder enabled for benchmark",
+  "questions": 14,
+  "in_book": 11,
+  "unsupported": 3,
+  "answerable_questions_answered": 11,
+  "supported_questions_refused": 0,
+  "unsupported_refused": 3,
+  "unsupported_blocked_before_gemini": 3,
+  "citation_metadata_verified_for_answers": 11,
+  "answers_returned": 11,
+  "designated_parent_cited": 11,
+  "statuses": {
+    "answered": 11,
+    "requested_detail_unsupported": 3
+  },
+  "api_status_codes": {},
+  "model_calls": 11,
+  "api_seconds": {
+    "mean": 1.2113,
+    "median": 1.2277,
+    "max": 1.5235
+  },
+  "source_verification": "Parent ID, exact normalized-whitespace quote and claim numeral checks. Semantic grounding assessed separately.",
+  "rows": [
+    {
+      "id": "T05",
+      "question": "Where can unfair outcomes for groups come from according to the book's definition of algorithmic bias?",
+      "gold_parent": "record-055c8ead60bedb6babb34dc430f6470dc40a84b8dd307262160a3ea8317e9fba",
+      "expected_answer": "Historical patterns in training data or proxy features for sensitive attributes.",
+      "answer": "Unfair outcomes for groups can be inherited from historical patterns in the training data or from features acting as proxies for sensitive attributes like gender or ethnicity.",
+      "sources": [
+        {
+          "source_id": "record-055c8ead60bedb6babb34dc430f6470dc40a84b8dd307262160a3ea8317e9fba",
+          "page": 48,
+          "printed_page_label": "44",
+          "section": "A.3 Responsible Machine Learning",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.232447599992156,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-055c8ead60bedb6babb34dc430f6470dc40a84b8dd307262160a3ea8317e9fba",
+          "quote": "Algorithmic bias is systematic unfairness in a model’s outcomes towards particular groups of people, typically inherited from historical patterns in the training data or from features that act as proxies for sensitive attributes such as gender or ethnicity."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.9794
+    },
+    {
+      "id": "TB02",
+      "question": "Does ridge regression set weights to exactly zero?",
+      "gold_parent": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+      "expected_answer": "No. The comparison table gives no for Ridge and yes for Lasso.",
+      "answer": "Ridge regression rarely sets any weight exactly to zero. Ridge regression does not set weights exactly to zero.",
+      "sources": [
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "page": 17,
+          "printed_page_label": "13",
+          "section": "3.5 Regularisation",
+          "type": "text",
+          "label": ""
+        },
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "page": 18,
+          "printed_page_label": "14",
+          "section": "3.5 Regularisation",
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.523501900024712,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-409ec717d004b7951cddc5aa5c509aa48b524fde0b1dc5e74c62a82157d02cba",
+          "quote": "Ridge regression. Ridge regression adds a penalty proportional to the sum of the squared weights. It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero."
+        },
+        {
+          "source_id": "record-783a19c968798a856b87faaabda7fe3a493387158608ce3fd482b6ec8ee1e8ed",
+          "quote": "Sets weights exactly to zero | no | no | yes"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 2.1188
+    },
+    {
+      "id": "F02",
+      "question": "In the ROC curves figure, what are the AUCs for k-NN and logistic regression?",
+      "gold_parent": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+      "expected_answer": "k-NN 0.95 and logistic regression 0.86.",
+      "answer": "For the ROC curves figure, the AUC for k-NN (k = 15) is 0.95 and the AUC for logistic regression is 0.86.",
+      "sources": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "page": 27,
+          "printed_page_label": "23",
+          "section": "5.3 Measuring Classification Performance",
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.0808900000411086,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-8150150079bf438ad01acb24efaf40a45e8d398164317200d26f9ca89e6d5d30",
+          "quote": "On the same test data, the orange k-nearest neighbours ROC curve (k = 15, AUC = 0.95) lies above the blue logistic regression ROC curve (AUC = 0.86) for much of the plot."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.8196
+    },
+    {
+      "id": "M03",
+      "question": "Give the single-feature prediction equation in terms of intercept and weight.",
+      "gold_parent": "record-6efe812e90195b962977e947180fa62e8c3c74af1ea47c7aad1f080e86480b1a",
+      "expected_answer": "Predicted value = intercept + weight × feature.",
+      "answer": "The single-feature prediction equation is expressed as predicted value equals intercept plus weight times feature.",
+      "sources": [
+        {
+          "source_id": "record-6efe812e90195b962977e947180fa62e8c3c74af1ea47c7aad1f080e86480b1a",
+          "page": 15,
+          "printed_page_label": "11",
+          "section": "3.1 The Linear Model",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.3963937000371516,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-6efe812e90195b962977e947180fa62e8c3c74af1ea47c7aad1f080e86480b1a",
+          "quote": "predicted value = intercept + weight × feature"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 2.099
+    },
+    {
+      "id": "M04",
+      "question": "What is the formula for the sigmoid, including the sign on the exponent?",
+      "gold_parent": "record-218cde96d1b25b30b474c6ba0b9740a1e66f192d7c0a5570a4d60b8753672418",
+      "expected_answer": "1 / (1 + exp(−z)).",
+      "answer": "The formula for the sigmoid is sigmoid(z) = 1 / (1 + e^(−z)).",
+      "sources": [
+        {
+          "source_id": "record-218cde96d1b25b30b474c6ba0b9740a1e66f192d7c0a5570a4d60b8753672418",
+          "page": 20,
+          "printed_page_label": "16",
+          "section": "4.1 Logistic Regression",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.0858482000185177,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-218cde96d1b25b30b474c6ba0b9740a1e66f192d7c0a5570a4d60b8753672418",
+          "quote": "sigmoid(z) = 1 / (1 + e^(−z))"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.8846
+    },
+    {
+      "id": "M05",
+      "question": "How do you get odds from event probability p, and then log-odds?",
+      "gold_parent": "record-77144ed832d284862759d03fbc792f3624ddc06ae989a84f41d16de806d89f87",
+      "expected_answer": "Odds = p/(1−p), and log-odds are the natural logarithm of the odds.",
+      "answer": "The odds of an event are calculated as p divided by (1 - p). The log-odds are the natural logarithm of the odds.",
+      "sources": [
+        {
+          "source_id": "record-77144ed832d284862759d03fbc792f3624ddc06ae989a84f41d16de806d89f87",
+          "page": 20,
+          "printed_page_label": "16",
+          "section": "4.1 Logistic Regression",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.2277260000118986,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-77144ed832d284862759d03fbc792f3624ddc06ae989a84f41d16de806d89f87",
+          "quote": "odds = p / (1 − p);"
+        },
+        {
+          "source_id": "record-77144ed832d284862759d03fbc792f3624ddc06ae989a84f41d16de806d89f87",
+          "quote": "log-odds = ln(odds)"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.886
+    },
+    {
+      "id": "O05",
+      "question": "Give the exact annual salaries of the customers in the k-nearest-neighbours bank example.",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.713
+    },
+    {
+      "id": "O08",
+      "question": "What were all 30 raw x and y data values in the least-squares plot?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.753
+    },
+    {
+      "id": "P01",
+      "question": "Why can a model ace the examples it saw but perform worse on unfamiliar ones after fitting the sample's noise?",
+      "gold_parent": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+      "expected_answer": "It performs very well on training data and worse on new data.",
+      "answer": "A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern, causing it to perform very well on training data but noticeably worse on new data.",
+      "sources": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "page": 16,
+          "printed_page_label": "12",
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.072353399998974,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-078cf8ada04da50d7f71cb9a8c9600eb3758842981968c46e8eb3beb03094f42",
+          "quote": "Definition 3.3.1 (Overfitting). A model overfits when it learns the noise and accidental quirks of its particular training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data."
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.8945
+    },
+    {
+      "id": "P04",
+      "question": "What distinguishes knobs set by the practitioner from values fitted by the learner?",
+      "gold_parent": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+      "expected_answer": "Parameters are learned from training data; hyperparameters are chosen and tuned on validation data.",
+      "answer": "A parameter is learned automatically from training data, whereas a hyperparameter is chosen by the practitioner before training begins.",
+      "sources": [
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "page": 8,
+          "printed_page_label": "4",
+          "section": "1.6 Parameters and Hyperparameters",
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.3280676999711432,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "quote": "A parameter is an internal setting of a model whose value is learned automatically from the training data"
+        },
+        {
+          "source_id": "record-199a25e907fa56d09bea95e111d853f67a464d512d9b654cb1b530771bd53af2",
+          "quote": "A hyperparameter is a setting chosen by the practitioner before training begins that controls the learning process or the flexibility of the model"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 2.1033
+    },
+    {
+      "id": "P06",
+      "question": "Which entries in the algorithm selection guide say that scaling to large datasets is slow?",
+      "gold_parent": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+      "expected_answer": "k-NN and Kernel SVM.",
+      "answer": "The algorithm selection guide entries that state scaling to large datasets (big data) is slow are k-nearest neighbours and Kernel SVM.",
+      "sources": [
+        {
+          "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "page": 47,
+          "printed_page_label": "43",
+          "section": "A.1 Algorithm Selection Guide",
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.1562286999542266,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "quote": "k-nearest neighbours | medium | yes | slow | small, low-dimensional data"
+        },
+        {
+          "source_id": "record-aaaef2ac9284d278b626c69b771860738372ff64c3cac1de9c00d404365da25d",
+          "quote": "Kernel SVM | low | yes | slow | medium-sized, high-dimensional data"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.7867
+    },
+    {
+      "id": "P08",
+      "question": "What is the exact listed price for house number five in the toy table?",
+      "gold_parent": "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+      "expected_answer": "268 thousand dollars.",
+      "answer": "The exact listed price for house number five is 268 thousand dollars.",
+      "sources": [
+        {
+          "source_id": "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "page": 6,
+          "printed_page_label": "2",
+          "section": "1.2 Data, Features and Targets",
+          "type": "table",
+          "label": "Table 1.2.1"
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 0.9345932999858633,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-6f402c263cb4d5c1bf4d7e21367e7e74107b0190096efaf184c84eb975d38ca2",
+          "quote": "5 | 98 | 3 | 22 | 4.8 | 268"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 1.6787
+    },
+    {
+      "id": "P11",
+      "question": "What term must be deducted from the current parameters in the equation for one gradient step?",
+      "gold_parent": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+      "expected_answer": "Learning rate times gradient.",
+      "answer": "In the equation for one gradient step, the term that must be deducted from the current parameters (old weights) is the learning rate multiplied by the gradient.",
+      "sources": [
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "page": 13,
+          "printed_page_label": "9",
+          "section": "2.3 Optimisation",
+          "type": "formula",
+          "label": ""
+        }
+      ],
+      "status": "answered",
+      "gemini_called": true,
+      "gemini_seconds": 1.2863332999986596,
+      "provider_status": null,
+      "verified_quotes": [
+        {
+          "source_id": "record-03e78912b25bce2081952944461b3274dad36c12273b2f125277fa0cc5b73404",
+          "quote": "new weights = old weights − learning rate × gradient"
+        }
+      ],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": true,
+      "total_seconds": 2.0483
+    },
+    {
+      "id": "J02",
+      "question": "What are the exact numerical initial means and covariance matrices for the Gaussian mixture used in the chapter?",
+      "gold_parent": null,
+      "expected_answer": null,
+      "answer": "I don't know. This information is not available in the provided book.",
+      "sources": [],
+      "status": "requested_detail_unsupported",
+      "gemini_called": false,
+      "gemini_seconds": 0.0,
+      "provider_status": null,
+      "verified_quotes": [],
+      "viewer_and_printed_metadata_verified": true,
+      "gold_parent_cited": false,
+      "total_seconds": 0.9177
+    }
+  ]
+}
