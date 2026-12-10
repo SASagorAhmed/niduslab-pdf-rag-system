@@ -17,7 +17,7 @@ from app.config import BACKEND_DIR, ENV_FILE
 
 DB_NAME_PATTERN = re.compile(r"^[A-Za-z0-9_]{1,64}$")
 POOL_MAXSIZE = 6
-POOL_PING_IDLE_SECONDS = 20.0
+POOL_PING_IDLE_SECONDS = 8.0
 
 _ENV_LOCK = Lock()
 _ENV_CACHE: tuple[int | None, dict] = (None, {})

@@ -395,3 +395,69 @@ def test_multi_section_overfitting_and_regularisation_preserves_both_facets():
     assert failure is None and len(plan) == 2
     pages = {parents[w["source"]["original_record_id"]]["pdf_page"] for _, ws in plan for w in ws}
     assert pages == {16, 17}
+
+
+def test_named_table_false_insufficient_recovers_while_unlabelled_stays_blocked():
+    from app.answer_generator import _should_recover_named_visual
+
+    t551 = {
+        "id": "rec-t551", "pdf_page": 28, "printed_page_label": "24",
+        "section": "5.5 Diagnosing Problems", "content_type": "table",
+        "citation_type": "table", "label": "Table 5.5.1",
+        "text": "Table 5.5.1\n5.5 Diagnosing Problems\nReading training and validation errors.\n"
+                "Training error | Validation error | Diagnosis | Remedies\n"
+                "High | High | Underfitting (high bias) | richer features, more flexible model, less regularisation, longer training",
+        "source": {
+            "caption": "Reading training and validation errors.",
+            "headers": ["Training error", "Validation error", "Diagnosis", "Remedies"],
+            "rows": [["High", "High", "Underfitting (high bias)", "richer features, more flexible model, less regularisation, longer training"]],
+        },
+    }
+    f821 = {
+        "id": "rec-f821", "pdf_page": 39, "printed_page_label": "35",
+        "section": "8.2 Activation Functions", "content_type": "figure",
+        "citation_type": "figure", "label": "Figure 8.2.1",
+        "text": "Figure 8.2.1\nReLU outputs zero for negative inputs, whereas Leaky ReLU maintains a small negative-side slope.",
+        "source": {"caption": "ReLU and Leaky ReLU."},
+    }
+    assert _should_recover_named_visual("What are some remedies for underfitting listed in Table 5.5.1?", {"rec-t551": t551}) is True
+    assert _should_recover_named_visual("What is the exact negative-side numerical slope of Leaky ReLU in Figure 8.2.1?", {"rec-f821": f821}) is False
+
+    seg = {
+        "id": "seg-t551", "original_record_id": "rec-t551", "pdf_page": 28, "printed_page_label": "24",
+        "section": t551["section"], "content_type": "table", "citation_type": "table",
+        "label": "Table 5.5.1", "text": t551["text"],
+    }
+    retriever = SimpleNamespace(
+        parents={"rec-t551": t551},
+        segments={"seg-t551": seg},
+        retrieve=lambda query, top_k=5, strategy="hybrid": [
+            SimpleNamespace(segment=seg, source=seg, cosine_distance=0.1, rank_score=0.9)
+        ],
+    )
+
+    class FlakyTableGemini:
+        supports_correction = True
+
+        def __init__(self):
+            self.feedbacks = []
+
+        def generate(self, question, evidence, **options):
+            self.feedbacks.append(options.get("correction_feedback"))
+            if len(self.feedbacks) == 1:
+                return json.dumps({"status": "insufficient", "claims": []})
+            excerpts = evidence[0]["excerpts"]
+            row_eid = next(eid for eid, text in excerpts.items() if "richer features" in text)
+            return json.dumps({"status": "answered", "claims": [
+                {"text": "Table 5.5.1 lists richer features, more flexible model, less regularisation, and longer training.",
+                 "facet_ids": [1], "evidence": [{"source_id": "rec-t551", "excerpt_id": row_eid}]}
+            ]})
+
+    gemini = FlakyTableGemini()
+    result = GroundedAnswerGenerator(retriever, gemini).answer(
+        "What are some remedies for underfitting listed in Table 5.5.1?", expand_search=True
+    )
+    assert result.status == "answered"
+    assert len(gemini.feedbacks) == 2
+    assert gemini.feedbacks[0] is None and "Table or Figure" in (gemini.feedbacks[1] or "")
+    assert result.sources[0]["label"] == "Table 5.5.1"
