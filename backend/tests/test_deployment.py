@@ -368,3 +368,54 @@ def test_ui_ask_returns_real_measured_pipeline_trace_and_cached_trace(monkeypatc
         assert trace2["cached"] is True
         assert [step["stage"] for step in trace2["steps"]] == ["cache"]
         assert trace2["total_ms"] < 100
+
+
+def test_device_id_resolves_cookie_first_then_header_and_rejects_invalid_uuid():
+    from types import SimpleNamespace
+    from uuid import uuid4
+    from app.history_api import COOKIE, DEVICE_HEADER, device_id
+
+    cookie_uuid = str(uuid4())
+    header_uuid = str(uuid4())
+
+    req_both = SimpleNamespace(cookies={COOKIE: cookie_uuid}, headers={DEVICE_HEADER: header_uuid})
+    assert device_id(req_both) == cookie_uuid
+
+    req_header = SimpleNamespace(cookies={}, headers={DEVICE_HEADER: header_uuid})
+    assert device_id(req_header) == header_uuid
+
+    req_invalid = SimpleNamespace(cookies={}, headers={DEVICE_HEADER: "not-a-valid-uuid"})
+    assert device_id(req_invalid) is None
+
+    req_empty = SimpleNamespace(cookies={}, headers={})
+    assert device_id(req_empty) is None
+
+
+def test_cors_allows_and_exposes_device_header(monkeypatch):
+    monkeypatch.setenv("CORS_ALLOWED_ORIGINS", "https://niduslabai.vercel.app")
+    app = create_ui_app(rerank=False, lazy_pipeline=True)
+    with TestClient(app) as client:
+        preflight = client.options(
+            "/ui/history",
+            headers={
+                "Origin": "https://niduslabai.vercel.app",
+                "Access-Control-Request-Method": "GET",
+                "Access-Control-Request-Headers": "X-Nidus-Device, Content-Type",
+            },
+        )
+        assert preflight.status_code == 200
+        allowed = preflight.headers.get("access-control-allow-headers", "").lower()
+        assert "x-nidus-device" in allowed
+
+
+def test_transient_socket_and_5xx_errors_retry_while_daily_quota_and_400_do_not():
+    import httpx
+    from app.answer_generator import is_retryable_provider_error
+
+    assert is_retryable_provider_error(httpx.RemoteProtocolError("Server disconnected"), None, False) is True
+    assert is_retryable_provider_error(TimeoutError("read timed out"), None, False) is True
+    assert is_retryable_provider_error(RuntimeError("upstream 500"), 500, False) is True
+    assert is_retryable_provider_error(RuntimeError("rate limit"), 429, False) is True
+    assert is_retryable_provider_error(RuntimeError("daily limit"), 429, True) is False
+    assert is_retryable_provider_error(RuntimeError("bad request"), 400, False) is False
+    assert is_retryable_provider_error(RuntimeError("unauthorized"), 401, False) is False

@@ -17,6 +17,7 @@ from app.main import AskRequest, StrictModel, log
 from app.security import allowed_cors_origins, cookie_samesite
 
 COOKIE = "__Host-nidus-device"
+DEVICE_HEADER = "X-Nidus-Device"
 COOKIE_SECONDS = 365 * 24 * 60 * 60
 
 
@@ -42,13 +43,21 @@ def owner(cursor, request, *, lock=False):
     return None
 
 
-def device_id(request):
-    raw = request.cookies.get(COOKIE, "")
+def _valid_uuid4(raw):
+    if not isinstance(raw, str) or not raw:
+        return None
     try:
         parsed = UUID(raw)
     except ValueError:
         return None
     return raw if parsed.version == 4 and str(parsed) == raw else None
+
+
+def device_id(request):
+    return (
+        _valid_uuid4(request.cookies.get(COOKIE, ""))
+        or _valid_uuid4(request.headers.get(DEVICE_HEADER, "").strip())
+    )
 
 
 def owned_conversation(cursor, request, conversation, *, lock=False):
@@ -195,11 +204,12 @@ def attach_history(application, answer_question):
     def list_conversations(request: Request, response: Response, q: str = Query("", max_length=255)):
         with session() as cursor:
             user = owner(cursor, request)
-            device = request.cookies.get(COOKIE)
+            device = device_id(request)
             if user is None:
-                device = str(uuid4())
-                cursor.execute("INSERT INTO anonymous_users (device_id) VALUES (%s)", (device,))
-                user = {"id": cursor.lastrowid}
+                device = device or str(uuid4())
+                cursor.execute("INSERT IGNORE INTO anonymous_users (device_id) VALUES (%s)", (device,))
+                cursor.execute("SELECT id FROM anonymous_users WHERE device_id=%s", (device,))
+                user = cursor.fetchone()
             else:
                 cursor.execute("UPDATE anonymous_users SET last_seen_at=UTC_TIMESTAMP(6) WHERE id=%s", (user["id"],))
             cursor.execute(
@@ -214,6 +224,7 @@ def attach_history(application, answer_question):
         response.set_cookie(
             COOKIE, device, max_age=COOKIE_SECONDS, secure=True, httponly=True, samesite=cookie_samesite()
         )
+        response.headers[DEVICE_HEADER] = device
         return [dated_chat(row) for row in rows]
 
     @application.delete("/ui/history", status_code=204)

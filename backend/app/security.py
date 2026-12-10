@@ -176,8 +176,8 @@ def attach_production_security(application) -> None:
             allow_origins=list(origins),
             allow_credentials=True,
             allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"],
-            allow_headers=["Content-Type", "Accept"],
-            expose_headers=["Content-Disposition"],
+            allow_headers=["Content-Type", "Accept", "X-Nidus-Device"],
+            expose_headers=["Content-Disposition", "X-Nidus-Device"],
             max_age=600,
         )
 

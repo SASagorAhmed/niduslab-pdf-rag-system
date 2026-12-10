@@ -4,6 +4,66 @@ export function apiUrl(path: string): string {
   return API_BASE_URL + (path.startsWith('/') ? path : '/' + path)
 }
 export const PDF_URL = apiUrl('/reference/Machine_Learning_Essentials.pdf')
+
+const DEVICE_ID_KEY = 'nidus-device-id'
+const DEVICE_CONSENT_KEY = 'nidus-device-consent'
+const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+export type DeviceConsent = 'granted' | 'declined' | null
+let sessionDeviceId: string | null = null
+
+export function getDeviceConsent(): DeviceConsent {
+  try {
+    const raw = localStorage.getItem(DEVICE_CONSENT_KEY)
+    if (raw === 'granted' || raw === 'declined') return raw
+  } catch { /* Storage unavailable. */ }
+  return null
+}
+
+export function getStoredDeviceId(): string | null {
+  try {
+    const raw = localStorage.getItem(DEVICE_ID_KEY)
+    if (raw && UUID_V4.test(raw)) return raw
+  } catch { /* Storage unavailable. */ }
+  return sessionDeviceId
+}
+
+export function saveDeviceId(value: string | null) {
+  if (!value || !UUID_V4.test(value)) return
+  sessionDeviceId = value
+  if (getDeviceConsent() !== 'granted') return
+  try { localStorage.setItem(DEVICE_ID_KEY, value) } catch { /* Storage unavailable. */ }
+}
+
+export function ensurePersistentDeviceId(): string {
+  const existing = getStoredDeviceId()
+  const chosen = existing ?? crypto.randomUUID()
+  sessionDeviceId = chosen
+  if (getDeviceConsent() === 'granted') {
+    try { localStorage.setItem(DEVICE_ID_KEY, chosen) } catch { /* Storage unavailable. */ }
+  }
+  return chosen
+}
+
+export function setDeviceConsent(choice: 'granted' | 'declined') {
+  try { localStorage.setItem(DEVICE_CONSENT_KEY, choice) } catch { /* Storage unavailable. */ }
+  if (choice === 'granted') {
+    const chosen = getStoredDeviceId() ?? crypto.randomUUID()
+    sessionDeviceId = chosen
+    try { localStorage.setItem(DEVICE_ID_KEY, chosen) } catch { /* Storage unavailable. */ }
+  } else {
+    sessionDeviceId = null
+    try { localStorage.removeItem(DEVICE_ID_KEY) } catch { /* Storage unavailable. */ }
+  }
+}
+
+function historyHeaders(extra?: Record<string, string>): Record<string, string> {
+  const headers: Record<string, string> = { ...(extra ?? {}) }
+  if (getDeviceConsent() !== 'declined') {
+    const id = getStoredDeviceId() ?? ensurePersistentDeviceId()
+    if (id) headers['X-Nidus-Device'] = id
+  }
+  return headers
+}
 export type Source = { section: string; page: number; type: 'text' | 'table' | 'figure' | 'formula'; label: string }
 export type RelatedTopic = { title: string; source_index: number }
 export type SuggestedQuestion = { question: string; source_index: number }
@@ -30,7 +90,8 @@ function isSource(value: unknown): value is Source {
 export async function ask(question: string, saved?: { conversation: string; turn: string }, history: Turn[] = []): Promise<Answer> {
   let response: Response
   try {
-    const options: RequestInit = { method: saved ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' },
+    const options: RequestInit = { method: saved ? 'PUT' : 'POST',
+      headers: saved ? historyHeaders({ 'Content-Type': 'application/json' }) : { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify({ question }), signal: AbortSignal.timeout(90000) }
     const context = history.filter(turn => turn.answer).slice(-5).map(turn => ({
@@ -100,15 +161,17 @@ export async function ask(question: string, saved?: { conversation: string; turn
 async function historyRequest<T>(path = '', method = 'GET', body?: object, timeoutMs = 15000): Promise<T> {
   let response: Response
   try {
+    const headers = historyHeaders(body ? { 'Content-Type': 'application/json' } : undefined)
     response = await fetch(apiUrl('/ui/history' + path), {
       method, cache: 'no-store', credentials: 'include', signal: AbortSignal.timeout(timeoutMs),
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      headers: Object.keys(headers).length ? headers : undefined,
       body: body ? JSON.stringify(body) : undefined,
     })
   } catch {
     throw new Error('Chat history is temporarily unavailable. Please try again.')
   }
   if (!response.ok) throw new Error('Chat history is temporarily unavailable.')
+  saveDeviceId(response.headers.get('X-Nidus-Device'))
   return response.status === 204 ? undefined as T : await response.json() as T
 }
 
@@ -128,8 +191,10 @@ export const history = {
   delete: (id: string) => historyRequest<void>('/' + id, 'DELETE'),
   clear: () => historyRequest<void>('', 'DELETE'),
   async pdf(id: string): Promise<Blob> {
+    const headers = historyHeaders()
     const response = await fetch(apiUrl('/ui/history/' + id + '/export.pdf'), {
       cache: 'no-store', credentials: 'include', signal: AbortSignal.timeout(30000),
+      headers: Object.keys(headers).length ? headers : undefined,
     })
     if (!response.ok || !response.headers.get('Content-Type')?.startsWith('application/pdf')) {
       throw new Error('The conversation PDF could not be downloaded.')

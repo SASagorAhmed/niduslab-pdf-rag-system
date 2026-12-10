@@ -1,7 +1,8 @@
 import type { Chat } from './api'
 
 export function formatDurationMs(ms: number) {
-  return ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toFixed(2) + ' s'
+  const seconds = Math.max(1, Math.round(ms / 1000))
+  return seconds + 's'
 }
 
 export function formattedDate(date: string) {

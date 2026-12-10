@@ -2,8 +2,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, Clock, Copy, Download, Ellipsis, FileText, FlaskConical, FunctionSquare, Image as ImageIcon, Menu, MessageSquare, Moon, Pencil, Plus, Settings, Sun, Table2, Trash2, X } from 'lucide-react'
 import { flushSync } from 'react-dom'
 import book from './page-labels.json'
-import { ask, history, PDF_URL } from './api'
-import type { Answer, Chat, Source, Turn } from './api'
+import { ask, getDeviceConsent, history, PDF_URL, setDeviceConsent } from './api'
+import type { Answer, Chat, DeviceConsent, Source, Turn } from './api'
 import { conversationJson, conversationText, download, formatDurationMs, formattedDate } from './chatExport'
 import HistoryDialog from './HistoryDialog'
 import BookVisual from './BookVisual'
@@ -53,7 +53,10 @@ export default function App() {
   const [searchVersion, setSearchVersion] = useState(0)
   const [input, setInput] = useState('')
   const [pending, setPending] = useState(false)
-  const [elapsedMs, setElapsedMs] = useState(0)
+  const [elapsedSec, setElapsedSec] = useState(1)
+  const [syncSec, setSyncSec] = useState(1)
+  const [showPageLoader, setShowPageLoader] = useState(false)
+  const [consent, setConsent] = useState<DeviceConsent>(() => getDeviceConsent())
   const [reader, setReader] = useState(false)
   const [page, setPage] = useState(1)
   const [labels, setLabels] = useState<string[]>(book.labels)
@@ -85,16 +88,40 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
-    if (!pending) { setElapsedMs(0); return }
+    if (!pending) { setElapsedSec(1); return }
     const started = performance.now()
-    setElapsedMs(0)
-    const timer = window.setInterval(() => setElapsedMs(performance.now() - started), 100)
+    setElapsedSec(1)
+    const timer = window.setInterval(() => setElapsedSec(Math.floor((performance.now() - started) / 1000) + 1), 250)
     return () => window.clearInterval(timer)
   }, [pending])
 
   useEffect(() => {
+    if (mode !== 'loading' && !historyBusy) { setSyncSec(1); return }
+    const started = performance.now()
+    setSyncSec(1)
+    const timer = window.setInterval(() => setSyncSec(Math.floor((performance.now() - started) / 1000) + 1), 250)
+    return () => window.clearInterval(timer)
+  }, [mode, historyBusy])
+
+  useEffect(() => {
+    if (mode !== 'loading') { setShowPageLoader(false); return }
+    const timer = window.setTimeout(() => setShowPageLoader(true), 150)
+    return () => window.clearTimeout(timer)
+  }, [mode])
+
+  useEffect(() => {
     let cancelled = false
     async function initialize(): Promise<'server' | 'local'> {
+      if (getDeviceConsent() === 'declined') {
+        if (!userInteracted.current) {
+          const local = restore()
+          setChats(local); setActive(local[0].id)
+        }
+        modeRef.current = 'local'
+        setMode('local')
+        setHistoryNotice('Device sync is off. Conversations stay only in this browser.')
+        return 'local'
+      }
       let entries: Awaited<ReturnType<typeof history.list>>
       try { entries = await history.list() }
       catch {
@@ -112,7 +139,10 @@ export default function App() {
       const first = entries[0]
       if (first) {
         if (userInteracted.current) {
-          setChats(current => [...current, ...entries.map(c => ({ ...c, turns: [] }))])
+          setChats(current => {
+            const seen = new Set(current.map(c => c.id))
+            return [...current, ...entries.filter(e => !seen.has(e.id)).map(c => ({ ...c, turns: [] }))]
+          })
         } else {
           let initial: Chat
           try { initial = await history.restore(first.id) }
@@ -122,7 +152,11 @@ export default function App() {
           }
           if (cancelled) return 'server'
           if (userInteracted.current) {
-            setChats(current => [...current, initial, ...entries.slice(1).map(c => ({ ...c, turns: [] }))])
+            setChats(current => {
+              const seen = new Set(current.map(c => c.id))
+              const extras = [initial, ...entries.slice(1).map(c => ({ ...c, turns: [] }))].filter(e => !seen.has(e.id))
+              return [...current, ...extras]
+            })
           } else {
             setChats([initial, ...entries.slice(1).map(c => ({ ...c, turns: [] }))])
             setActive(first.id)
@@ -135,7 +169,7 @@ export default function App() {
     }
     initPromise.current = initialize()
     return () => { cancelled = true }
-  }, [])
+  }, [consent])
   useEffect(() => {
     if (mode !== 'local') return
     try { localStorage.setItem('nidus-chats-v1', JSON.stringify(chats)) } catch { /* Storage quota is browser-managed. */ }
@@ -293,6 +327,25 @@ export default function App() {
     catch { setCopy(turn.id + '-error') }
   }
 
+  function handleConsent(choice: 'granted' | 'declined') {
+    const wasLocal = modeRef.current === 'local'
+    setDeviceConsent(choice)
+    setConsent(choice)
+    if (choice === 'declined') {
+      modeRef.current = 'local'
+      setMode('local')
+      setHistoryNotice('Device sync is off. Conversations stay only in this browser.')
+      setNotification({ text: 'Using browser-only session mode.' })
+    } else {
+      setHistoryNotice('')
+      if (wasLocal) {
+        modeRef.current = 'loading'
+        setMode('loading')
+      }
+      setNotification({ text: 'Anonymous device ID saved for chat history sync.' })
+    }
+  }
+
   const busy = pending || historyBusy
   const canExport = mode === 'server' ? !chat.draft : chat.turns.length > 0
   const historyEntries = chats.filter(c => mode === 'server' ? !c.draft : c.turns.length)
@@ -329,7 +382,8 @@ export default function App() {
     <main className="chat">
       <header className="topbar">
         {(mode === 'loading' || historyBusy) && <div className="top-progress" role="progressbar" aria-label="Loading"/>}
-        <button className="icon mobile-menu" aria-label="Open navigation" onClick={() => setNav(true)}><Menu size={21}/></button><span>Research workspace</span>
+        <button className="icon mobile-menu" aria-label="Open navigation" onClick={() => setNav(true)}><Menu size={21}/></button>
+        <span className="topbar-title">Research workspace{(mode === 'loading' || historyBusy) && <span className="mini-loader" role="status" aria-live="polite"><span className="mini-spinner" aria-hidden="true"/><span>Syncing</span><span className="mini-timer">{syncSec}s</span></span>}</span>
         <div className="topbar-actions">
           <button className="book-toggle theme-toggle" type="button" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}>
             {theme === 'dark' ? <Sun size={16}/> : <Moon size={16}/>}<span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
@@ -345,7 +399,11 @@ export default function App() {
         </div>
       </header>
       <div className="conversation" ref={scroll} aria-label="Conversation">
-        {chat.turns.length === 0 ? <section className="welcome">
+        {mode === 'loading' && showPageLoader && chat.turns.length === 0 ? <section className="page-loader" role="status" aria-live="polite">
+          <div className="loader-ring" aria-hidden="true"><BookOpen size={26}/></div>
+          <h2>Loading NidusLab…</h2>
+          <p>Syncing your workspace and textbook references… {syncSec}s</p>
+        </section> : chat.turns.length === 0 ? <section className="welcome">
           <div className="welcome-icon"><BookOpen strokeWidth={1.65} size={36}/></div>
           <h1>Ask the book.</h1>
           <p>Explore <em>Machine Learning Essentials</em> with answers you can trace back to the original page.</p>
@@ -434,13 +492,23 @@ export default function App() {
                       title={turn.answer?.sources[item.source_index]?.section}>{item.question}</button>)}</div>
                   </section>}
                   <button className="icon copy" aria-label="Copy answer" title="Copy answer" onClick={() => void copyAnswer(turn)}>{copy === turn.id ? <Check size={16}/> : <Copy size={16}/>}</button>{copy === turn.id + '-error' && <small role="status">Clipboard unavailable.</small>}
-                </> : pending ? <div className="thinking" role="status"><i/><i/><i/><span>Analyzing question &amp; searching textbook…</span><span className="thinking-timer">{(elapsedMs / 1000).toFixed(1)}s</span></div>
+                </> : pending ? <div className="thinking" role="status" aria-live="polite"><span className="thinking-spinner" aria-hidden="true"/><span className="thinking-label">Thinking…</span><span className="thinking-timer">{elapsedSec}s</span></div>
                   : <div className="reply-error">No answer was saved. <button onClick={() => setInput(turn.question)}>Edit question</button></div>}
               </div>
             </section>
           </article>)}
         </div>}
       </div>
+      {consent === null && <aside className="consent-bar" role="region" aria-label="Device history permission">
+        <div className="consent-text">
+          <strong>Save chat history on this device?</strong>
+          <span>NidusLab stores only a random anonymous device ID in this browser to keep your chats synced — no personal data is collected.</span>
+        </div>
+        <div className="consent-actions">
+          <button type="button" className="consent-secondary" onClick={() => handleConsent('declined')}>Session only</button>
+          <button type="button" className="consent-primary" onClick={() => handleConsent('granted')}>Allow &amp; save</button>
+        </div>
+      </aside>}
       <footer className="composer-wrap">
         <form className="composer" onSubmit={e => { e.preventDefault(); void send(input) }}><textarea ref={textarea} aria-label="Question" placeholder="Ask a question about the book…" rows={1} maxLength={4096} value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => {
           if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(input) }
@@ -450,7 +518,7 @@ export default function App() {
     </main>
 
     {reader && <Suspense fallback={<aside className="reader"><p className="loading-text">Opening reference reader…</p></aside>}><Reader url={PDF_URL} page={page} setPage={setPage} selection={selected} close={() => setReader(false)} setLabels={setLabels}/></Suspense>}
-    {settings && <div className="modal-backdrop" onClick={() => setSettings(false)}><section className="settings-modal" role="dialog" aria-modal="true" aria-label="Settings" onClick={e => e.stopPropagation()}><header><h2>Settings</h2><button className="icon" aria-label="Close settings" onClick={() => setSettings(false)}><X size={18}/></button></header><div className="settings-list"><label><input type="checkbox" checked={expand} onChange={e => { setExpand(e.target.checked); localStorage.setItem('nidus-expand', String(e.target.checked)) }}/> Expand references by default</label><label><input type="checkbox" checked={theme === 'dark'} onChange={e => setTheme(e.target.checked ? 'dark' : 'light')}/> Dark mode</label></div><p>{mode === 'server' ? 'Saved conversations are linked to this browser.' : 'Local history is saved in this browser.'}</p>
+    {settings && <div className="modal-backdrop" onClick={() => setSettings(false)}><section className="settings-modal" role="dialog" aria-modal="true" aria-label="Settings" onClick={e => e.stopPropagation()}><header><h2>Settings</h2><button className="icon" aria-label="Close settings" onClick={() => setSettings(false)}><X size={18}/></button></header><div className="settings-list"><label><input type="checkbox" checked={expand} onChange={e => { setExpand(e.target.checked); localStorage.setItem('nidus-expand', String(e.target.checked)) }}/> Expand references by default</label><label><input type="checkbox" checked={theme === 'dark'} onChange={e => setTheme(e.target.checked ? 'dark' : 'light')}/> Dark mode</label><label><input type="checkbox" checked={consent !== 'declined'} onChange={e => handleConsent(e.target.checked ? 'granted' : 'declined')}/> Save anonymous device ID for synced history</label></div><p>{mode === 'server' ? 'Saved conversations are linked to this browser via an anonymous device ID.' : 'Local history is saved only in this browser.'}</p>
       <button className="danger-text clear-history" disabled={busy} onClick={() => { setSettings(false); openAction({ kind: 'clear' }) }}>Clear All Chats</button>
     </section></div>}
     {action && <HistoryDialog title={action.kind === 'rename' ? 'Rename conversation' : action.kind === 'delete' ? 'Delete conversation?' : 'Clear all chat history?'} close={() => { if (!historyBusy) setAction(undefined) }}>
