@@ -26,6 +26,7 @@ from app.security import attach_production_security
 from app.timing import timings
 
 log = logging.getLogger("uvicorn.error")
+DEPLOY_BUILD = 1
 
 
 class StrictModel(BaseModel):
@@ -261,6 +262,10 @@ def create_app(*, db=CHROMA_DIR, gemini_factory=open_gemini, rerank=None, attach
     @application.exception_handler(RequestValidationError)
     async def invalid_request(request, exc):
         return JSONResponse(status_code=422, content={"detail": "Provide a valid JSON object with a non-empty question."})
+
+    @application.get("/")
+    def root() -> dict[str, str | int]:
+        return {"service": "NidusLab API", "status": "ok", "build": DEPLOY_BUILD}
 
     @application.get("/health")
     def health() -> dict[str, str]:

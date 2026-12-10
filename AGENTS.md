@@ -38,6 +38,7 @@ These rules apply to the NidusLab project and all its development phases.
 - Inspect the implementation, identify the files to change, and explain the proposed changes. Preserve unrelated behavior, avoid unnecessary dependencies and refactoring, reuse existing logic, and handle errors explicitly. Obtain explicit approval before deleting or overwriting verified project data.
 - Follow inspect → plan → implement → test → verify → document → report → wait for approval. Run relevant unit and regression tests, including error cases, unsupported requests, and citation checks. Report mocked, local integration, and live API results separately. Tie claims to actual runs.
 - Keep at least 20 assessment questions with expected answers, at least four each for text, tables, figures, calculations, and out-of-book requests. Record measured results and at least three genuine mistakes with causes in the test report. Maintain the README, architecture notes, and honest AI usage disclosure. The assessment calls for a 3–5 minute working demo showing a table, a figure and a calculation.
+- On every backend code update prepared for deployment, increment `DEPLOY_BUILD` in `backend/app/main.py` (`1 → 2 → 3 → ...`) so `GET /` immediately confirms that the latest deployed revision is live on cPanel.
 
 ## Status and approval boundary
 

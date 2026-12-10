@@ -187,6 +187,13 @@ def test_passenger_wsgi_adapter_runs_lifespan_and_serves_full_ui_app(monkeypatch
         assert status == "200 OK"
         assert json.loads(body) == {"status": "ok"}
 
+        status, _, root_body = _wsgi_request(wsgi, "GET", "/")
+        assert status == "200 OK"
+        root_json = json.loads(root_body)
+        assert root_json["service"] == "NidusLab API"
+        assert root_json["status"] == "ok"
+        assert isinstance(root_json["build"], int) and root_json["build"] >= 1
+
         # Deterministic Python calculation through Passenger WSGI + ChromaDB + MiniLM
         payload = json.dumps({"question": "House-price model: 70 m², 5 years old. Price?"}).encode("utf-8")
         status, headers, body = _wsgi_request(
