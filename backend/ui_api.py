@@ -168,6 +168,7 @@ def create_ui_app(**options):
 
     def answer_question(body: AskRequest, request: Request, history=()):
         started = perf_counter()
+        history = tuple(history[-WINDOW_SIZE:])
         use_cache = not history and answer_cache_enabled()
         key = cache_key(body.question) if use_cache else None
         if key is not None:
