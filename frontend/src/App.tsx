@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, Copy, Download, Ellipsis, FileText, FlaskConical, FunctionSquare, Image as ImageIcon, Menu, MessageSquare, Pencil, Plus, Settings, Table2, Trash2, X } from 'lucide-react'
+import { ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, Copy, Download, Ellipsis, FileText, FlaskConical, FunctionSquare, Image as ImageIcon, Menu, MessageSquare, Moon, Pencil, Plus, Settings, Sun, Table2, Trash2, X } from 'lucide-react'
 import { flushSync } from 'react-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkMath from 'remark-math'
@@ -62,11 +62,23 @@ export default function App() {
   const [nav, setNav] = useState(false)
   const [settings, setSettings] = useState(false)
   const [expand, setExpand] = useState(() => localStorage.getItem('nidus-expand') === 'true')
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      const saved = localStorage.getItem('nidus-theme')
+      if (saved === 'dark' || saved === 'light') return saved
+    } catch { /* Default to light theme when storage is unavailable. */ }
+    return 'light'
+  })
   const [copy, setCopy] = useState('')
   const inFlight = useRef(false)
   const scroll = useRef<HTMLDivElement>(null)
   const textarea = useRef<HTMLTextAreaElement>(null)
   const chat = chats.find(c => c.id === active) ?? chats[0]
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try { localStorage.setItem('nidus-theme', theme) } catch { /* Ignore storage errors. */ }
+  }, [theme])
 
   useEffect(() => {
     let cancelled = false
@@ -261,33 +273,47 @@ export default function App() {
       <div className="history"><h2>Chat history</h2>
         <input className="history-search" type="search" aria-label="Search conversations" placeholder="Search conversations" maxLength={255} value={search} onChange={e => setSearch(e.target.value)}/>
         <p aria-live="polite" hidden={!historyNotice}>{historyNotice}</p>
-        {!visibleHistory.length && <p>{search.trim() ? 'No matching conversations.' : 'Your conversations will appear here.'}</p>}
-        {visibleHistory.map(c => <div className="history-row" key={c.id}>
-          <button className={'history-item ' + (c.id === active ? 'active' : '')} disabled={busy} aria-label={c.title} title={c.title} onClick={() => void selectChat(c.id)}><MessageSquare size={15}/><span>{c.title}{c.created_at && <time dateTime={c.created_at}>{formattedDate(c.created_at)}</time>}</span></button>
-          <details className="history-menu">
-            <summary className="icon" aria-label={'Actions for ' + c.title}><Ellipsis size={18}/></summary>
-            <div className="history-menu-items">
-              <button disabled={busy} onClick={e => { e.currentTarget.closest('details')!.open = false; openAction({ kind: 'rename', target: c }) }}><Pencil size={14}/> Rename</button>
-              <button disabled={busy} className="danger-text" onClick={e => { e.currentTarget.closest('details')!.open = false; openAction({ kind: 'delete', target: c }) }}><Trash2 size={14}/> Delete</button>
-            </div>
-          </details>
-        </div>)}
+        {mode === 'loading' ? <div className="history-skeleton" aria-label="Loading conversations"><span/><span/><span/></div> : <>
+          {!visibleHistory.length && <p>{search.trim() ? 'No matching conversations.' : 'Your conversations will appear here.'}</p>}
+          {visibleHistory.map(c => <div className="history-row" key={c.id}>
+            <button className={'history-item ' + (c.id === active ? 'active' : '')} disabled={busy} aria-label={c.title} title={c.title} onClick={() => void selectChat(c.id)}><MessageSquare size={15}/><span>{c.title}{c.created_at && <time dateTime={c.created_at}>{formattedDate(c.created_at)}</time>}</span></button>
+            <details className="history-menu">
+              <summary className="icon" aria-label={'Actions for ' + c.title}><Ellipsis size={18}/></summary>
+              <div className="history-menu-items">
+                <button disabled={busy} onClick={e => { e.currentTarget.closest('details')!.open = false; openAction({ kind: 'rename', target: c }) }}><Pencil size={14}/> Rename</button>
+                <button disabled={busy} className="danger-text" onClick={e => { e.currentTarget.closest('details')!.open = false; openAction({ kind: 'delete', target: c }) }}><Trash2 size={14}/> Delete</button>
+              </div>
+            </details>
+          </div>)}
+        </>}
       </div>
       <button className="nav-item settings" onClick={() => { setSettings(true); setNav(false) }}><Settings size={17}/> Settings</button>
     </aside>
 
     <main className="chat">
-      <header className="topbar"><button className="icon mobile-menu" aria-label="Open navigation" onClick={() => setNav(true)}><Menu size={21}/></button><span>Research workspace</span>
-        {canExport && <details className="export-menu">
-          <summary className="book-toggle"><Download size={16}/> Export</summary>
-          <div className="history-menu-items">
-            {([['pdf', 'Download PDF'], ['txt', 'Download TXT'], ['json', 'Download JSON'], ['copy', 'Copy conversation'], ['print', 'Print conversation']] as const).map(([format, label]) =>
-              <button key={format} disabled={busy || (format === 'pdf' && mode !== 'server')} onClick={e => { e.currentTarget.closest('details')!.open = false; void exportConversation(format) }}>{label}</button>)}
-          </div>
-        </details>}
-        <button className="book-toggle" onClick={() => { if (reader) setReader(false); else { setPage(selected?.source.page ?? 1); setReader(true) } }}><BookOpen size={16}/><span>{reader ? 'Close reader' : 'Open book'}</span></button></header>
+      <header className="topbar">
+        {(mode === 'loading' || historyBusy) && <div className="top-progress" role="progressbar" aria-label="Loading"/>}
+        <button className="icon mobile-menu" aria-label="Open navigation" onClick={() => setNav(true)}><Menu size={21}/></button><span>Research workspace</span>
+        <div className="topbar-actions">
+          <button className="book-toggle theme-toggle" type="button" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}>
+            {theme === 'dark' ? <Sun size={16}/> : <Moon size={16}/>}<span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
+          {canExport && <details className="export-menu">
+            <summary className="book-toggle"><Download size={16}/> Export</summary>
+            <div className="history-menu-items">
+              {([['pdf', 'Download PDF'], ['txt', 'Download TXT'], ['json', 'Download JSON'], ['copy', 'Copy conversation'], ['print', 'Print conversation']] as const).map(([format, label]) =>
+                <button key={format} disabled={busy || (format === 'pdf' && mode !== 'server')} onClick={e => { e.currentTarget.closest('details')!.open = false; void exportConversation(format) }}>{label}</button>)}
+            </div>
+          </details>}
+          <button className="book-toggle book-btn" onClick={() => { if (reader) setReader(false); else { setPage(selected?.source.page ?? 1); setReader(true) } }}><BookOpen size={16}/><span>{reader ? 'Close reader' : 'Open book'}</span></button>
+        </div>
+      </header>
       <div className="conversation" ref={scroll} aria-label="Conversation">
-        {chat.turns.length === 0 ? <section className="welcome">
+        {mode === 'loading' ? <section className="page-loader" role="status" aria-live="polite">
+          <div className="loader-ring" aria-hidden="true"><BookOpen size={26}/></div>
+          <h2>Loading NidusLab…</h2>
+          <p>Preparing your research workspace and textbook references.</p>
+        </section> : chat.turns.length === 0 ? <section className="welcome">
           <div className="welcome-icon"><BookOpen strokeWidth={1.65} size={36}/></div>
           <h1>Ask the book.</h1>
           <p>Explore <em>Machine Learning Essentials</em> with answers you can trace back to the original page.</p>
@@ -360,7 +386,7 @@ export default function App() {
     </main>
 
     {reader && <Suspense fallback={<aside className="reader"><p className="loading-text">Opening reference reader…</p></aside>}><Reader url={PDF_URL} page={page} setPage={setPage} selection={selected} close={() => setReader(false)} setLabels={setLabels}/></Suspense>}
-    {settings && <div className="modal-backdrop" onClick={() => setSettings(false)}><section className="settings-modal" role="dialog" aria-modal="true" aria-label="Settings" onClick={e => e.stopPropagation()}><header><h2>Settings</h2><button className="icon" aria-label="Close settings" onClick={() => setSettings(false)}><X size={18}/></button></header><label><input type="checkbox" checked={expand} onChange={e => { setExpand(e.target.checked); localStorage.setItem('nidus-expand', String(e.target.checked)) }}/> Expand references by default</label><p>{mode === 'server' ? 'Saved conversations are linked to this browser.' : 'Local history is saved in this browser.'}</p>
+    {settings && <div className="modal-backdrop" onClick={() => setSettings(false)}><section className="settings-modal" role="dialog" aria-modal="true" aria-label="Settings" onClick={e => e.stopPropagation()}><header><h2>Settings</h2><button className="icon" aria-label="Close settings" onClick={() => setSettings(false)}><X size={18}/></button></header><div className="settings-list"><label><input type="checkbox" checked={expand} onChange={e => { setExpand(e.target.checked); localStorage.setItem('nidus-expand', String(e.target.checked)) }}/> Expand references by default</label><label><input type="checkbox" checked={theme === 'dark'} onChange={e => setTheme(e.target.checked ? 'dark' : 'light')}/> Dark mode</label></div><p>{mode === 'server' ? 'Saved conversations are linked to this browser.' : 'Local history is saved in this browser.'}</p>
       <button className="danger-text clear-history" disabled={busy} onClick={() => { setSettings(false); openAction({ kind: 'clear' }) }}>Clear All Chats</button>
     </section></div>}
     {action && <HistoryDialog title={action.kind === 'rename' ? 'Rename conversation' : action.kind === 'delete' ? 'Delete conversation?' : 'Clear all chat history?'} close={() => { if (!historyBusy) setAction(undefined) }}>
