@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
 from app.history_api import COOKIE, attach_history, recent_context
-from app.history_db import connect
+from app.history_db import configured_db_name, connect
 from ui_api import EvidenceAnswer, create_ui_app
 
 pytestmark = pytest.mark.skipif(os.getenv("NIDUS_LIVE_HISTORY") != "1", reason="Opt in to Aiven history tests")
@@ -70,10 +70,10 @@ def test_aiven_schema_foreign_keys_and_reconnection():
         assert expected <= {row["name"] for row in rows}
         assert all(row["engine"] == "InnoDB" and row["collation"].startswith("utf8mb4")
                    for row in rows if row["name"] in expected)
-    with connect() as cursor:
+    with connect(fresh=True) as cursor:
         cursor.execute("SELECT CONNECTION_ID() AS id, DATABASE() AS name")
         reopened = cursor.fetchone()
-        assert reopened["id"] != first["id"] and reopened["name"] == "defaultdb"
+        assert reopened["id"] != first["id"] and reopened["name"] == configured_db_name()
         with pytest.raises(pymysql.IntegrityError) as failure:
             cursor.execute(
                 "INSERT INTO messages (conversation_id, turn_id, role, content) VALUES (%s,%s,'user','orphan')",
