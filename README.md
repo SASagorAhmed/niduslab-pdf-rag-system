@@ -20,6 +20,7 @@
 Start with [project status and the phase register](PROJECT_STATUS.md) before
 working on the next phase. The canonical phase notes are in [docs/](docs/).
 See [architecture](ARCHITECTURE.md) for the system flow,
+[deployment guide](docs/DEPLOYMENT.md) for production Vercel + cPanel setup,
 [changelog](CHANGELOG.md) for the milestone history, and
 [AI usage](AI_USAGE.md) for the assessment disclosure.
 
