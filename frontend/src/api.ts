@@ -1,4 +1,9 @@
-export const PDF_URL = '/reference/Machine_Learning_Essentials.pdf'
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '')
+export function apiUrl(path: string): string {
+  if (!API_BASE_URL) return path
+  return API_BASE_URL + (path.startsWith('/') ? path : '/' + path)
+}
+export const PDF_URL = apiUrl('/reference/Machine_Learning_Essentials.pdf')
 export type Source = { section: string; page: number; type: 'text' | 'table' | 'figure' | 'formula'; label: string }
 export type RelatedTopic = { title: string; source_index: number }
 export type SuggestedQuestion = { question: string; source_index: number }
@@ -23,16 +28,18 @@ function isSource(value: unknown): value is Source {
 export async function ask(question: string, saved?: { conversation: string; turn: string }, history: Turn[] = []): Promise<Answer> {
   let response: Response
   try {
-    const options = { method: saved ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question }), signal: AbortSignal.timeout(45000) }
+    const options: RequestInit = { method: saved ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ question }), signal: AbortSignal.timeout(60000) }
     const context = history.filter(turn => turn.answer).slice(-5).map(turn => ({
       question: turn.question.slice(0, 4096),
       answer: [turn.answer!.conversational_reply, turn.answer!.answer].filter(Boolean).join('\n').slice(0, 4096),
       clarification: turn.answer!.clarification,
+      sources: turn.answer!.sources,
     }))
     const uiOptions = !saved && context.length ? { ...options, body: JSON.stringify({ question, context }) } : options
-    response = await fetch(saved ? '/ui/history/' + saved.conversation + '/turns/' + saved.turn : '/ui/ask', uiOptions)
-    if (!saved && (response.status === 404 || response.status === 405)) response = await fetch('/ask', options)
+    response = await fetch(apiUrl(saved ? '/ui/history/' + saved.conversation + '/turns/' + saved.turn : '/ui/ask'), uiOptions)
+    if (!saved && (response.status === 404 || response.status === 405)) response = await fetch(apiUrl('/ask'), options)
   } catch {
     throw new Error('Could not reach the assistant. Check the backend and try again.')
   }
@@ -43,7 +50,7 @@ export async function ask(question: string, saved?: { conversation: string; turn
     if (response.status === 502) {
       const failure = await response.json().catch(() => null)
       if (failure?.detail === 'The answer could not be verified.') {
-        throw new Error('The assistant could not verify this answer against the book. Try rephrasing the question.')
+        throw new Error('The assistant could not complete citation verification against the book. Please try again.')
       }
       if (failure?.detail === "Today's Gemini daily quota has been reached. Please try again after the quota resets.") {
         throw new Error("Today's Gemini daily quota has been reached. Local calculations and table lookups still work; please try again after the quota resets.")
@@ -79,8 +86,8 @@ export async function ask(question: string, saved?: { conversation: string; turn
 }
 
 async function historyRequest<T>(path = '', method = 'GET', body?: object): Promise<T> {
-  const response = await fetch('/ui/history' + path, {
-    method, cache: 'no-store', signal: AbortSignal.timeout(6000),
+  const response = await fetch(apiUrl('/ui/history' + path), {
+    method, cache: 'no-store', credentials: 'include', signal: AbortSignal.timeout(15000),
     headers: body ? { 'Content-Type': 'application/json' } : undefined,
     body: body ? JSON.stringify(body) : undefined,
   })
@@ -96,8 +103,8 @@ export const history = {
   delete: (id: string) => historyRequest<void>('/' + id, 'DELETE'),
   clear: () => historyRequest<void>('', 'DELETE'),
   async pdf(id: string): Promise<Blob> {
-    const response = await fetch('/ui/history/' + id + '/export.pdf', {
-      cache: 'no-store', signal: AbortSignal.timeout(30000),
+    const response = await fetch(apiUrl('/ui/history/' + id + '/export.pdf'), {
+      cache: 'no-store', credentials: 'include', signal: AbortSignal.timeout(30000),
     })
     if (!response.ok || !response.headers.get('Content-Type')?.startsWith('application/pdf')) {
       throw new Error('The conversation PDF could not be downloaded.')

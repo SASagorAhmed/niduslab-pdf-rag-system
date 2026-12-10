@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { apiUrl } from './api'
 import type { Source } from './api'
 
 type OriginalVisual = {
@@ -8,7 +9,7 @@ type OriginalVisual = {
 
 export default function BookVisual({ source, open }: { source: Source; open: () => void }) {
   const query = new URLSearchParams({ kind: source.type, page: String(source.page), label: source.label, section: source.section })
-  const url = '/ui/book-visual?' + query.toString()
+  const url = apiUrl('/ui/book-visual?' + query.toString())
   const [original, setOriginal] = useState<OriginalVisual>()
   const [failed, setFailed] = useState(false)
 
