@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 from uuid import uuid4
 
-import chromadb
 import numpy as np
 from filelock import FileLock
 
@@ -194,10 +193,19 @@ def rebuild_collection(client, records, segments, vectors, embedding_report):
             client.delete_collection(staging_name)
 
 
+def _persistent_client(db):
+    import chromadb
+
+    return chromadb.PersistentClient(
+        path=str(db),
+        settings=chromadb.config.Settings(anonymized_telemetry=False),
+    )
+
+
 def index_document(db, records, segments, vectors, embedding_report, rebuild=False):
     db.mkdir(parents=True, exist_ok=True)
     with FileLock(str(db / ".index.lock"), timeout=30):
-        client = chromadb.PersistentClient(path=str(db))
+        client = _persistent_client(db)
         try:
             recover_interrupted_rebuild(client, records, segments, vectors)
             names = collection_names(client)
@@ -215,7 +223,7 @@ def index_document(db, records, segments, vectors, embedding_report, rebuild=Fal
         finally:
             client.close()
 
-        client = chromadb.PersistentClient(path=str(db))
+        client = _persistent_client(db)
         try:
             stats = verify_collection(open_collection(client), records, segments, vectors)
             if BACKUP_NAME in collection_names(client):
@@ -232,7 +240,7 @@ def index_document(db, records, segments, vectors, embedding_report, rebuild=Fal
 def sample_searches(db, segments, vectors):
     embedder = LocalEmbedder()
     query_vectors = embedder.encode([question for question, *_ in SAMPLE_QUERIES])
-    client = chromadb.PersistentClient(path=str(db))
+    client = _persistent_client(db)
     try:
         collection = open_collection(client)
         result = collection.query(query_embeddings=query_vectors, n_results=3,

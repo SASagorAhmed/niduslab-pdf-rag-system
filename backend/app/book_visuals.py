@@ -9,7 +9,7 @@ from fastapi import HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse
 
 from app.config import EXTRACTED_DIR, REFERENCE_PDF
-from app.main import log
+from app.main import log, resolve_generator
 from app.pdf_processor import SOURCE_SHA256
 
 _VERIFIED_PDF_SIG: tuple[int, int] | None = None
@@ -119,7 +119,7 @@ def attach_book_visuals(application):
         section: str = Query(min_length=1, max_length=255),
         image: bool = False,
     ):
-        source = matching_visual(request.app.state.generator.retriever.parents, kind, page, label, section)
+        source = matching_visual(resolve_generator(request.app).retriever.parents, kind, page, label, section)
         table = structured_table(source) if kind == "table" else None
         if not image:
             return {"caption": source["caption"], "table": table}

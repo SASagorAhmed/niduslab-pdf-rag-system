@@ -5,8 +5,6 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from math import isfinite
 
-import chromadb
-
 from app.config import ACTIVE_CHUNKED_DIR, CHROMA_DIR
 from app.embeddings import LocalEmbedder, OUTPUT_DIR
 from app.timing import measure
@@ -127,6 +125,8 @@ class SemanticRetriever:
 
 @contextmanager
 def open_retriever(db=CHROMA_DIR, *, embedder=None):
+    import chromadb
+
     records, segments, _, report = load_index_inputs(ACTIVE_CHUNKED_DIR, OUTPUT_DIR)
     client = chromadb.PersistentClient(
         path=str(db),

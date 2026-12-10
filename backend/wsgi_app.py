@@ -34,6 +34,7 @@ for _env_key, _env_val in (
     ("ORT_NUM_THREADS", "1"),
     ("ANONYMIZED_TELEMETRY", "False"),
     ("CHROMA_ANONYMIZED_TELEMETRY", "False"),
+    ("NIDUS_LAZY_PIPELINE", "1"),
 ):
     os.environ.setdefault(_env_key, _env_val)
 

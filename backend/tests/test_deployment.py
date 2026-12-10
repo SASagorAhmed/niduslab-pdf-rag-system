@@ -246,3 +246,45 @@ def test_passenger_wsgi_adapter_lifespan_shutdown_hook():
     assert json.loads(body) == {"events": ["startup"]}
     wsgi.shutdown()
     assert events == ["startup", "shutdown"]
+
+
+def test_lazy_pipeline_instant_boot_and_background_warmup():
+    from time import perf_counter
+
+    app = create_ui_app(rerank=False, lazy_pipeline=True)
+    wsgi = PassengerASGIAdapter(app)
+    try:
+        started = perf_counter()
+        status, _, body = _wsgi_request(wsgi, "GET", "/health")
+        boot_ms = (perf_counter() - started) * 1000
+        assert status == "200 OK"
+        assert json.loads(body) == {"status": "ok"}
+        # Non-blocking lifespan must answer /health far faster than ML model loading
+        assert boot_ms < 2000
+
+        status, _, ready_body = _wsgi_request(wsgi, "GET", "/health/ready")
+        assert status == "200 OK"
+        assert json.loads(ready_body)["status"] in {"warming", "ready"}
+
+        # PDF serving works immediately without blocking on ML warm-up
+        status, _, pdf_body = _wsgi_request(wsgi, "GET", "/reference/Machine_Learning_Essentials.pdf")
+        assert status == "200 OK"
+        assert hashlib.sha256(pdf_body).hexdigest() == SOURCE_SHA256
+
+        # /ask seamlessly joins the background warm-up thread and answers accurately
+        payload = json.dumps({"question": "House-price model: 70 m², 5 years old. Price?"}).encode("utf-8")
+        status, _, ask_body = _wsgi_request(
+            wsgi,
+            "POST",
+            "/ask",
+            body=payload,
+            headers={"Content-Type": "application/json"},
+        )
+        assert status == "200 OK"
+        assert "$179,500" in json.loads(ask_body)["answer"]
+
+        status, _, ready_after = _wsgi_request(wsgi, "GET", "/health/ready")
+        assert status == "200 OK"
+        assert json.loads(ready_after) == {"status": "ready"}
+    finally:
+        wsgi.shutdown()

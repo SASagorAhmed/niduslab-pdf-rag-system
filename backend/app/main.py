@@ -6,7 +6,7 @@ import shutil
 from contextlib import ExitStack, asynccontextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from threading import Lock
+from threading import Event, Lock, Thread
 from time import perf_counter
 from typing import Annotated, Literal
 
@@ -138,36 +138,121 @@ def project_answer(result, parents):
     return AskResponse(answer=result.answer, sources=list(unique.values()))
 
 
-def create_app(*, db=CHROMA_DIR, gemini_factory=open_gemini, rerank=None, attach_security=True):
+class PipelineRuntime:
+    """Thread-safe RAG pipeline lifecycle supporting synchronous or background warm-up."""
+
+    def __init__(self, *, db, gemini_factory, use_reranker):
+        self.db = db
+        self.gemini_factory = gemini_factory
+        self.use_reranker = use_reranker
+        self._lock = Lock()
+        self._ready = Event()
+        self._resources = None
+        self._generator = None
+        self._error = None
+        self._closing = False
+        self._thread = None
+
+    def _build(self):
+        started = perf_counter()
+        resources = ExitStack()
+        try:
+            temp_parent = None
+            if TEMP_DIR is not None:
+                TEMP_DIR.mkdir(parents=True, exist_ok=True)
+                temp_parent = str(TEMP_DIR)
+            temporary = Path(
+                resources.enter_context(TemporaryDirectory(prefix="nidus-api-", dir=temp_parent, ignore_cleanup_errors=True))
+            )
+            index = shutil.copytree(self.db, temporary / "index")
+            retriever = resources.enter_context(open_retriever(index))
+            ranker = build_ranker(retriever) if self.use_reranker else None
+            generator = GroundedAnswerGenerator(retriever, DeferredGemini(resources, self.gemini_factory), ranker)
+        except Exception as exc:
+            resources.close()
+            log.error("Pipeline startup failed (%s)", type(exc).__name__)
+            with self._lock:
+                self._error = RuntimeError("The local answer pipeline could not start.")
+            self._ready.set()
+            return
+        with self._lock:
+            if self._closing:
+                resources.close()
+            else:
+                self._resources = resources
+                self._generator = generator
+                log.info("pipeline_startup_ms=%.2f cross_encoder=%s", (perf_counter() - started) * 1000, self.use_reranker)
+        self._ready.set()
+
+    def start(self, *, background=False):
+        if background:
+            thread = Thread(target=self._build, name="nidus-pipeline-warmup", daemon=True)
+            self._thread = thread
+            thread.start()
+        else:
+            self._build()
+            if self._error is not None:
+                raise self._error
+
+    @property
+    def status(self) -> str:
+        if not self._ready.is_set():
+            return "warming"
+        return "ready" if self._generator is not None else "failed"
+
+    def get(self):
+        if not self._ready.is_set():
+            self._ready.wait()
+        if self._error is not None:
+            raise self._error
+        if self._generator is None:
+            raise RuntimeError("The local answer pipeline is not available.")
+        return self._generator
+
+    def close(self):
+        with self._lock:
+            self._closing = True
+            resources = self._resources
+            self._resources = None
+            self._generator = None
+        if resources is not None:
+            resources.close()
+        try:
+            from app.history_db import reset_pool
+            reset_pool()
+        except Exception:
+            pass
+
+
+def resolve_generator(application):
+    direct = getattr(application.state, "generator", None)
+    if direct is not None:
+        return direct
+    pipeline = getattr(application.state, "pipeline", None)
+    if pipeline is None:
+        raise RuntimeError("The local answer pipeline is not initialized.")
+    generator = pipeline.get()
+    application.state.generator = generator
+    return generator
+
+
+def create_app(*, db=CHROMA_DIR, gemini_factory=open_gemini, rerank=None, attach_security=True, lazy_pipeline=None):
     @asynccontextmanager
     async def lifespan(application):
-        started = perf_counter()
         use_reranker = rerank if rerank is not None else os.getenv("NIDUS_CROSS_ENCODER", "1") == "1"
-        with ExitStack() as resources:
-            try:
-                temp_parent = None
-                if TEMP_DIR is not None:
-                    TEMP_DIR.mkdir(parents=True, exist_ok=True)
-                    temp_parent = str(TEMP_DIR)
-                temporary = Path(resources.enter_context(TemporaryDirectory(prefix="nidus-api-", dir=temp_parent)))
-                index = shutil.copytree(db, temporary / "index")
-                retriever = resources.enter_context(open_retriever(index))
-                ranker = build_ranker(retriever) if use_reranker else None
-                generator = GroundedAnswerGenerator(retriever, DeferredGemini(resources, gemini_factory), ranker)
-            except Exception as exc:
-                log.error("Pipeline startup failed (%s)", type(exc).__name__)
-                raise RuntimeError("The local answer pipeline could not start.") from None
-            application.state.generator = generator
-            log.info("pipeline_startup_ms=%.2f cross_encoder=%s", (perf_counter() - started) * 1000, use_reranker)
-            try:
-                yield
-            finally:
-                del application.state.generator
-                try:
-                    from app.history_db import reset_pool
-                    reset_pool()
-                except Exception:
-                    pass
+        use_lazy = lazy_pipeline if lazy_pipeline is not None else os.getenv("NIDUS_LAZY_PIPELINE", "0") == "1"
+        pipeline = PipelineRuntime(db=db, gemini_factory=gemini_factory, use_reranker=use_reranker)
+        application.state.pipeline = pipeline
+        application.state.generator = None
+        pipeline.start(background=use_lazy)
+        if not use_lazy:
+            application.state.generator = pipeline.get()
+        try:
+            yield
+        finally:
+            application.state.generator = None
+            application.state.pipeline = None
+            pipeline.close()
 
     application = FastAPI(title="NidusLab PDF Chatbot", lifespan=lifespan)
 
@@ -179,6 +264,16 @@ def create_app(*, db=CHROMA_DIR, gemini_factory=open_gemini, rerank=None, attach
     def health() -> dict[str, str]:
         return {"status": "ok"}
 
+    @application.get("/health/ready")
+    def health_ready(request: Request):
+        pipeline = getattr(request.app.state, "pipeline", None)
+        if pipeline is None:
+            return JSONResponse(status_code=503, content={"status": "unavailable"})
+        state = pipeline.status
+        if state == "failed":
+            return JSONResponse(status_code=503, content={"status": "unavailable"})
+        return {"status": state}
+
     @application.post("/ask", response_model=AskResponse, responses={
         422: {"description": "Invalid request or question too long"},
         500: {"description": "Unexpected internal error"},
@@ -186,7 +281,7 @@ def create_app(*, db=CHROMA_DIR, gemini_factory=open_gemini, rerank=None, attach
         503: {"description": "Local retrieval unavailable"},
     })
     def ask(body: AskRequest, request: Request) -> AskResponse:
-        generator = request.app.state.generator
+        generator = resolve_generator(request.app)
         values = {}
         token = timings.set(values)
         started = perf_counter()

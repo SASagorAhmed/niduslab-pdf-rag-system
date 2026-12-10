@@ -19,7 +19,7 @@ from app.history_api import attach_history
 
 from app.main import (
     AskRequest, AskResponse, CitationError, create_app, log, project_answer,
-    verified_references,
+    resolve_generator, verified_references,
 )
 from app.security import attach_production_security
 from app.timing import timings
@@ -118,7 +118,7 @@ def create_ui_app(**options):
     application = create_app(**options)
 
     def answer_question(body: AskRequest, request: Request, history=()):
-        generator = request.app.state.generator
+        generator = resolve_generator(request.app)
         values = {}
         token = timings.set(values)
         try:
