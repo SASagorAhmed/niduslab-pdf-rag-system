@@ -9,9 +9,9 @@
 | Service | Live URL | Purpose |
 |---|---|---|
 | **Web Workspace (Vercel)** | [https://niduslabai.vercel.app](https://niduslabai.vercel.app) | Interactive chat UI, embedded PDF.js reader with quote highlights, inline table/figure cards, Light/Dark theme, synced anonymous history, and PDF/TXT/JSON export |
-| **Assessment API (cPanel FastAPI)** | `https://nidusapi.hpcalumniassociation.com/ask` | Exact assessment `POST /ask` endpoint (`{"question": "..."}` → `{"answer": "...", "sources": [...]}`) |
-| **Interactive Swagger API Docs** | [https://nidusapi.hpcalumniassociation.com/docs](https://nidusapi.hpcalumniassociation.com/docs) | Browser UI to call `POST /ask`, `GET /health`, and `GET /` directly |
-| **Health & Build Marker** | [https://nidusapi.hpcalumniassociation.com/health](https://nidusapi.hpcalumniassociation.com/health) & `/` | Health check and live deployed build number |
+| **Interactive `POST /ask` Tester (Swagger)** | [https://nidusapi.hpcalumniassociation.com/docs#/default/ask_ask_post](https://nidusapi.hpcalumniassociation.com/docs#/default/ask_ask_post) | Clickable browser UI to test `POST /ask` interactively without `curl` or Postman |
+| **Assessment API (`POST`-Only Endpoint)** | `POST https://nidusapi.hpcalumniassociation.com/ask` | Accepts HTTP `POST` JSON only (`{"question": "..."}` → `{"answer", "sources"}`); call via `curl`, Postman, Python, or Swagger UI (direct browser `GET` returns `405`) |
+| **Health & Build Marker (`GET`)** | [https://nidusapi.hpcalumniassociation.com/health](https://nidusapi.hpcalumniassociation.com/health) & [root `/`](https://nidusapi.hpcalumniassociation.com/) | Health check and live deployed build number |
 
 ### Live Frontend Workspace Preview ([niduslabai.vercel.app](https://niduslabai.vercel.app))
 
@@ -32,7 +32,7 @@
 
 ## How to Call the Assessment API (`POST /ask`)
 
-The assessment contract is served identically on both **local** (`http://127.0.0.1:8000/ask`) and **global** (`https://nidusapi.hpcalumniassociation.com/ask`):
+The assessment endpoint is **HTTP `POST` only** (`POST /ask`, served identically on **local** `POST http://127.0.0.1:8000/ask` and **global** `POST https://nidusapi.hpcalumniassociation.com/ask`). To test it in a browser without `curl` or Postman, open the interactive Swagger UI directly at [https://nidusapi.hpcalumniassociation.com/docs#/default/ask_ask_post](https://nidusapi.hpcalumniassociation.com/docs#/default/ask_ask_post) (or locally `http://127.0.0.1:8000/docs#/default/ask_ask_post`):
 
 - **Request:** `{"question": "your question here"}`
 - **Response:**
@@ -75,7 +75,7 @@ Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/ask" `
 
 ### Live `POST /ask` API Verification (Global cPanel & Local FastAPI)
 
-| Global Production API (`https://nidusapi.hpcalumniassociation.com/ask`) | Local FastAPI (`http://127.0.0.1:8000/ask`) |
+| Global Production (`POST https://nidusapi.hpcalumniassociation.com/ask` via `/docs#/default/ask_ask_post`) | Local FastAPI (`POST http://127.0.0.1:8000/ask` via `/docs#/default/ask_ask_post`) |
 |---|---|
 | ![Global cPanel POST /ask 200 OK — Figure 7.1.1](docs/screenshots/api-global-post-ask.png) | ![Local FastAPI POST /ask 200 OK — Figure 7.1.1](docs/screenshots/api-local-post-ask.png) |
 
