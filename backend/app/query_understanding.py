@@ -15,7 +15,29 @@ TOPIC = re.compile(r"[A-Za-z][A-Za-z -]{1,47}")
 DEFINITION = re.compile(r"\bDefinition\s+\d+(?:\.\d+)+\s*\(([^()]{3,70})\)")
 ACRONYM = re.compile(r"\b[A-Z]{2,5}\b")
 HEADING = re.compile(r"(?m)(?:^|\n\n)([A-Z][A-Za-z -]{2,39})\.\s")
-COMPARE = re.compile(r"^(?:compare\s+)?(?P<left>[A-Za-z -]+?)\s+(?:versus|vs\.?|with)\s+(?P<right>[A-Za-z -]+?)[?.]?$", re.I)
+COMPARE = re.compile(
+    r"^(?:(?:how\s+does\s+the\s+(?:book|textbook)\s+explain|explain(?:\s+the)?\s+difference\s+between|"
+    r"what\s+is\s+the\s+difference\s+between|difference\s+between|compare)\s+)?"
+    r"(?P<left>[A-Za-z -]+?)\s+(?:versus|vs\.?|with)\s+(?P<right>[A-Za-z -]+?)[?.]?$",
+    re.I,
+)
+WRAPPER_PREFIX = re.compile(
+    r"^(?:how\s+does\s+the\s+(?:book|textbook)\s+(?:explain|describe|define)|"
+    r"what\s+does\s+the\s+(?:book|textbook)\s+say\s+about|"
+    r"according\s+to\s+the\s+(?:book|textbook),?\s+|"
+    r"can\s+you\s+(?:explain|describe|tell\s+me\s+about)|"
+    r"please\s+(?:explain|describe|define)|"
+    r"tell\s+me\s+about)\s+(?P<body>.+?)[?.]?$",
+    re.I,
+)
+US_TO_UK_WORDS = (
+    (re.compile(r"\b([a-z]{3,})iz(ation|ations|e|ed|es|ing)\b", re.I), r"\1is\2"),
+    (re.compile(r"\bneighbou?r(s|hood|ing)?\b", re.I), r"neighbour\1"),
+    (re.compile(r"\bbehavio(r|rs|ral)\b", re.I), r"behaviou\1"),
+    (re.compile(r"\bmodel(ed|ing)\b", re.I), r"modell\1"),
+    (re.compile(r"\bcolor(s|ed|ing)?\b", re.I), r"colour\1"),
+    (re.compile(r"\bfavor(s|ed|ing|able)?\b", re.I), r"favour\1"),
+)
 ABBREVIATION_QUESTION = re.compile(r"^(?:what\s+(?:is|are|does)|define|explain|expand)\b", re.I)
 DEPENDENT_REF = re.compile(
     r"\b(?:it|its|they|their|those|the former|the latter|"
@@ -121,8 +143,43 @@ class QueryUnderstanding:
         return matches[0] if topic not in self.terms and len(matches) == 1 else topic
 
     def book_spelling(self, topic):
-        candidate = re.sub(r"iz(?=ation\b|e\b)", "is", topic)
+        candidate = re.sub(r"iz(?=ation\b|e\b|ed\b|es\b|ing\b)", "is", topic, flags=re.I)
+        candidate = re.sub(r"\bneighbor(s?)\b", r"neighbour\1", candidate, flags=re.I)
         return candidate if candidate in self.terms else topic
+
+    def normalize_book_spelling(self, text):
+        """Map US spelling variants to UK forms attested in the book without altering other tokens."""
+        result = text
+        for pattern, repl in US_TO_UK_WORDS:
+            def _swap(match):
+                candidate = match.expand(repl)
+                return candidate if re.search(rf"\b{re.escape(candidate.lower())}\b", self.book_text) else match.group(0)
+            result = pattern.sub(_swap, result)
+        return result
+
+    def search_variants(self, question):
+        """Return bounded, meaning-preserving search variants for fallback retrieval."""
+        variants = []
+        seen = {question.casefold()}
+
+        def add(candidate):
+            cleaned = " ".join(candidate.split()).strip()
+            if cleaned and cleaned.casefold() not in seen:
+                seen.add(cleaned.casefold())
+                variants.append(cleaned)
+
+        uk = self.normalize_book_spelling(question)
+        if uk != question:
+            add(uk)
+        wrapped = WRAPPER_PREFIX.fullmatch(question.strip())
+        if wrapped:
+            body = wrapped["body"].strip()
+            if len(body) >= 4:
+                add(body)
+                uk_body = self.normalize_book_spelling(body)
+                if uk_body != body:
+                    add(uk_body)
+        return tuple(variants[:3])
 
     def expand(self, question):
         definition = TOPICS.fullmatch(question)

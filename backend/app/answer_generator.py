@@ -15,7 +15,7 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from app.calculator import CalculationError, calculate, calculation_intent, decimal_text
+from app.calculator import CALCULATION_SOURCES, CalculationError, calculate, calculation_intent, decimal_text
 from app.config import CHROMA_DIR, ENV_FILE
 from app.evidence_excerpts import excerpts_for
 from app.evidence_sufficiency import evaluate_evidence
@@ -122,10 +122,17 @@ class ExcerptClaim(BaseModel):
     facet_ids: list[int] = Field(min_length=1, max_length=5)
 
 
+class ExcerptSuggestion(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    question: str = Field(min_length=8, max_length=160)
+    source_id: str
+
+
 class ExcerptAnswer(BaseModel):
     model_config = ConfigDict(extra="forbid")
     status: Literal["answered", "insufficient"]
     claims: list[ExcerptClaim] = Field(max_length=6)
+    suggested_questions: list[ExcerptSuggestion] = Field(default_factory=list, max_length=3)
 
 
 class ProviderError(Exception):
@@ -157,12 +164,92 @@ def valid_excerpt_draft(raw, evidence):
         parsed = ExcerptAnswer.model_validate_json(raw)
     except (ValueError, ValidationError):
         return False
+    if parsed.status == "insufficient":
+        return len(parsed.claims) == 0
+    if not parsed.claims:
+        return False
     allowed = {item["source_id"]: set(item.get("excerpts", {})) for item in evidence if item.get("source_id")}
+    parent_facets = {
+        item["source_id"]: {int(k) for k in item.get("facets", {})}
+        for item in evidence if item.get("source_id")
+    }
+    has_facets = any(parent_facets.values())
     for claim in parsed.claims:
+        if not claim.text.strip():
+            return False
+        cited_sources = set()
         for ref in claim.evidence:
             if ref.source_id not in allowed or ref.excerpt_id not in allowed[ref.source_id]:
                 return False
+            cited_sources.add(ref.source_id)
+        if has_facets:
+            if not claim.facet_ids:
+                return False
+            all_facets = {fid for fids in parent_facets.values() for fid in fids}
+            if any(fid not in all_facets for fid in claim.facet_ids):
+                return False
+            if not any(fid in parent_facets.get(sid, ()) for fid in claim.facet_ids for sid in cited_sources):
+                return False
     return True
+
+
+PAGE_REF = re.compile(r"\b(?:pdf\s+)?page\s+(\d{1,2})\b|\bp\.\s*(\d{1,2})\b", re.I)
+VISUAL_FIGURE_CUE = re.compile(r"\b(?:fig(?:ure)?|graph|chart|plot|diagram|curve|illustration)\b", re.I)
+VISUAL_TABLE_CUE = re.compile(r"\btable\b", re.I)
+
+
+def page_witnesses(question, retriever):
+    """Resolve explicit 1-based PDF page references (1..48) to verified segments on that page."""
+    pages = []
+    for match in PAGE_REF.finditer(question):
+        num = int(match[1] or match[2])
+        if 1 <= num <= 48 and num not in pages:
+            pages.append(num)
+    if not pages:
+        return ()
+    want_figure = bool(VISUAL_FIGURE_CUE.search(question))
+    want_table = bool(VISUAL_TABLE_CUE.search(question))
+    segments = [seg for seg in retriever.segments.values() if seg.get("pdf_page") in pages]
+    if want_figure and not want_table:
+        filtered = [seg for seg in segments if seg.get("citation_type") == "figure"]
+        if filtered:
+            segments = filtered
+    elif want_table and not want_figure:
+        filtered = [seg for seg in segments if seg.get("citation_type") == "table"]
+        if filtered:
+            segments = filtered
+    seen_parents, chosen = set(), []
+    for seg in segments:
+        pid = seg["original_record_id"]
+        if pid not in seen_parents and len(seen_parents) >= 4:
+            continue
+        seen_parents.add(pid)
+        chosen.append({"source": seg, "segment_id": seg["id"], "kind": "page_reference", "passage": ""})
+    return tuple(chosen)
+
+
+RECOVERY_FEEDBACK = {
+    "unverified_citation": (
+        "Your previous JSON failed citation verification because a source_id/excerpt_id pair or facet_ids mapping did not match book_evidence. "
+        "Copy exact (source_id, excerpt_id) pairs from the SAME parent and map facet_ids only to facets listed on those cited parents."
+    ),
+    "invalid_model_response": (
+        "Your previous response had an invalid JSON structure or empty claims for status='answered'. "
+        "Return valid ExcerptAnswer JSON with non-empty grounded claims or status='insufficient' with empty claims."
+    ),
+    "unsupported_number": (
+        "Your previous response included a number in claim text that did not appear in its cited excerpt(s) or the question. "
+        "Remove any unprinted number or cite the exact excerpt containing that number (never put section/figure/table numbers in claim text)."
+    ),
+    "missing_approximation": (
+        "Your previous response repeated a rounded percentage without an explicit approximation qualifier (such as 'about', 'approximately', or 'roughly'). "
+        "Include the approximation qualifier alongside each rounded value."
+    ),
+    "imprecise_scope": (
+        "Your previous response stated an unqualified general claim that Lasso sets weights to zero. "
+        "Attribute table entries directly to the table or qualify prose with 'can set some' / 'tends to drive many'."
+    ),
+}
 
 
 def is_permanent_quota_limit(exc, status):
@@ -175,6 +262,8 @@ def is_permanent_quota_limit(exc, status):
 
 
 class GeminiClient:
+    supports_correction = True
+
     def __init__(self, client, model):
         self.client = client
         self.model = model
@@ -240,7 +329,7 @@ class GeminiClient:
                 sleep(0.5 * 2 ** attempt)
         raise ProviderError(status)
 
-    def generate(self, question, evidence, *, conversation=None):
+    def generate(self, question, evidence, *, conversation=None, correction_feedback=None):
         use_excerpts = bool(evidence and "excerpts" in evidence[0])
         data = {"question": question, "book_evidence": evidence}
         instructions = EXCERPT_SYSTEM if use_excerpts else SYSTEM
@@ -257,7 +346,14 @@ class GeminiClient:
                              "and explain its terms or steps only when supported. Do not add stock section headings. "
                              "For modified scenarios, a book example or table row alone does not establish a new outcome. "
                              "Require a stated relationship with applicable assumptions. Do not perform new arithmetic or "
-                             "invent effects, inputs, precision or causal relationships.")
+                             "invent effects, inputs, precision or causal relationships. "
+                             "When status is 'answered', also include 2 to 3 natural, concise follow-up questions in "
+                             "suggested_questions based on the user's question, your answer, and book_evidence. "
+                             "Each suggested question must end with '?', be directly answerable from book_evidence "
+                             "(never external topics), avoid repeating the current question, and use a valid source_id "
+                             "from book_evidence that you cited. Leave suggested_questions empty if status is 'insufficient'.")
+        if correction_feedback:
+            instructions += "\nCORRECTION REQUIRED: " + correction_feedback
         payload = json.dumps(data, ensure_ascii=False)
         config = types.GenerateContentConfig(
             system_instruction=instructions,
@@ -313,6 +409,7 @@ class AnswerResult:
     verified_quotes: tuple[dict, ...] = ()
     calculation: dict | None = None
     daily_quota: bool = False
+    suggested_questions: tuple[dict, ...] = ()
 
 
 def normalize(text):
@@ -378,11 +475,58 @@ def structured_table_answer(question, parents):
                         verified_quotes=tuple({"source_id": identifier, "quote": quote} for quote in quotes))
 
 
+GENERIC_SUGGESTION = re.compile(
+    r"^(?:tell me more|explain more|can you explain more|elaborate|what else|anything else|more details)\??$",
+    re.I,
+)
+
+
+def extract_verified_suggestions(raw, question, actual_sources):
+    """Validate optional Gemini-generated follow-up suggestions strictly against cited parents."""
+    try:
+        body = json.loads(raw)
+    except (ValueError, TypeError):
+        return ()
+    if not isinstance(body, dict):
+        return ()
+    items = body.get("suggested_questions")
+    if not isinstance(items, list):
+        return ()
+    q_words = set(re.findall(r"[^\W_]+", question.casefold()))
+    seen, verified = set(), []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        text = item.get("question")
+        source_id = item.get("source_id")
+        if not isinstance(text, str) or not isinstance(source_id, str):
+            continue
+        if source_id not in actual_sources:
+            continue
+        cleaned = " ".join(text.split()).strip()
+        if not 8 <= len(cleaned) <= 160 or "\n" in text or not cleaned.endswith("?"):
+            continue
+        if GENERIC_SUGGESTION.fullmatch(cleaned):
+            continue
+        s_words = set(re.findall(r"[^\W_]+", cleaned.casefold()))
+        if not s_words or s_words == q_words:
+            continue
+        key = cleaned.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        verified.append({"question": cleaned, "source_id": source_id})
+        if len(verified) >= 3:
+            break
+    return tuple(verified)
+
+
 def resolve_excerpt_reply(raw, excerpts, coverage):
     """Materialize copy-exact quotes before applying the existing validator."""
     body = json.loads(raw)
     if not isinstance(body, dict) or not isinstance(body.get("claims"), list):
         return raw
+    body.pop("suggested_questions", None)
     covered = set()
     using_excerpts = False
     for claim in body["claims"]:
@@ -405,11 +549,13 @@ def resolve_excerpt_reply(raw, excerpts, coverage):
             ref["quote"] = normalize(excerpt.text)
         if coverage and uses_excerpts:
             if not isinstance(facet_ids, list) or not facet_ids or any(
-                type(number) is not int or not 1 <= number <= len(coverage)
-                or not (coverage[number - 1] & ids) for number in facet_ids
+                type(number) is not int or not 1 <= number <= len(coverage) for number in facet_ids
             ):
                 raise CitationErrorForExcerpt()
-            covered.update(facet_ids)
+            matched_facets = {number for number in facet_ids if coverage[number - 1] & ids}
+            if not matched_facets:
+                raise CitationErrorForExcerpt()
+            covered.update(matched_facets)
     if coverage and using_excerpts and covered != set(range(1, len(coverage) + 1)):
         body = {"status": "insufficient", "claims": []}
     return json.dumps(body, ensure_ascii=False)
@@ -456,6 +602,7 @@ def has_unqualified_lasso_zero_claim(text, claim_parents):
 
 
 def verified_answer(raw, question, parents, elapsed, *, excerpts=None, coverage=()):
+    original_raw = raw
     try:
         if excerpts is not None:
             raw = resolve_excerpt_reply(raw, excerpts, coverage)
@@ -501,8 +648,9 @@ def verified_answer(raw, question, parents, elapsed, *, excerpts=None, coverage=
         claims.append(claim.text.strip())
     if any(not (ids & actual_sources.keys()) for ids in coverage):
         return AnswerResult(UNKNOWN, [], "model_insufficient", True, elapsed)
+    suggestions = extract_verified_suggestions(original_raw, question, actual_sources) if excerpts is not None else ()
     return AnswerResult(" ".join(claims), list(actual_sources.values()), "answered", True, elapsed,
-                        verified_quotes=tuple(quotes))
+                        verified_quotes=tuple(quotes), suggested_questions=suggestions)
 
 
 def explain_referenced_update(question, parents):
@@ -575,6 +723,17 @@ class GroundedAnswerGenerator:
             with measure("retrieval_ms"):
                 hits = self.retriever.retrieve(question, top_k=8, strategy="hybrid")
             decision = self.gate(question, [hit_summary(hit) for hit in hits], hybrid=True)
+        if decision.reason == "no_qualifying_parent":
+            for variant in self.query_understanding.search_variants(question):
+                candidate = self.gate(variant, self.search(variant, depth=8))
+                if candidate.accepted:
+                    return candidate
+                if expand_search and self.ranker is not None and candidate.reason == "no_qualifying_parent":
+                    with measure("retrieval_ms"):
+                        hits = self.retriever.retrieve(variant, top_k=8, strategy="hybrid")
+                    candidate = self.gate(variant, [hit_summary(hit) for hit in hits], hybrid=True)
+                    if candidate.accepted:
+                        return candidate
         return decision
 
     def evidence_plan(self, question, intent, *, expand_search=False):
@@ -586,20 +745,48 @@ class GroundedAnswerGenerator:
         if original.reason == "requested_detail_unsupported":
             return (), original.reason
         if len(facets) > 1 and original.accepted and original.reason == "direct_parent_evidence":
-            return ((Facet(question, question), original.support),), None
+            support_ids = {w["source"]["original_record_id"] for w in original.support}
+            support_text = " ".join(
+                self.retriever.parents[pid]["text"].lower() for pid in support_ids
+            )
+            secondary_terms = {
+                term for facet in facets[1:]
+                for term in self.query_understanding.terms
+                if len(term) >= 5 and re.search(rf"\b{re.escape(term)}\b", facet.question.lower())
+            }
+            if all(
+                re.search(rf"\b{re.escape(term)}\b", support_text)
+                and (term not in self.query_understanding.definitions
+                     or bool(support_ids & self.query_understanding.definitions[term]))
+                for term in secondary_terms
+            ):
+                return ((Facet(question, question), original.support),), None
         plan = []
         for facet in facets:
             if intent is None and self.query_understanding.conflicting_topic(facet.search):
                 return (), "no_qualifying_parent"
             if facet.search.casefold() == question.casefold():
                 decision = original
-                if expand_search and intent is None and not decision.accepted:
-                    decision = self.retry_evidence(question, expand_search=True)
+                if intent is None and not decision.accepted:
+                    decision = self.retry_evidence(question, expand_search=expand_search)
             else:
                 summary = self.search(facet.search)
                 decision = self.gate(facet.search, summary)
                 if not decision.accepted and decision.reason != "requested_detail_unsupported":
                     decision = self.retry_evidence(facet.search, expand_search=expand_search)
+                if (
+                    decision.accepted
+                    and decision.reason == "direct_parent_evidence"
+                    and ", and " in facet.search
+                    and facet.search.endswith(facet.question)
+                ):
+                    own_summary = self.search(facet.question)
+                    own_decision = self.gate(facet.question, own_summary)
+                    if own_decision.accepted:
+                        existing = {w["source"]["original_record_id"] for w in decision.support}
+                        extra = tuple(w for w in own_decision.support if w["source"]["original_record_id"] not in existing)
+                        if extra:
+                            decision = type(decision)(True, (*extra, *decision.support), decision.reason, decision.blocked_fields)
             table_witnesses = (named_table_witnesses(facet.search, self.retriever)
                                if expand_search and intent is None and decision.reason != "requested_detail_unsupported" else ())
             figure_witnesses = ()
@@ -613,11 +800,17 @@ class GroundedAnswerGenerator:
                         for child in self.retriever.segments.values()
                         if child["citation_type"] == "figure" and child["label"].casefold() in labels
                     )
-            if not decision.accepted and not (table_witnesses or figure_witnesses):
+            ref_page_witnesses = (
+                page_witnesses(facet.search, self.retriever)
+                if intent is None and decision.reason != "requested_detail_unsupported"
+                and not (table_witnesses or figure_witnesses)
+                else ()
+            )
+            if not decision.accepted and not (table_witnesses or figure_witnesses or ref_page_witnesses):
                 return (), decision.reason
             # Keep all child witnesses for each selected parent and preserve
             # the gate's order. A secondary facet cannot suppress the first.
-            witnesses = (*table_witnesses, *figure_witnesses, *decision.support)
+            witnesses = (*table_witnesses, *figure_witnesses, *ref_page_witnesses, *decision.support)
             role = re.search(r"\b(?:role(?:\s+of)?|what does)\s+(?:the\s+)?learning rate\b",
                              facet.question, re.I)
             if role:
@@ -643,7 +836,7 @@ class GroundedAnswerGenerator:
             plan.append((facet, witnesses))
         return tuple(plan), None
 
-    def answer(self, question, *, allow_normalization=False, expand_search=False, conversation=None):
+    def answer(self, question, *, allow_normalization=False, expand_search=False, conversation=None, prior_parent_ids=()):
         if not isinstance(question, str) or not question.strip():
             raise ValueError("Provide a non-empty question.")
         question = question.strip()
@@ -694,8 +887,31 @@ class GroundedAnswerGenerator:
                 if witness.get("segment_id"):
                     record["children"].add(witness["segment_id"])
             coverage.append(ids)
+        # Merge verified parent records from the related prior turn alongside
+        # freshly retrieved parents (deduplicated, bounded, never bypassing the evidence gate).
+        if prior_parent_ids and intent is None:
+            added_prior = 0
+            primary_facet = plan[0][0]
+            for pid in prior_parent_ids:
+                if added_prior >= 2 or len(selected) >= 5:
+                    break
+                if pid in selected or pid not in self.retriever.parents:
+                    continue
+                selected[pid] = {
+                    "facets": {1: {"question": primary_facet.question, "interpretation": "Prior verified context"}},
+                    "children": set(),
+                }
+                added_prior += 1
         allowed = {pid: self.retriever.parents[pid] for pid in selected}
         if intent is not None:
+            if intent in CALCULATION_SOURCES:
+                source_id, section = CALCULATION_SOURCES[intent]
+                if (
+                    source_id not in allowed
+                    and source_id in self.retriever.parents
+                    and any(parent.get("section") == section for parent in allowed.values())
+                ):
+                    allowed[source_id] = self.retriever.parents[source_id]
             with measure("calculator_ms"):
                 return calculated_answer(intent, question, allowed)
         if len(plan) <= 2:
@@ -707,7 +923,8 @@ class GroundedAnswerGenerator:
             excerpts = excerpts_for(parent)
             lookup.update({excerpt.id: excerpt for excerpt in excerpts})
             evidence.append({
-                "source_id": pid, "text": normalize(parent["text"]),
+                "source_id": pid, "pdf_page": parent["pdf_page"], "section": parent["section"],
+                "text": normalize(parent["text"]),
                 "manual_review": parent.get("source", {}).get("manual_review", []),
                 "facets": selected[pid]["facets"],
                 "excerpts": {e.id: normalize(e.text) for e in excerpts},
@@ -726,7 +943,19 @@ class GroundedAnswerGenerator:
         except ProviderError as exc:
             return AnswerResult(UNKNOWN, [], "gemini_api_error", True, perf_counter() - started, exc.status,
                                 daily_quota=exc.daily_quota)
-        return verified_answer(raw, question, allowed, perf_counter() - started, excerpts=lookup, coverage=coverage)
+        result = verified_answer(raw, question, allowed, perf_counter() - started, excerpts=lookup, coverage=coverage)
+        feedback = RECOVERY_FEEDBACK.get(result.status)
+        if feedback and getattr(self.gemini, "supports_correction", False):
+            try:
+                with measure("gemini_ms"):
+                    retry_options = dict(options, correction_feedback=feedback)
+                    raw_retry = self.gemini.generate(question, evidence, **retry_options)
+            except ProviderError:
+                return result
+            return verified_answer(
+                raw_retry, question, allowed, perf_counter() - started, excerpts=lookup, coverage=coverage,
+            )
+        return result
 
 def build_ranker(retriever):
     from app.cross_encoder import load
