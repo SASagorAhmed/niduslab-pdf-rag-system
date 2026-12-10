@@ -240,3 +240,158 @@ def test_t06_excerpt_schema_enum_and_malformed_draft_retry(monkeypatch):
     schema = sdk.models.generate_content.call_args_list[0].kwargs["config"].response_json_schema
     ref_props = schema["$defs"]["ExcerptReference"]["properties"]
     assert "enum" not in ref_props["source_id"] and "enum" not in ref_props["excerpt_id"]
+
+
+def test_page_reference_resolves_graph_on_page_39_and_table_on_page_18():
+    from app.answer_generator import page_witnesses
+
+    segments = {
+        "seg-f39": {"id": "seg-f39", "original_record_id": "rec-f39", "pdf_page": 39, "citation_type": "figure", "label": "Figure 8.2.1"},
+        "seg-t39": {"id": "seg-t39", "original_record_id": "rec-t39", "pdf_page": 39, "citation_type": "text", "label": ""},
+        "seg-tb18": {"id": "seg-tb18", "original_record_id": "rec-tb18", "pdf_page": 18, "citation_type": "table", "label": "Table 3.5.1"},
+        "seg-tx18": {"id": "seg-tx18", "original_record_id": "rec-tx18", "pdf_page": 18, "citation_type": "text", "label": ""},
+    }
+    retriever = SimpleNamespace(segments=segments)
+    fig_hits = page_witnesses("Explain the graph on page 39.", retriever)
+    assert [w["source"]["label"] for w in fig_hits] == ["Figure 8.2.1"]
+    tbl_hits = page_witnesses("Explain the table on page 18.", retriever)
+    assert [w["source"]["label"] for w in tbl_hits] == ["Table 3.5.1"]
+    all_hits = page_witnesses("What is covered on PDF page 18?", retriever)
+    assert {w["source"]["original_record_id"] for w in all_hits} == {"rec-tb18", "rec-tx18"}
+    assert page_witnesses("Explain page 99.", retriever) == ()
+
+
+def test_search_variants_normalize_book_spelling_and_wrappers():
+    parents = {
+        "p1": {"text": "3.5 Regularisation\n2.3 Optimisation\n6.1 k-Nearest Neighbours\nGeneralisation matters.\nDefinition 1.1.1 (Machine learning)."},
+    }
+    qu = QueryUnderstanding(parents)
+    assert "regularisation" in " ".join(qu.search_variants("Explain regularization and optimization.")).lower()
+    assert "neighbours" in " ".join(qu.search_variants("How do k-nearest neighbors work?")).lower()
+    assert "Bagging versus boosting" in qu.search_variants("How does the book explain Bagging versus boosting?")
+    assert qu.conflicting_topic("What is machine language?")
+
+
+def test_valid_excerpt_draft_rejects_mismatched_facets_and_empty_answered_claims():
+    from app.answer_generator import valid_excerpt_draft
+
+    evidence = [{
+        "source_id": "s1",
+        "facets": {1: {"question": "Q1", "interpretation": None}},
+        "excerpts": {"e1": "Some supported textbook excerpt."},
+    }]
+    empty_answered = json.dumps({"status": "answered", "claims": []})
+    bad_facet = json.dumps({"status": "answered", "claims": [
+        {"text": "Claim", "facet_ids": [2], "evidence": [{"source_id": "s1", "excerpt_id": "e1"}]}
+    ]})
+    good = json.dumps({"status": "answered", "claims": [
+        {"text": "Claim", "facet_ids": [1], "evidence": [{"source_id": "s1", "excerpt_id": "e1"}]}
+    ]})
+    assert not valid_excerpt_draft(empty_answered, evidence)
+    assert not valid_excerpt_draft(bad_facet, evidence)
+    assert valid_excerpt_draft(good, evidence)
+
+
+def test_synthesis_claim_across_two_facets_verifies_without_weakening_coverage():
+    from app.answer_generator import resolve_excerpt_reply
+    from app.evidence_excerpts import Excerpt
+
+    ex1 = Excerpt("e1", "p1", 35, 0, 40, "Bagging trains learners in parallel.")
+    ex2 = Excerpt("e2", "p2", 35, 0, 40, "Boosting trains learners sequentially.")
+    excerpts = {"e1": ex1, "e2": ex2}
+    coverage = ({"p1"}, {"p2"})
+    # Claim 1 covers facet 1, Claim 2 covers facet 2, Claim 3 synthesizes [1, 2] citing verified p1
+    ok_raw = json.dumps({"status": "answered", "claims": [
+        {"text": "Bagging trains in parallel.", "facet_ids": [1], "evidence": [{"source_id": "p1", "excerpt_id": "e1"}]},
+        {"text": "Boosting trains sequentially.", "facet_ids": [2], "evidence": [{"source_id": "p2", "excerpt_id": "e2"}]},
+        {"text": "Bagging and boosting differ in training order.", "facet_ids": [1, 2], "evidence": [{"source_id": "p1", "excerpt_id": "e1"}]},
+    ]})
+    resolved = json.loads(resolve_excerpt_reply(ok_raw, excerpts, coverage))
+    assert resolved["status"] == "answered" and len(resolved["claims"]) == 3
+
+    # Without Claim 2 covering facet 2 from coverage[1], synthesis claim alone CANNOT satisfy facet 2!
+    missing_f2 = json.dumps({"status": "answered", "claims": [
+        {"text": "Bagging and boosting differ.", "facet_ids": [1, 2], "evidence": [{"source_id": "p1", "excerpt_id": "e1"}]},
+    ]})
+    resolved_missing = json.loads(resolve_excerpt_reply(missing_f2, excerpts, coverage))
+    assert resolved_missing["status"] == "insufficient"
+
+
+def test_bounded_verification_recovery_recovers_once_and_never_approves_unverified():
+    parent = {
+        "id": "rec-recov", "pdf_page": 35, "printed_page_label": "31",
+        "section": "7.2 Ensemble Methods", "citation_type": "text", "label": "",
+        "text": "Bagging trains learners independently and in parallel, while boosting trains learners sequentially.",
+    }
+    seg = {
+        "id": "seg-recov", "original_record_id": "rec-recov", "pdf_page": 35,
+        "printed_page_label": "31", "section": "7.2 Ensemble Methods",
+        "citation_type": "text", "label": "", "text": parent["text"],
+    }
+    hit = SimpleNamespace(segment=seg, source=seg, cosine_distance=0.15, rank_score=0.85)
+    retriever = SimpleNamespace(
+        parents={"rec-recov": parent},
+        segments={"seg-recov": seg},
+        retrieve=lambda *args, **kwargs: [hit],
+    )
+
+    class RecoveringGemini:
+        supports_correction = True
+
+        def __init__(self, fail_twice=False):
+            self.calls = []
+            self.fail_twice = fail_twice
+
+        def generate(self, question, evidence, **kwargs):
+            self.calls.append(kwargs.get("correction_feedback"))
+            eid = next(iter(evidence[0]["excerpts"]))
+            if len(self.calls) == 1 or self.fail_twice:
+                return json.dumps({"status": "answered", "claims": [
+                    {"text": "Bagging trains 99 learners independently.",
+                     "facet_ids": [1], "evidence": [{"source_id": "rec-recov", "excerpt_id": eid}]}
+                ]})
+            return json.dumps({"status": "answered", "claims": [
+                {"text": "Bagging trains learners independently and in parallel, while boosting trains sequentially.",
+                 "facet_ids": [1], "evidence": [{"source_id": "rec-recov", "excerpt_id": eid}]}
+            ]})
+
+    ok_gemini = RecoveringGemini(fail_twice=False)
+    recovered = GroundedAnswerGenerator(retriever, ok_gemini).answer("Explain bagging and boosting.")
+    assert recovered.status == "answered" and len(ok_gemini.calls) == 2
+    assert ok_gemini.calls[0] is None and "number" in (ok_gemini.calls[1] or "").lower()
+
+    bad_gemini = RecoveringGemini(fail_twice=True)
+    still_blocked = GroundedAnswerGenerator(retriever, bad_gemini).answer("Explain bagging and boosting.")
+    assert still_blocked.status == "unsupported_number" and not still_blocked.sources and len(bad_gemini.calls) == 2
+
+
+def test_multi_section_overfitting_and_regularisation_preserves_both_facets():
+    p16 = {
+        "id": "p16", "pdf_page": 16, "printed_page_label": "12",
+        "section": "3.3 Flexibility, Underfitting and Overfitting", "citation_type": "text", "label": "",
+        "text": "Definition 3.3.1 (Overfitting). Overfitting happens when a model learns noise and quirks of its training sample and performs worse on new data.",
+    }
+    p17 = {
+        "id": "p17", "pdf_page": 17, "printed_page_label": "13",
+        "section": "3.5 Regularisation", "citation_type": "text", "label": "",
+        "text": "Definition 3.5.1 (Regularisation). Regularisation discourages unnecessary complexity by adding a penalty for large weights.",
+    }
+    segs = {
+        "s16": {"id": "s16", "original_record_id": "p16", "pdf_page": 16, "printed_page_label": "12",
+                "section": p16["section"], "citation_type": "text", "label": "", "text": p16["text"]},
+        "s17": {"id": "s17", "original_record_id": "p17", "pdf_page": 17, "printed_page_label": "13",
+                "section": p17["section"], "citation_type": "text", "label": "", "text": p17["text"]},
+    }
+    parents = {"p16": p16, "p17": p17}
+
+    def retrieve(query, top_k=5, strategy="hybrid"):
+        if "regularis" in query.lower():
+            return [SimpleNamespace(segment=segs["s17"], source=segs["s17"], cosine_distance=0.12, rank_score=0.88)]
+        return [SimpleNamespace(segment=segs["s16"], source=segs["s16"], cosine_distance=0.12, rank_score=0.88)]
+
+    retriever = SimpleNamespace(parents=parents, segments=segs, retrieve=retrieve)
+    gen = GroundedAnswerGenerator(retriever, None)
+    plan, failure = gen.evidence_plan("What is overfitting and how does regularisation help prevent it?", None)
+    assert failure is None and len(plan) == 2
+    pages = {parents[w["source"]["original_record_id"]]["pdf_page"] for _, ws in plan for w in ws}
+    assert pages == {16, 17}
