@@ -26,7 +26,7 @@ from app.security import attach_production_security
 from app.timing import timings
 
 log = logging.getLogger("uvicorn.error")
-DEPLOY_BUILD = 1
+DEPLOY_BUILD = 2
 
 
 class StrictModel(BaseModel):

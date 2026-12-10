@@ -1,6 +1,7 @@
 """Companion UI API. The assessment /ask route is inherited unchanged."""
 
 import re
+from time import perf_counter
 
 from fastapi import HTTPException, Request
 from pydantic import BaseModel, Field
@@ -23,7 +24,7 @@ from app.main import (
     resolve_generator, verified_references,
 )
 from app.security import attach_production_security
-from app.timing import timings
+from app.timing import measure, timings
 from app.ui_normalization import variants
 from app.scenario_reasoning import LABEL, METHOD_METADATA, scenario_answer
 
@@ -50,12 +51,58 @@ class EvidenceAnswer(AskResponse):
     evidence: list[list[str]]
 
 
+class PipelineStep(BaseModel):
+    stage: str
+    label: str
+    ms: float
+
+
+class PipelineTrace(BaseModel):
+    total_ms: float
+    cached: bool = False
+    steps: list[PipelineStep] = Field(default_factory=list)
+
+
 class ConversationAnswer(EvidenceAnswer):
     clarification: str | None = None
     search_interpretation: str | None = None
     insufficient: bool = False
     route: str | None = None
     conversational_reply: str | None = None
+    pipeline_trace: PipelineTrace | None = None
+
+
+_STAGE_META = (
+    ("intent_ms", "intent", "Understanding question & intent"),
+    ("table_lookup_ms", "table_lookup", "Checking textbook table data"),
+    ("embedding_ms", "embedding", "Encoding query with MiniLM"),
+    ("retrieval_ms", "retrieval", "Searching ChromaDB textbook index"),
+    ("cross_encoder_ms", "cross_encoder", "Reranking top textbook passages"),
+    ("evidence_ms", "evidence", "Checking evidence sufficiency"),
+    ("calculator_ms", "calculator", "Running verified Python calculation"),
+    ("gemini_ms", "gemini", "Generating book-grounded answer"),
+    ("verification_ms", "verification", "Verifying exact quotes & citations"),
+)
+
+
+def build_pipeline_trace(values: dict[str, float], started: float, *, cached: bool = False) -> PipelineTrace:
+    total_ms = round(max(0.0, (perf_counter() - started) * 1000), 1)
+    if cached:
+        return PipelineTrace(
+            total_ms=total_ms,
+            cached=True,
+            steps=[PipelineStep(stage="cache", label="Served from verified answer cache", ms=total_ms)],
+        )
+    steps: list[PipelineStep] = []
+    for raw_key, stage, label in _STAGE_META:
+        if raw_key not in values:
+            continue
+        raw_ms = values[raw_key]
+        if raw_key == "retrieval_ms":
+            # Exclude nested embedding and cross-encoder work so stage durations do not double-count.
+            raw_ms = max(0.0, raw_ms - values.get("embedding_ms", 0.0) - values.get("cross_encoder_ms", 0.0))
+        steps.append(PipelineStep(stage=stage, label=label, ms=round(max(0.0, raw_ms), 1)))
+    return PipelineTrace(total_ms=total_ms, cached=False, steps=steps)
 
 
 class LocalTurn(BaseModel):
@@ -120,6 +167,7 @@ def create_ui_app(**options):
     ui_answer_cache = BoundedLRU(128)
 
     def answer_question(body: AskRequest, request: Request, history=()):
+        started = perf_counter()
         use_cache = not history and answer_cache_enabled()
         key = cache_key(body.question) if use_cache else None
         if key is not None:
@@ -127,14 +175,19 @@ def create_ui_app(**options):
             if cached is not None:
                 cached_answer, cached_figures = cached
                 log.info("ui_answer_cache=hit")
-                return cached_answer.model_copy(deep=True), [dict(item) for item in cached_figures]
+                copied = cached_answer.model_copy(deep=True)
+                copied.pipeline_trace = build_pipeline_trace({}, started, cached=True)
+                return copied, [dict(item) for item in cached_figures]
         generator = resolve_generator(request.app)
         values = {}
         token = timings.set(values)
         try:
             parents = generator.retriever.parents
             hints = variants(body.question, generator.query_understanding)
+            t_table = perf_counter()
             exact_table = structured_table_answer(body.question, parents)
+            if exact_table is not None:
+                values["table_lookup_ms"] = (perf_counter() - t_table) * 1000
             intent = calculation_intent(body.question)
             standalone_detail_request = (
                 not history and exact_table is None and intent is None
@@ -149,12 +202,14 @@ def create_ui_app(**options):
                 if detail_failure == "requested_detail_unsupported":
                     return ConversationAnswer(
                         answer=INSUFFICIENT, sources=[], evidence=[], insufficient=True, route="BOOK_RELATED",
+                        pipeline_trace=build_pipeline_trace(values, started),
                     ), []
             if not history and (exact_table is not None or intent in SUPPORTED_CALCULATIONS):
                 decision = ChatIntent(route="BOOK_RELATED", book_query=body.question)
             else:
                 try:
-                    decision = generator.gemini.decide_intent(body.question, history, normalization_hints=hints)
+                    with measure("intent_ms"):
+                        decision = generator.gemini.decide_intent(body.question, history, normalization_hints=hints)
                 except ProviderError:
                     if exact_table is None and (history or intent not in SUPPORTED_CALCULATIONS):
                         raise
@@ -162,15 +217,24 @@ def create_ui_app(**options):
             pending = bool(history and history[-1].clarification)
             route = decision.route
             if route == "GENERAL":
-                general_reply = ConversationAnswer(answer=decision.social_response, sources=[], evidence=[], route=route)
+                general_reply = ConversationAnswer(
+                    answer=decision.social_response, sources=[], evidence=[], route=route,
+                    pipeline_trace=build_pipeline_trace(values, started),
+                )
                 if key is not None:
                     ui_answer_cache.set(key, (general_reply.model_copy(deep=True), []))
                 return general_reply, []
             if route == "CLARIFICATION_REQUIRED":
                 if pending and (decision.continues_pending or decision.clarification == history[-1].clarification):
-                    return ConversationAnswer(answer=FOLLOWUP_INSUFFICIENT, sources=[], evidence=[], route=route, insufficient=True), []
-                return ConversationAnswer(answer=decision.clarification, sources=[], evidence=[],
-                                          route=route, clarification=decision.clarification), []
+                    return ConversationAnswer(
+                        answer=FOLLOWUP_INSUFFICIENT, sources=[], evidence=[], route=route, insufficient=True,
+                        pipeline_trace=build_pipeline_trace(values, started),
+                    ), []
+                return ConversationAnswer(
+                    answer=decision.clarification, sources=[], evidence=[],
+                    route=route, clarification=decision.clarification,
+                    pipeline_trace=build_pipeline_trace(values, started),
+                ), []
 
             query = body.question if intent in SUPPORTED_CALCULATIONS else decision.book_query
             context = history[decision.context_turn - 1] if decision.context_turn and decision.context_turn <= len(history) else None
@@ -230,31 +294,39 @@ def create_ui_app(**options):
                 if prior_ids:
                     answer_kwargs["prior_parent_ids"] = prior_ids
                 result = generator.answer(query, **answer_kwargs)
-            response = project_answer(result, parents)
-            insufficient = result.status not in {"answered", "calculation_missing_input", "calculation_invalid_input"}
-            if scenario and pending and result.status == "calculation_missing_input":
-                return ConversationAnswer(answer=FOLLOWUP_INSUFFICIENT, sources=[], evidence=[],
-                                          insufficient=True, route=route, conversational_reply=decision.social_response), []
-            if insufficient:
-                clarification = decision.incomplete_question if not pending and result.status == "no_qualifying_parent" else None
-                fallback = FOLLOWUP_INSUFFICIENT if context or pending or scenario else INSUFFICIENT
-                return ConversationAnswer(answer=clarification or fallback, sources=[], evidence=[],
-                                          clarification=clarification, insufficient=not clarification,
-                                          route=route, conversational_reply=decision.social_response), []
-            by_source = {}
-            references = verified_references(result, parents) if response.sources else ()
-            for ref in references:
-                key = (ref.section, ref.page, ref.type, ref.label)
-                by_source.setdefault(key, {}).update(dict.fromkeys(ref.supporting_quotes))
-            followups = book_followups(query, result, references, parents, response.sources)
-            if references and not followups.get("book_passages"):
-                followups["book_passages"] = list(dict.fromkeys(quote for ref in references for quote in ref.supporting_quotes))
+            with measure("verification_ms"):
+                response = project_answer(result, parents)
+                insufficient = result.status not in {"answered", "calculation_missing_input", "calculation_invalid_input"}
+                if scenario and pending and result.status == "calculation_missing_input":
+                    return ConversationAnswer(
+                        answer=FOLLOWUP_INSUFFICIENT, sources=[], evidence=[],
+                        insufficient=True, route=route, conversational_reply=decision.social_response,
+                        pipeline_trace=build_pipeline_trace(values, started),
+                    ), []
+                if insufficient:
+                    clarification = decision.incomplete_question if not pending and result.status == "no_qualifying_parent" else None
+                    fallback = FOLLOWUP_INSUFFICIENT if context or pending or scenario else INSUFFICIENT
+                    return ConversationAnswer(
+                        answer=clarification or fallback, sources=[], evidence=[],
+                        clarification=clarification, insufficient=not clarification,
+                        route=route, conversational_reply=decision.social_response,
+                        pipeline_trace=build_pipeline_trace(values, started),
+                    ), []
+                by_source = {}
+                references = verified_references(result, parents) if response.sources else ()
+                for ref in references:
+                    key_ref = (ref.section, ref.page, ref.type, ref.label)
+                    by_source.setdefault(key_ref, {}).update(dict.fromkeys(ref.supporting_quotes))
+                followups = book_followups(query, result, references, parents, response.sources)
+                if references and not followups.get("book_passages"):
+                    followups["book_passages"] = list(dict.fromkeys(quote for ref in references for quote in ref.supporting_quotes))
             answer = ConversationAnswer(
                 **response.model_dump(),
                 **followups, route=route, conversational_reply=decision.social_response,
                 clarification=response.answer if scenario and result.status == "calculation_missing_input" and not pending else None,
                 search_interpretation=query if query != body.question else None,
                 evidence=[list(by_source[(s.section, s.page, s.type, s.label)]) for s in response.sources],
+                pipeline_trace=build_pipeline_trace(values, started),
             )
             figures = {}
             for ref in references:

@@ -343,3 +343,28 @@ def test_preloaded_cow_models_and_verified_answer_cache(monkeypatch):
         assert hit_ms < 100
     finally:
         wsgi.shutdown()
+
+
+def test_ui_ask_returns_real_measured_pipeline_trace_and_cached_trace(monkeypatch):
+    monkeypatch.setenv("NIDUS_ANSWER_CACHE", "1")
+    app = create_ui_app(rerank=False, lazy_pipeline=False)
+    with TestClient(app) as client:
+        first = client.post("/ui/ask", json={"question": "House-price model: 70 m², 5 years old. Price?"})
+        assert first.status_code == 200
+        body1 = first.json()
+        trace1 = body1.get("pipeline_trace")
+        assert trace1 is not None
+        assert trace1["cached"] is False
+        assert trace1["total_ms"] >= 0
+        stages = [step["stage"] for step in trace1["steps"]]
+        assert "calculator" in stages
+        assert "verification" in stages
+        assert "gemini" not in stages
+
+        second = client.post("/ui/ask", json={"question": "House-price model: 70 m², 5 years old. Price?"})
+        assert second.status_code == 200
+        trace2 = second.json().get("pipeline_trace")
+        assert trace2 is not None
+        assert trace2["cached"] is True
+        assert [step["stage"] for step in trace2["steps"]] == ["cache"]
+        assert trace2["total_ms"] < 100

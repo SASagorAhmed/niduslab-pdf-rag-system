@@ -16,7 +16,30 @@ p { margin: 0 0 7pt; }
 .date { color: #4b6152; border-bottom: 1pt solid #c9d5cd; padding-bottom: 8pt; }
 .content { white-space: pre-wrap; }
 .reference { padding-left: 8pt; border-left: 2pt solid #c9d5cd; }
+.timing { color: #4b6152; font-size: 9.5pt; padding-left: 8pt; border-left: 2pt solid #d9824f; }
 """
+
+
+def format_duration_ms(ms):
+    if ms < 1000:
+        return f"{round(ms)} ms"
+    return f"{ms / 1000:.2f} s"
+
+
+def timing_markup(trace):
+    if not isinstance(trace, dict) or not isinstance(trace.get("total_ms"), (int, float)):
+        return []
+    total = format_duration_ms(trace["total_ms"])
+    steps = trace.get("steps") or []
+    parts = [f"Total: {total}" + (" (cached)" if trace.get("cached") else "")]
+    step_items = [
+        f"{step['label']}: {format_duration_ms(step['ms'])}"
+        for step in steps
+        if isinstance(step, dict) and isinstance(step.get("label"), str) and isinstance(step.get("ms"), (int, float))
+    ]
+    if step_items:
+        parts.append(" | ".join(step_items))
+    return ["<h3>Response timing</h3>", paragraph("\n".join(parts), "timing")]
 
 
 def printable(value, limit=28):
@@ -53,6 +76,7 @@ def answer_markup(answer):
             f"Figure {figure['figure_number']} | PDF page {figure['pdf_page']}\n"
             f"{figure['caption']}\n{figure['asset_reference']}", "reference",
         ))
+    parts.extend(timing_markup(answer.get("pipeline_trace")))
     return parts
 
 
