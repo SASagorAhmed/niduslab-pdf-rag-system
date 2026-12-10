@@ -8,10 +8,12 @@ export type Source = { section: string; page: number; type: 'text' | 'table' | '
 export type RelatedTopic = { title: string; source_index: number }
 export type SuggestedQuestion = { question: string; source_index: number }
 export type Figure = { figure_number: string; caption: string; pdf_page: number; asset_reference: string }
+export type PipelineStep = { stage: string; label: string; ms: number }
+export type PipelineTrace = { total_ms: number; cached?: boolean; steps: PipelineStep[]; client_total_ms?: number }
 export type Answer = { answer: string; sources: Source[]; evidence?: string[][]; book_passages?: string[];
   related_topics?: RelatedTopic[]; suggested_questions?: SuggestedQuestion[]; figures?: Figure[];
   clarification?: string | null; search_interpretation?: string | null; insufficient?: boolean;
-  route?: string | null; conversational_reply?: string | null }
+  route?: string | null; conversational_reply?: string | null; pipeline_trace?: PipelineTrace | null }
 export type Turn = { id: string; question: string; answer?: Answer; error?: string; created_at?: string; answered_at?: string }
 export type ChatSummary = { id: string; title: string; created_at?: string; updated_at?: string }
 export type Chat = ChatSummary & { turns: Turn[]; draft?: boolean }
@@ -69,7 +71,17 @@ export async function ask(question: string, saved?: { conversation: string; turn
     && evidence.every(quotes => Array.isArray(quotes) && quotes.every(q => typeof q === 'string' && q.trim()))
   const { book_passages, related_topics, suggested_questions } = data as Answer
   const { clarification, search_interpretation, insufficient } = data as Answer
-  const { route, conversational_reply } = data as Answer
+  const { route, conversational_reply, pipeline_trace } = data as Answer
+  const validTrace: PipelineTrace | undefined = pipeline_trace && typeof pipeline_trace === 'object'
+    && typeof pipeline_trace.total_ms === 'number' && Number.isFinite(pipeline_trace.total_ms)
+    && Array.isArray(pipeline_trace.steps)
+    ? {
+        total_ms: pipeline_trace.total_ms,
+        cached: pipeline_trace.cached === true,
+        steps: pipeline_trace.steps.filter(s => s && typeof s.stage === 'string' && typeof s.label === 'string'
+          && typeof s.ms === 'number' && Number.isFinite(s.ms)),
+      }
+    : undefined
   function linked<T extends { source_index: number }>(items: T[] | undefined, label: (item: T) => unknown) {
     return Array.isArray(items) ? items.filter(item => item && Number.isInteger(item.source_index)
       && item.source_index >= 0 && item.source_index < sources.length && typeof label(item) === 'string').slice(0, 3) : []
@@ -78,7 +90,7 @@ export async function ask(question: string, saved?: { conversation: string; turn
     clarification: typeof clarification === 'string' ? clarification : undefined,
     search_interpretation: typeof search_interpretation === 'string' ? search_interpretation : undefined,
     insufficient: insufficient === true,
-    route, conversational_reply,
+    route, conversational_reply, pipeline_trace: validTrace,
     book_passages: sources.length && Array.isArray(book_passages)
       ? book_passages.filter(p => typeof p === 'string' && valid && evidence.some(quotes => quotes.includes(p))) : [],
     related_topics: linked(related_topics, item => item.title),

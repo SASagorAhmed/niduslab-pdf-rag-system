@@ -1,10 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, Copy, Download, Ellipsis, FileText, FlaskConical, FunctionSquare, Image as ImageIcon, Menu, MessageSquare, Moon, Pencil, Plus, Settings, Sun, Table2, Trash2, X } from 'lucide-react'
+import { ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, Clock, Copy, Download, Ellipsis, FileText, FlaskConical, FunctionSquare, Image as ImageIcon, Menu, MessageSquare, Moon, Pencil, Plus, Settings, Sun, Table2, Trash2, X } from 'lucide-react'
 import { flushSync } from 'react-dom'
 import book from './page-labels.json'
 import { ask, history, PDF_URL } from './api'
 import type { Answer, Chat, Source, Turn } from './api'
-import { conversationJson, conversationText, download, formattedDate } from './chatExport'
+import { conversationJson, conversationText, download, formatDurationMs, formattedDate } from './chatExport'
 import HistoryDialog from './HistoryDialog'
 import BookVisual from './BookVisual'
 
@@ -53,6 +53,7 @@ export default function App() {
   const [searchVersion, setSearchVersion] = useState(0)
   const [input, setInput] = useState('')
   const [pending, setPending] = useState(false)
+  const [elapsedMs, setElapsedMs] = useState(0)
   const [reader, setReader] = useState(false)
   const [page, setPage] = useState(1)
   const [labels, setLabels] = useState<string[]>(book.labels)
@@ -82,6 +83,14 @@ export default function App() {
     document.documentElement.dataset.theme = theme
     try { localStorage.setItem('nidus-theme', theme) } catch { /* Ignore storage errors. */ }
   }, [theme])
+
+  useEffect(() => {
+    if (!pending) { setElapsedMs(0); return }
+    const started = performance.now()
+    setElapsedMs(0)
+    const timer = window.setInterval(() => setElapsedMs(performance.now() - started), 100)
+    return () => window.clearInterval(timer)
+  }, [pending])
 
   useEffect(() => {
     let cancelled = false
@@ -256,13 +265,19 @@ export default function App() {
     const wasDraft = !!chat.draft
     setChats(cs => cs.map(c => c.id === target ? { ...c, title: c.turns.length || c.title !== 'New conversation' ? c.title : question.slice(0, 255), turns: [...c.turns, turn] } : c))
     let result: Pick<Turn, 'answer' | 'error'>
+    const sendStarted = performance.now()
     try {
       const resolvedMode = modeRef.current === 'loading' ? await initPromise.current : modeRef.current
       if (resolvedMode === 'server' && wasDraft) {
         await history.create(target)
         setChats(cs => cs.map(c => c.id === target ? { ...c, draft: false } : c))
       }
-      result = { answer: await ask(question, resolvedMode === 'server' ? { conversation: target, turn: turn.id } : undefined, priorTurns) }
+      const answer = await ask(question, resolvedMode === 'server' ? { conversation: target, turn: turn.id } : undefined, priorTurns)
+      const clientTotalMs = Math.round(performance.now() - sendStarted)
+      if (answer.pipeline_trace) {
+        answer.pipeline_trace = { ...answer.pipeline_trace, client_total_ms: clientTotalMs }
+      }
+      result = { answer }
       setSearchVersion(v => v + 1)
     }
     catch (error) { result = { error: error instanceof Error ? error.message : 'The question could not be sent.' } }
@@ -342,6 +357,38 @@ export default function App() {
               <div className="reply-icon"><BookOpen size={17}/></div>
               <div className="reply-body">
                 {turn.error ? <div className="reply-error" role="alert">{turn.error} <button disabled={pending} onClick={() => setInput(turn.question)}>Edit question</button></div> : turn.answer ? <>
+                  {turn.answer.pipeline_trace && (() => {
+                    const trace = turn.answer!.pipeline_trace!
+                    const networkMs = typeof trace.client_total_ms === 'number'
+                      ? Math.max(0, Math.round(trace.client_total_ms - trace.total_ms))
+                      : 0
+                    const displayTotal = networkMs >= 100 && typeof trace.client_total_ms === 'number'
+                      ? trace.client_total_ms
+                      : trace.total_ms
+                    const allSteps = networkMs >= 100
+                      ? [...trace.steps, { stage: 'network_db', label: 'Network & database round-trip', ms: networkMs }]
+                      : trace.steps
+                    const denom = Math.max(displayTotal, 1)
+                    return <details className="trace-panel" aria-label="Response analysis timing">
+                      <summary className="trace-summary">
+                        <Clock size={13}/>
+                        <span>{trace.cached ? 'Cached' : 'Thought for'} {formatDurationMs(displayTotal)}{allSteps.length > 0 ? ' · ' + allSteps.length + (allSteps.length === 1 ? ' step' : ' steps') : ''}</span>
+                        <ChevronDown size={13} className="trace-chevron"/>
+                      </summary>
+                      <ol className="trace-steps">
+                        {allSteps.map(step => {
+                          const pct = Math.min(100, Math.max(3, Math.round((step.ms / denom) * 100)))
+                          return <li key={step.stage} className={'trace-step' + (step.stage === 'network_db' ? ' trace-step-muted' : '')}>
+                            <div className="trace-step-row">
+                              <span className="trace-step-label">{step.label}</span>
+                              <span className="trace-step-ms">{formatDurationMs(step.ms)}</span>
+                            </div>
+                            <div className="trace-bar" aria-hidden="true"><span className="trace-bar-fill" style={{ width: pct + '%' }}/></div>
+                          </li>
+                        })}
+                      </ol>
+                    </details>
+                  })()}
                   {turn.answer.conversational_reply && <p>{turn.answer.conversational_reply}</p>}
                   {turn.answer.search_interpretation && <small className="search-interpretation">Searched for: {turn.answer.search_interpretation}</small>}
                   {showBookSections(turn.answer) && <>
@@ -387,7 +434,7 @@ export default function App() {
                       title={turn.answer?.sources[item.source_index]?.section}>{item.question}</button>)}</div>
                   </section>}
                   <button className="icon copy" aria-label="Copy answer" title="Copy answer" onClick={() => void copyAnswer(turn)}>{copy === turn.id ? <Check size={16}/> : <Copy size={16}/>}</button>{copy === turn.id + '-error' && <small role="status">Clipboard unavailable.</small>}
-                </> : pending ? <div className="thinking" role="status"><i/><i/><i/> Looking up the book</div>
+                </> : pending ? <div className="thinking" role="status"><i/><i/><i/><span>Analyzing question &amp; searching textbook…</span><span className="thinking-timer">{(elapsedMs / 1000).toFixed(1)}s</span></div>
                   : <div className="reply-error">No answer was saved. <button onClick={() => setInput(turn.question)}>Edit question</button></div>}
               </div>
             </section>

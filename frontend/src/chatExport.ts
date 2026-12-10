@@ -1,5 +1,9 @@
 import type { Chat } from './api'
 
+export function formatDurationMs(ms: number) {
+  return ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toFixed(2) + ' s'
+}
+
 export function formattedDate(date: string) {
   return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(date))
 }
@@ -25,6 +29,12 @@ export function conversationText(chat: Chat) {
     if (answer.figures?.length) lines.push('', 'Figure metadata')
     for (const figure of answer.figures ?? []) {
       lines.push('Figure ' + figure.figure_number + ' | PDF page ' + figure.pdf_page, figure.caption, figure.asset_reference)
+    }
+    if (answer.pipeline_trace && typeof answer.pipeline_trace.total_ms === 'number') {
+      const trace = answer.pipeline_trace
+      const total = 'Total: ' + formatDurationMs(trace.total_ms) + (trace.cached ? ' (cached)' : '')
+      const steps = trace.steps.map(s => s.label + ': ' + formatDurationMs(s.ms)).join(' | ')
+      lines.push('', 'Response timing', steps ? total + ' — ' + steps : total)
     }
   }
   return lines.join('\n') + '\n'

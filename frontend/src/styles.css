@@ -354,3 +354,23 @@ button, summary { transition: background .15s ease, border-color .15s ease, colo
 .book-table-scroll tr:last-child td { border-bottom: 0; }
 .visual-unavailable { margin: 0; padding: 9px 11px; }
 .search-interpretation { display: block; margin-bottom: 5px; color: var(--muted); overflow-wrap: anywhere; }
+
+/* --- Antigravity-style Live Timer & Real Pipeline Trace --- */
+.thinking-timer { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.trace-panel { margin: 0 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); width: fit-content; max-width: 100%; }
+.trace-panel[open] { width: 100%; }
+.trace-summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; font-size: 12.5px; font-weight: 550; color: var(--muted); cursor: pointer; user-select: none; font-variant-numeric: tabular-nums; }
+.trace-summary::-webkit-details-marker { display: none; }
+.trace-summary:hover { color: var(--ink); }
+.trace-summary svg:first-child { color: var(--primary); flex-shrink: 0; }
+.trace-chevron { transition: transform 150ms ease; margin-left: 2px; }
+.trace-panel[open] .trace-chevron { transform: rotate(180deg); }
+.trace-steps { list-style: none; margin: 0; padding: 8px 12px 10px; border-top: 1px solid var(--line); display: grid; gap: 7px; }
+.trace-step { display: grid; gap: 3px; }
+.trace-step-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 12.5px; }
+.trace-step-label { color: var(--ink-soft); }
+.trace-step-ms { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.trace-bar { height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.trace-bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--primary); opacity: 0.78; }
+.trace-step-muted .trace-step-label { color: var(--muted); }
+.trace-step-muted .trace-bar-fill { background: var(--muted); opacity: 0.45; }
