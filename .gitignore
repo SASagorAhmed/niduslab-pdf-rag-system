@@ -15,4 +15,6 @@ extracted/
 /backend/versions/
 *.pem
 /backend/ca certificate/
+/backend/persistent_storage/
+/backend/persistent_storage.zip
 tmp/
