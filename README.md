@@ -8,10 +8,18 @@
 
 | Service | Live URL | Purpose |
 |---|---|---|
-| **Web Workspace (Vercel)** | `https://niduslabai.vercel.app` | Interactive chat UI, embedded PDF.js reader with quote highlights, inline table/figure cards, Light/Dark theme, synced anonymous history, and PDF/TXT/JSON export |
+| **Web Workspace (Vercel)** | [https://niduslabai.vercel.app](https://niduslabai.vercel.app) | Interactive chat UI, embedded PDF.js reader with quote highlights, inline table/figure cards, Light/Dark theme, synced anonymous history, and PDF/TXT/JSON export |
 | **Assessment API (cPanel FastAPI)** | `https://nidusapi.hpcalumniassociation.com/ask` | Exact assessment `POST /ask` endpoint (`{"question": "..."}` → `{"answer": "...", "sources": [...]}`) |
-| **Interactive Swagger API Docs** | `https://nidusapi.hpcalumniassociation.com/docs` | Browser UI to call `POST /ask`, `GET /health`, and `GET /` directly |
-| **Health & Build Marker** | `https://nidusapi.hpcalumniassociation.com/health` & `/` | Health check and live deployed build number |
+| **Interactive Swagger API Docs** | [https://nidusapi.hpcalumniassociation.com/docs](https://nidusapi.hpcalumniassociation.com/docs) | Browser UI to call `POST /ask`, `GET /health`, and `GET /` directly |
+| **Health & Build Marker** | [https://nidusapi.hpcalumniassociation.com/health](https://nidusapi.hpcalumniassociation.com/health) & `/` | Health check and live deployed build number |
+
+### Live Frontend Workspace Preview ([niduslabai.vercel.app](https://niduslabai.vercel.app))
+
+| Structured Table Retrieval + Highlighted PDF Reader | Inline Table Columns, Suggested Follow-Ups & Synced History |
+|---|---|
+| ![NidusLab Live Workspace — Table A.1.1 & Highlighted PDF Reader](docs/screenshots/frontend-1.png) | ![NidusLab Live Workspace — Full Structured Table & Suggested Questions](docs/screenshots/frontend-2.png) |
+| **Verbatim Book Passages (`WHAT THE BOOK SAYS`) + Reader** | **Inline Textbook Figure (`Figure 3.4.1`) + Multi-Source Citations** |
+| ![NidusLab Live Workspace — Verbatim Passages & Definition 3.4.1](docs/screenshots/frontend-3.png) | ![NidusLab Live Workspace — Inline Figure 3.4.1 & Related Topics](docs/screenshots/frontend-4.png) |
 
 ### Required Submission Documents
 - **[ARCHITECTURE.md](ARCHITECTURE.md)** — End-to-end Mermaid diagrams & data flow (PDF → chunks → index → verified answer → production deployment)
