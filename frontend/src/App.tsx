@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, Clock, Copy, Download, Ellipsis, FileText, FlaskConical, FunctionSquare, Image as ImageIcon, Menu, MessageSquare, Moon, Pencil, Plus, Settings, Sun, Table2, Trash2, X } from 'lucide-react'
 import { flushSync } from 'react-dom'
 import book from './page-labels.json'
-import { ask, getDeviceConsent, history, PDF_URL, setDeviceConsent } from './api'
+import { ask, getDeviceConsent, getStoredDeviceId, history, PDF_URL, setDeviceConsent } from './api'
 import type { Answer, Chat, DeviceConsent, Source, Turn } from './api'
 import { conversationJson, conversationText, download, formatDurationMs, formattedDate } from './chatExport'
 import HistoryDialog from './HistoryDialog'
@@ -37,9 +37,41 @@ function restore(): Chat[] {
   return [blank()]
 }
 
+const SERVER_CACHE_KEY = 'nidus-server-cache-v1'
+function readServerCache(): Chat[] {
+  if (getDeviceConsent() === 'declined') return []
+  const dev = getStoredDeviceId()
+  if (!dev) return []
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SERVER_CACHE_KEY) ?? 'null') as { deviceId?: string; chats?: Chat[] } | null
+    if (parsed && parsed.deviceId === dev && Array.isArray(parsed.chats) && parsed.chats.length) {
+      return parsed.chats.map(c => ({ ...c, draft: false, turns: Array.isArray(c.turns) ? c.turns.filter(t => t.answer || t.error) : [] }))
+    }
+  } catch { /* Ignore corrupted or unavailable cache. */ }
+  return []
+}
+function writeServerCache(list: Chat[]) {
+  if (getDeviceConsent() === 'declined') return
+  const dev = getStoredDeviceId()
+  if (!dev) return
+  try {
+    const persisted = list.filter(c => !c.draft).slice(0, 25)
+    localStorage.setItem(SERVER_CACHE_KEY, JSON.stringify({ deviceId: dev, chats: persisted }))
+  } catch { /* Storage quota is browser-managed. */ }
+}
+function clearServerCache() {
+  try { localStorage.removeItem(SERVER_CACHE_KEY) } catch { /* Ignore storage errors. */ }
+}
+
 export default function App() {
-  const [chats, setChats] = useState(() => [blank()])
-  const [active, setActive] = useState(chats[0].id)
+  const [chats, setChats] = useState<Chat[]>(() => {
+    const cached = readServerCache()
+    return cached.length ? cached : [blank()]
+  })
+  const [active, setActive] = useState(() => {
+    const cached = readServerCache()
+    return cached.length ? cached[0].id : ''
+  })
   const [mode, setMode] = useState<'loading' | 'server' | 'local'>('loading')
   const [historyNotice, setHistoryNotice] = useState('')
   const [historyBusy, setHistoryBusy] = useState(false)
@@ -74,6 +106,7 @@ export default function App() {
   const [copy, setCopy] = useState('')
   const inFlight = useRef(false)
   const userInteracted = useRef(false)
+  const loadedChats = useRef<Set<string>>(new Set(readServerCache().filter(c => c.turns.length > 0).map(c => c.id)))
   const modeRef = useRef<'loading' | 'server' | 'local'>('loading')
   const initPromise = useRef<Promise<'server' | 'local'>>(Promise.resolve('server'))
   const scroll = useRef<HTMLDivElement>(null)
@@ -136,43 +169,77 @@ export default function App() {
         return 'local'
       }
       if (cancelled) return 'server'
+      const cachedById = new Map(readServerCache().map(c => [c.id, c]))
+      const hydrateEntry = (entry: Awaited<ReturnType<typeof history.list>>[number]): Chat => {
+        const hit = cachedById.get(entry.id)
+        if (hit && hit.turns.length > 0 && hit.updated_at === entry.updated_at) {
+          loadedChats.current.add(entry.id)
+          return { ...entry, turns: hit.turns }
+        }
+        return { ...entry, turns: [] }
+      }
       const first = entries[0]
       if (first) {
         if (userInteracted.current) {
           setChats(current => {
             const seen = new Set(current.map(c => c.id))
-            return [...current, ...entries.filter(e => !seen.has(e.id)).map(c => ({ ...c, turns: [] }))]
+            return [...current, ...entries.filter(e => !seen.has(e.id)).map(hydrateEntry)]
           })
         } else {
-          let initial: Chat
-          try { initial = await history.restore(first.id) }
-          catch {
-            initial = { ...first, turns: [] }
-            if (!cancelled) setHistoryNotice('Could not open the latest conversation. Select it to retry.')
+          const cachedFirst = hydrateEntry(first)
+          let initial: Chat = cachedFirst
+          if (!loadedChats.current.has(first.id)) {
+            try {
+              initial = await history.restore(first.id)
+              loadedChats.current.add(first.id)
+            } catch {
+              initial = { ...first, turns: [] }
+              if (!cancelled) setHistoryNotice('Could not open the latest conversation. Select it to retry.')
+            }
           }
           if (cancelled) return 'server'
+          const rest = entries.slice(1).map(hydrateEntry)
           if (userInteracted.current) {
             setChats(current => {
               const seen = new Set(current.map(c => c.id))
-              const extras = [initial, ...entries.slice(1).map(c => ({ ...c, turns: [] }))].filter(e => !seen.has(e.id))
+              const extras = [initial, ...rest].filter(e => !seen.has(e.id))
               return [...current, ...extras]
             })
           } else {
-            setChats([initial, ...entries.slice(1).map(c => ({ ...c, turns: [] }))])
+            setChats([initial, ...rest])
             setActive(first.id)
           }
         }
       }
       modeRef.current = 'server'
       setMode('server')
+      // Silently pre-warm up to 3 uncached recent chats in the background for 0ms instant switching.
+      const toPrefetch = entries.slice(1, 4).filter(e => !loadedChats.current.has(e.id))
+      if (toPrefetch.length) {
+        void (async () => {
+          for (const entry of toPrefetch) {
+            if (cancelled || modeRef.current !== 'server') break
+            if (loadedChats.current.has(entry.id)) continue
+            try {
+              const restored = await history.restore(entry.id)
+              if (cancelled) break
+              loadedChats.current.add(entry.id)
+              setChats(cs => cs.map(c => c.id === entry.id && c.turns.length === 0 ? restored : c))
+            } catch { /* Ignore background prefetch errors; click will retry on demand. */ }
+          }
+        })()
+      }
       return 'server'
     }
     initPromise.current = initialize()
     return () => { cancelled = true }
   }, [consent])
   useEffect(() => {
-    if (mode !== 'local') return
-    try { localStorage.setItem('nidus-chats-v1', JSON.stringify(chats)) } catch { /* Storage quota is browser-managed. */ }
+    if (mode === 'local') {
+      try { localStorage.setItem('nidus-chats-v1', JSON.stringify(chats)) } catch { /* Storage quota is browser-managed. */ }
+    } else if (mode === 'server') {
+      writeServerCache(chats)
+    }
   }, [chats, mode])
   useEffect(() => {
     const query = search.trim()
@@ -200,24 +267,26 @@ export default function App() {
     setActive(next); setInput(''); setNav(false); setSelected(undefined); setReader(false); setPrintText('')
   }
   async function selectChat(next: string) {
-    if (mode === 'local') return switchChat(next)
+    if (next === chat.id) { setNav(false); return }
+    const existing = chats.find(c => c.id === next)
+    if (mode === 'local' || existing?.draft || loadedChats.current.has(next) || (existing && existing.turns.length > 0)) {
+      loadedChats.current.add(next)
+      setHistoryNotice('')
+      return switchChat(next)
+    }
     setHistoryBusy(true)
     try {
       const restored = await history.restore(next)
+      loadedChats.current.add(next)
       setChats(cs => cs.map(c => c.id === next ? restored : c))
       switchChat(next)
       setHistoryNotice('')
     } catch { setHistoryNotice('Could not restore this conversation.') }
     finally { setHistoryBusy(false) }
   }
-  async function newChat() {
+  function newChat() {
+    userInteracted.current = true
     const next = blank()
-    if (mode === 'server') {
-      setHistoryBusy(true)
-      try { await history.create(next.id); next.draft = false }
-      catch { setHistoryNotice('Could not create a conversation.'); return }
-      finally { setHistoryBusy(false) }
-    }
     setChats(cs => [next, ...cs])
     switchChat(next.id)
     textarea.current?.focus()
@@ -240,7 +309,7 @@ export default function App() {
         setChats(cs => cs.map(c => c.id === target.id ? { ...c, title, updated_at: new Date().toISOString() } : c))
         setNotification({ text: 'Conversation renamed.' })
       } else if (action.kind === 'clear') {
-        if (mode === 'server') await history.clear()
+        if (mode === 'server') { await history.clear(); clearServerCache(); loadedChats.current.clear() }
         else localStorage.removeItem('nidus-chats-v1')
         const fresh = blank()
         setChats([fresh])
@@ -250,6 +319,7 @@ export default function App() {
       } else {
         const target = action.target
         if (mode === 'server') await history.delete(target.id)
+        loadedChats.current.delete(target.id)
         if (target.id === active) {
           const fresh = blank()
           setChats(cs => [fresh, ...cs.filter(c => c.id !== target.id)])
@@ -332,6 +402,8 @@ export default function App() {
     setDeviceConsent(choice)
     setConsent(choice)
     if (choice === 'declined') {
+      clearServerCache()
+      loadedChats.current.clear()
       modeRef.current = 'local'
       setMode('local')
       setHistoryNotice('Device sync is off. Conversations stay only in this browser.')
