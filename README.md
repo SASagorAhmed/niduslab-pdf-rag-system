@@ -73,6 +73,12 @@ Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/ask" `
   -Body '{"question":"House-price model: 70 m², 5 years old. Price?"}' | ConvertTo-Json -Depth 5
 ```
 
+### Live `POST /ask` API Verification (Global cPanel & Local FastAPI)
+
+| Global Production API (`https://nidusapi.hpcalumniassociation.com/ask`) | Local FastAPI (`http://127.0.0.1:8000/ask`) |
+|---|---|
+| ![Global cPanel POST /ask 200 OK — Figure 7.1.1](docs/screenshots/api-global-post-ask.png) | ![Local FastAPI POST /ask 200 OK — Figure 7.1.1](docs/screenshots/api-local-post-ask.png) |
+
 ---
 
 ## Running Locally (Step-by-Step)
