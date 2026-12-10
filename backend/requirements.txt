@@ -10,6 +10,7 @@ chromadb==1.5.9
 google-genai
 python-dotenv
 PyMySQL==1.1.2
+cryptography
 pytest
 httpx
 tokenizers==0.22.2

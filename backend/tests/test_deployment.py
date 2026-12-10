@@ -1,0 +1,248 @@
+"""Production deployment verification: Passenger WSGI, CORS, cookies, rate limiting, and PDF serving."""
+
+import hashlib
+import io
+import json
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from app.book_visuals import attach_book_visuals
+from app.history_api import attach_history
+from app.pdf_processor import SOURCE_SHA256
+from app.security import (
+    SlidingWindowRateLimiter,
+    allowed_cors_origins,
+    attach_production_security,
+    cookie_samesite,
+)
+from passenger_wsgi import PassengerASGIAdapter
+from ui_api import create_ui_app
+
+
+def _wsgi_request(
+    wsgi_app,
+    method="GET",
+    path="/health",
+    *,
+    query="",
+    body=b"",
+    headers=None,
+    scheme="https",
+):
+    captured = {}
+
+    def start_response(status, response_headers, exc_info=None):
+        captured["status"] = status
+        captured["headers"] = response_headers
+
+    environ = {
+        "REQUEST_METHOD": method,
+        "PATH_INFO": path,
+        "QUERY_STRING": query,
+        "SCRIPT_NAME": "",
+        "SERVER_NAME": "api.niduslab.example",
+        "SERVER_PORT": "443" if scheme == "https" else "80",
+        "SERVER_PROTOCOL": "HTTP/1.1",
+        "wsgi.url_scheme": scheme,
+        "wsgi.input": io.BytesIO(body),
+        "CONTENT_LENGTH": str(len(body)) if body else "",
+        "REMOTE_ADDR": "203.0.113.10",
+    }
+    for key, value in (headers or {}).items():
+        upper = key.upper().replace("-", "_")
+        if upper in {"CONTENT_TYPE", "CONTENT_LENGTH"}:
+            environ[upper] = value
+        else:
+            environ[f"HTTP_{upper}"] = value
+
+    chunks = list(wsgi_app(environ, start_response))
+    return captured["status"], captured["headers"], b"".join(chunks)
+
+
+def test_allowed_cors_origins_rejects_wildcard_and_normalizes():
+    origins = allowed_cors_origins({
+        "CORS_ALLOWED_ORIGINS": "https://niduslab.vercel.app/, *, http://localhost:5173 , invalid-origin",
+    })
+    assert origins == ("https://niduslab.vercel.app", "http://localhost:5173")
+    assert allowed_cors_origins({"CORS_ALLOWED_ORIGINS": "*"}) == ()
+
+
+def test_cookie_samesite_policy():
+    assert cookie_samesite({}) == "strict"
+    assert cookie_samesite({"COOKIE_SAMESITE": "none"}) == "none"
+    assert cookie_samesite({"COOKIE_SAMESITE": "Lax"}) == "lax"
+    assert cookie_samesite({"COOKIE_SAMESITE": "invalid"}) == "strict"
+
+
+def test_cors_and_cross_origin_history_csrf_rules(monkeypatch):
+    monkeypatch.setenv("CORS_ALLOWED_ORIGINS", "https://niduslab.vercel.app")
+    app = FastAPI()
+
+    @app.get("/ping")
+    def ping():
+        return {"ok": True}
+
+    attach_history(app, lambda body, request, history: None)
+    attach_production_security(app)
+
+    with TestClient(app, base_url="https://api.example.com") as client:
+        preflight = client.options(
+            "/ui/history",
+            headers={
+                "Origin": "https://niduslab.vercel.app",
+                "Access-Control-Request-Method": "GET",
+            },
+        )
+        assert preflight.status_code == 200
+        assert preflight.headers["access-control-allow-origin"] == "https://niduslab.vercel.app"
+        assert preflight.headers["access-control-allow-credentials"] == "true"
+
+        evil_preflight = client.options(
+            "/ui/history",
+            headers={
+                "Origin": "https://evil.example.com",
+                "Access-Control-Request-Method": "GET",
+            },
+        )
+        assert "access-control-allow-origin" not in evil_preflight.headers
+
+        evil_csrf = client.delete(
+            "/ui/history",
+            headers={"Origin": "https://evil.example.com", "Sec-Fetch-Site": "cross-site"},
+        )
+        assert evil_csrf.status_code == 403
+
+        no_origin_csrf = client.delete("/ui/history", headers={"Sec-Fetch-Site": "cross-site"})
+        assert no_origin_csrf.status_code == 403
+
+        ok = client.get("/ping", headers={"Origin": "https://niduslab.vercel.app"})
+        assert ok.status_code == 200
+        assert ok.headers["x-content-type-options"] == "nosniff"
+        assert ok.headers["referrer-policy"] == "strict-origin-when-cross-origin"
+        assert ok.headers["x-frame-options"] == "DENY"
+
+
+def test_rate_limiter_enforces_limits_and_skips_health(monkeypatch):
+    monkeypatch.setenv("NIDUS_RATE_LIMIT_PER_MINUTE", "2")
+    monkeypatch.setenv("NIDUS_ASK_RATE_LIMIT_PER_MINUTE", "1")
+    monkeypatch.setenv("NIDUS_TRUST_PROXY", "1")
+
+    app = FastAPI()
+
+    @app.get("/health")
+    def health():
+        return {"status": "ok"}
+
+    @app.post("/ask")
+    def ask():
+        return {"answer": "ok", "sources": []}
+
+    attach_production_security(app)
+
+    with TestClient(app) as client:
+        for _ in range(5):
+            assert client.get("/health", headers={"X-Forwarded-For": "198.51.100.1"}).status_code == 200
+
+        first = client.post("/ask", headers={"X-Forwarded-For": "198.51.100.1"})
+        assert first.status_code == 200
+        second = client.post("/ask", headers={"X-Forwarded-For": "198.51.100.1"})
+        assert second.status_code == 429
+        assert "retry-after" in second.headers
+
+        other_ip = client.post("/ask", headers={"X-Forwarded-For": "198.51.100.2"})
+        assert other_ip.status_code == 200
+
+
+def test_sliding_window_limiter_unit():
+    limiter = SlidingWindowRateLimiter(window_seconds=60.0)
+    assert limiter.allow("ip1", 2)[0] is True
+    assert limiter.allow("ip1", 2)[0] is True
+    allowed, retry = limiter.allow("ip1", 2)
+    assert allowed is False and retry >= 1
+
+
+def test_reference_pdf_endpoint_serves_verified_pdf():
+    app = FastAPI()
+    attach_book_visuals(app)
+    with TestClient(app) as client:
+        head = client.head("/reference/Machine_Learning_Essentials.pdf")
+        assert head.status_code == 200
+        assert head.headers["content-type"] == "application/pdf"
+        assert head.headers["x-content-type-options"] == "nosniff"
+
+        res = client.get("/reference/Machine_Learning_Essentials.pdf")
+        assert res.status_code == 200
+        assert res.headers["content-type"] == "application/pdf"
+        assert hashlib.sha256(res.content).hexdigest() == SOURCE_SHA256
+
+
+def test_passenger_wsgi_adapter_runs_lifespan_and_serves_full_ui_app(monkeypatch):
+    monkeypatch.setenv("CORS_ALLOWED_ORIGINS", "https://niduslab.vercel.app")
+    app = create_ui_app(rerank=False)
+    wsgi = PassengerASGIAdapter(app)
+    try:
+        status, headers, body = _wsgi_request(wsgi, "GET", "/health")
+        assert status == "200 OK"
+        assert json.loads(body) == {"status": "ok"}
+
+        # Deterministic Python calculation through Passenger WSGI + ChromaDB + MiniLM
+        payload = json.dumps({"question": "House-price model: 70 m², 5 years old. Price?"}).encode("utf-8")
+        status, headers, body = _wsgi_request(
+            wsgi,
+            "POST",
+            "/ask",
+            body=payload,
+            headers={
+                "Content-Type": "application/json",
+                "Origin": "https://niduslab.vercel.app",
+            },
+        )
+        assert status == "200 OK"
+        data = json.loads(body)
+        assert set(data) == {"answer", "sources"}
+        assert "$179,500" in data["answer"]
+        assert len(data["sources"]) >= 1
+        header_map = {k.lower(): v for k, v in headers}
+        assert header_map.get("access-control-allow-origin") == "https://niduslab.vercel.app"
+
+        # Original verified PDF via Passenger WSGI
+        status, headers, body = _wsgi_request(wsgi, "GET", "/reference/Machine_Learning_Essentials.pdf")
+        assert status == "200 OK"
+        assert hashlib.sha256(body).hexdigest() == SOURCE_SHA256
+
+        # Original Figure 8.2.1 crop PNG via Passenger WSGI
+        status, headers, body = _wsgi_request(
+            wsgi,
+            "GET",
+            "/ui/book-visual",
+            query="kind=figure&page=39&label=Figure+8.2.1&section=8.2+Activation+Functions&image=true",
+        )
+        assert status == "200 OK"
+        assert body[:8] == b"\x89PNG\r\n\x1a\n"
+    finally:
+        wsgi.shutdown()
+
+
+def test_passenger_wsgi_adapter_lifespan_shutdown_hook():
+    events = []
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        events.append("startup")
+        yield
+        events.append("shutdown")
+
+    app = FastAPI(lifespan=lifespan)
+
+    @app.get("/check")
+    def check():
+        return {"events": list(events)}
+
+    wsgi = PassengerASGIAdapter(app)
+    status, _, body = _wsgi_request(wsgi, "GET", "/check")
+    assert status == "200 OK"
+    assert json.loads(body) == {"events": ["startup"]}
+    wsgi.shutdown()
+    assert events == ["startup", "shutdown"]
