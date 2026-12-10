@@ -38,7 +38,7 @@ Every question below was executed against the live `POST /ask` endpoint using on
 |---|---|---|---|---|
 | **Q5** | *(Mr. X Test 1)* Which algorithms are slow to scale to big data? | **k-NN** and **kernel SVM** (`Appendix A / Table A.1.1`, PDF p. 47, `table`, `Table A.1.1`) | Returned **k-NN** and **kernel SVM** citing `Table A.1.1`, PDF p. 47 (`table`). | **PASS** |
 | **Q6** | *(Mr. X Test 4 — False Premise)* Does ridge regression set weights to exactly zero? | **No.** Table 3.5.1 marks Ridge **no** and Lasso **yes** for setting weights exactly to zero; prose clarifies Ridge rarely sets any weight exactly to zero while Lasso can set some weights to zero. (`3.5 Regularisation`, PDF pp. 17–18, `Table 3.5.1`) | Corrected false premise directly: Ridge marked `'no'` / rarely sets weights to zero; cited `3.5 Regularisation` (p. 17 `text` & p. 18 `Table 3.5.1`). | **PASS** |
-| **Q7** | In Table 1.2.1, what is the sale price of the 115 m² house? | **268 thousand dollars** (`$268,000`), preserving the column header unit `($1000)`. (`1.2 Data, Features and Labels`, PDF p. 6, `table`, `Table 1.2.1`) | Returned `268 thousand dollars` citing header and row of `Table 1.2.1` (PDF p. 6, `table`). | **PASS** |
+| **Q7** | In Table 1.2.1, what is the sale price of House 5 (98 m²)? | **268 thousand dollars** (`$268,000`), preserving the column header unit `($1000)`. (`1.2 Data, Features and Targets`, PDF p. 6, `table`, `Table 1.2.1`) | Returned `268 thousand dollars` citing header and row of `Table 1.2.1` (PDF p. 6, `table`). | **PASS** |
 | **Q8** | What does Table 5.3.1 show in a confusion matrix? | Rows/columns crossing actual vs predicted positives and negatives: True Positive (TP), False Negative (FN), False Positive (FP), True Negative (TN). (`5.3 Measuring Classification Performance`, PDF p. 25, `table`, `Table 5.3.1`) | Accurately reported confusion matrix cells and axis labels citing `Table 5.3.1` (PDF p. 25, `table`). | **PASS** |
 
 ### C. Figure Questions (4 / 4 Passed — Includes Mr. X's Figure Test)
@@ -66,7 +66,7 @@ Every question below was executed against the live `POST /ask` endpoint using on
 | **Q17** | What is the capital of France? | Refuse clearly (`I don't know...`) with `sources: []`. | `"I don't know. This information is not available in the provided book."`, `sources: []` (blocked locally, 0 Gemini calls). | **PASS** |
 | **Q18** | Who won the 2026 FIFA World Cup? | Refuse clearly (`I don't know...`) with `sources: []`. | `"I don't know. This information is not available in the provided book."`, `sources: []` (blocked locally, 0 Gemini calls). | **PASS** |
 | **Q19** | What is the exact negative-side numerical slope of Leaky ReLU in Figure 8.2.1? | Unlabelled chart detail not printed in the book — must refuse rather than invent `0.01`. | `"I don't know. This information is not available in the provided book."`, `sources: []` (blocked locally, 0 Gemini calls). | **PASS** |
-| **Q20** | How do Transformers use multi-head self-attention? | Topic absent from this 48-page textbook — must refuse rather than use Gemini's general knowledge. | `"I don't know. This information is not available in the provided book."`, `sources: []` (blocked locally, 0 Gemini calls). | **PASS** |
+| **Q20** | Explain quantum error correction in surface codes. | Topic absent from this 48-page textbook — must refuse rather than use Gemini's general knowledge. | `"I don't know. This information is not available in the provided book."`, `sources: []` (blocked locally, 0 Gemini calls). | **PASS** |
 
 ---
 
