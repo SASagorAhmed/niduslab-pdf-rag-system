@@ -1,87 +1,74 @@
-# Architecture
+# NidusLab — System Architecture (`ARCHITECTURE.md`)
 
-## Repository layout
+NidusLab is a strictly book-grounded Retrieval-Augmented Generation (RAG) system built for *Machine Learning Essentials* (48 PDF pages, 15 structured tables, 18 figures, 7 formulas, and 10 worked examples).
 
-- `backend/app/` contains the FastAPI health endpoint, PDF extraction, figure
-  processing, chunking, mathematical source extraction, embeddings, indexing
-  and retrieval code.
-- `backend/data/` contains the supplied reference PDF, reviewed figure
-  annotations and the pinned MiniLM tokenizer file.
-- `backend/extracted/` and `backend/chunked/` retain original extraction and
-  chunking outputs. Corrected active records live at
-  `backend/versions/transcription-v2/chunked/`.
-- `backend/embeddings/`, `backend/chroma_db/` and `backend/evaluation/` hold
-  generated vectors, the persistent index and diagnostics respectively.
-- `frontend/` is reserved for the future React application. The assessment can
-  be demonstrated with the backend.
-- `docs/` is the canonical location for phase documentation.
-  [PROJECT_STATUS.md](PROJECT_STATUS.md) indexes all phase documents.
+---
 
-## Verified data flow through Phase 8.1
+## 1. Offline Ingestion: From PDF to Persistent Vector Index
 
 ```mermaid
 flowchart LR
-    PDF["Reference PDF"] --> EX["Layout-aware extraction"]
-    EX --> FV["Figure review and structured math"]
-    FV --> CP["Complete source records"]
-    CP --> CS["Tokenizer-sized child segments"]
-    CS --> V2["Audited transcription-v2"]
-    V2 --> EM["Pinned local MiniLM"]
-    EM --> DB["Persistent Chroma cosine index"]
-    Q["Question"] --> EM
-    DB --> R["V2 child retrieval and parent resolution"]
-    V2 --> R
-    R --> E["Evidence diagnostics"]
+    PDF["Machine_Learning_Essentials.pdf (48 pages)"] --> EX["PyMuPDF + pdfplumber Layout Extraction"]
+    EX --> TXT["Text Blocks & Worked Examples"]
+    EX --> TBL["15 Structured Tables (Headers + Rows Preserved)"]
+    EX --> FIG["18 Vector Figures -> Page Renders + Saved Descriptions"]
+    TXT --> PAR["162 Complete Parent Records (Citation-Ready)"]
+    TBL --> PAR
+    FIG --> PAR
+    PAR --> CHK["Section-Aware Chunking (<=256 WordPiece Children)"]
+    CHK --> V2["Audited transcription-v2 Snapshot (177 Segments)"]
+    V2 --> EMB["Pinned Local MiniLM (all-MiniLM-L6-v2, 384d float32)"]
+    EMB --> CHROMA["Persistent ChromaDB Cosine Index (177 Vectors)"]
 ```
 
-PyMuPDF preserves text-block geometry and typography. pdfplumber extracts
-structured tables using grids verified against the book. Figure descriptions
-retain visible labels, axes and relationships, with review notes for
-unlabelled details. Formulas retain their supporting text and worked values.
-References use the 1-based PDF viewer page; the original printed label is
-stored separately. The unnumbered cover has a null printed label in the
-source record.
+### Key Design Decisions
+- **Complete parent records + small search children:** Tables, figures, formulas, and worked examples are never split in half. Search operates on 177 child segments capped to MiniLM's 256-WordPiece limit; every retrieved child resolves back to its complete, citation-ready parent record (162 parents total).
+- **1-based PDF viewer page vs printed folio:** Every record preserves `pdf_page` (1–48, used in all API citations) separately from `printed_page_label` (which differs by a +4 cover/front-matter offset and is `null` on the cover).
+- **Searchable figures without requiring a runtime vision model:** Because the 18 figures are vector-drawn directly on the PDF canvas, each figure was visually verified against rendered page images and stored with its number, caption, axes, labels, and uncertainty notes in `backend/data/figure_annotations.json` and `backend/extracted/figures/verified_figures.json`.
+- **Audited `transcription-v2` corpus:** Five superscripts flattened during initial text extraction were corrected in a versioned snapshot (`backend/versions/transcription-v2/chunked/`) while preserving original snapshots and verifying exact original float32 vector bytes (`original_vector_f32le`) across all 177 ChromaDB records.
 
-Parents retain complete text and structure. Child segments obey the pinned
-256 WordPiece encoder limit, including two special tokens. Content-based
-IDs link children to parent records. The independent audit led to five
-superscript corrections in v2. Only three parent and three child IDs changed.
-The earlier chunks and index artifacts remain available as snapshots.
+---
 
-Document segments and queries use the same pinned MiniLM checkpoint and
-normalized 384-dimensional float32 representation. Chroma indexes by cosine
-distance. Chroma can slightly renormalize indexed vector components, so each
-record also keeps its original vector bytes for exact alignment checks.
+## 2. Live Question Answering: From Query to Verified Answer
 
-The default retriever uses cosine candidates, metadata cues and a small word
-overlap bonus. It verifies each returned child and resolves its complete
-parent. The 12-candidate cross-encoder can be used as an optional reranker.
-Evidence diagnostics distinguish ranking quality from requested-detail
-support. Phase 8.2 is pending in the project tracker.
+```mermaid
+flowchart TD
+    Q["User Question (POST /ask or Companion UI)"] --> VAL["Input Validation (Empty / Length <=256 WordPieces)"]
+    VAL --> RET["Hybrid Search (ChromaDB Cosine + Lexical Overlap) + 12-Candidate Cross-Encoder Reranker"]
+    RET --> GATE{"Evidence Sufficiency Gate (Server-Side)"}
+    GATE -->|"Unsupported / Missing Exact Detail"| IDK["Abstain: I don't know... (sources: [])"]
+    GATE -->|"Supported Textbook Formula / Tree"| CALC["Deterministic Python Decimal Calculator (0 LLM Math)"]
+    GATE -->|"Supported Book Question"| GEM["Gemini Structured Excerpt Generation (book_evidence Only)"]
+    CALC --> VER["Server Quote, Number & Citation Verification"]
+    GEM --> VER
+    VER -->|"Verified"| OUT["JSON Response: answer + verified sources (section, page, type, label)"]
+    VER -->|"Unverified Citation / Number"| RETRY["1x Bounded Correction Retry -> Re-verify or HTTP 502"]
+```
 
-## Planned answer and delivery flow
+### How Grounding & Safety Are Enforced
+1. **No LLM arithmetic (`backend/app/calculator.py`):** Supported calculations (house-price model, loan decision tree, gradient descent Equation 2.3.1, linear model Equation 3.1.1, sigmoid Equation 4.1.1, odds/log-odds, RMSE, ROC AUC difference, and Table 5.3.2 classification metrics) run in dedicated, validated Python `Decimal` functions — never via LLM math or `eval()`.
+2. **Server-owned excerpt & citation verification (`backend/app/answer_generator.py`, `backend/app/main.py`):** Gemini selects `(source_id, excerpt_id)` pairs from server-provided `book_evidence`. Python reconstructs exact verbatim quotes from the parent text, verifies every printed number (including `($1000)` table-header unit scaling), checks approximation qualifiers on rounded values, rejects invented citations, and projects only the four assessment fields (`section`, `page`, `type`, `label`) onto `POST /ask`.
+3. **Strict book-only abstention:** Questions outside the book or requesting unlabelled chart values fail the evidence gate before Gemini is called, returning `"I don't know. This information is not available in the provided book."` with `sources: []`.
+4. **Companion UI conversation context (`backend/ui_api.py`, `backend/app/chat_intent.py`):** Optional multi-turn web chat sends up to the 5 most recent chronological Q&A turn pairs from the active conversation only (strictly isolated per conversation ID), merges previously verified parent chunks with fresh Hybrid + Cross-Encoder retrieval after the evidence gate passes, and always requires verified book citations.
+
+---
+
+## 3. Production & Local Deployment Architecture
 
 ```mermaid
 flowchart LR
-    API["Planned POST /ask"] --> R["Retrieve and resolve parent"]
-    R --> G{"Evidence supports the request?"}
-    G -->|"No"| U["Unsupported response with empty sources"]
-    G -->|"Supported calculation"| C["Dedicated Python formula"]
-    G -->|"Supported question"| L["Gemini grounded generation"]
-    C --> S["Verified answer and citation metadata"]
-    L --> S
+    USER["User / Evaluator Browser or API Client"] -->|"HTTPS (SPA)"| VERCEL["Vercel Frontend (React + Vite + PDF.js)"]
+    USER -->|"POST /ask or /docs"| CPANEL["cPanel LiteSpeed lswsgi (backend/wsgi_app.py -> FastAPI)"]
+    VERCEL -->|"CORS + Credentials + X-Nidus-Device"| CPANEL
+    CPANEL -->|"CoW Preloaded RAM"| ML["MiniLM + Cross-Encoder + BoundedLRU Caches"]
+    CPANEL -->|"Persistent NVMe"| STORE["ChromaDB + PDF + Verified Figures"]
+    CPANEL -->|"localhost:3306 Pooled"| MYSQL["cPanel MySQL (5 Tables: Anonymous History)"]
+    CPANEL -->|"HTTPS API"| GEMINI["Google Gemini API"]
 ```
 
-The reference book is the only content source. The planned Gemini adapter
-will receive selected evidence and use only verified source IDs. The backend
-will construct citations using its own metadata. Dedicated Python functions
-will handle supported calculations with validated numbers and units.
-
-The target assessment endpoint accepts a JSON object with `question`. A
-response contains `answer` and `sources`; each source contains `section`,
-`page`, `type` and `label`. Unsupported questions return an empty source
-list. Only the health endpoint is currently part of the approved API surface.
-
-Gemini credentials belong in the backend's local environment. Frontend and
-deployment work remain pending. See [project status](PROJECT_STATUS.md) for
-approval boundaries.
+### Repository Layout
+- `backend/app/` — FastAPI assessment API (`main.py`: `POST /ask`, `GET /health`, `GET /`), PDF/table/figure extraction, chunking, embeddings, ChromaDB store, hybrid + cross-encoder retriever, evidence gate, grounded Gemini client, Python `Decimal` calculator, chat intent router, MySQL history store, PDF chat exporter, and security middleware.
+- `backend/ui_api.py` & `backend/wsgi_app.py` — Companion UI API (inherits `POST /ask` unchanged) and cPanel Phusion Passenger / LiteSpeed WSGI-to-ASGI adapter with fork-safe Copy-on-Write model preloading.
+- `backend/data/`, `backend/versions/transcription-v2/`, `backend/chroma_db/` — Reference metadata, saved figure annotations, audited chunks, and persistent ChromaDB index.
+- `frontend/` — React + TypeScript + Vite research workspace with embedded PDF.js viewer, evidence highlighting, inline book table/figure cards, Light/Dark theme, live pipeline timing trace, and dual-layer anonymous device sync.
+- `docs/` — Phase documentation, audits, and [Vercel + cPanel deployment guide](docs/DEPLOYMENT.md).

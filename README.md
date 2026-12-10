@@ -1,247 +1,208 @@
-# NidusLab — PDF RAG Assistant
+# NidusLab — Evidence-Grounded PDF RAG Assistant
 
-## Overview
+**NidusLab** is an evidence-grounded AI textbook assistant built for *Machine Learning Essentials* (48 pages, 9 chapters + Appendix; 15 tables, 18 figures, 7 formulas, and 10 worked examples). Every factual answer is grounded strictly in retrieved textbook evidence with verified 1-based PDF viewer page citations (1–48), deterministic Python `Decimal` arithmetic for textbook calculations, explicit `"I don't know"` abstention when information is absent, and an interactive React + PDF.js research workspace.
 
-**NidusLab** is an evidence-grounded AI PDF textbook assistant built for *Machine Learning Essentials* (48 pages, 15 tables, 18 figures, and worked mathematical examples). Every factual answer is grounded strictly in retrieved textbook evidence with verified 1-based PDF viewer page citations, deterministic Python arithmetic for supported calculations, and explicit abstention when information is absent from the book.
+---
 
-### Main technologies
+## Live Global Deployment & Quick Links
 
-- **Backend:** Python 3.12, FastAPI, Uvicorn, PyMuPDF, pdfplumber, pinned local MiniLM embeddings (`all-MiniLM-L6-v2`), local cross-encoder reranking (`ms-marco-MiniLM-L6-v2`), persistent ChromaDB (cosine), Google Gemini (`google-genai`), Python `Decimal` calculator, and Aiven MySQL (TLS) for optional anonymous chat history.
-- **Frontend:** React, TypeScript, Vite, Tailwind CSS, PDF.js (`react-pdf`) with interactive source-evidence highlighting, inline book figure/table cards, and Playwright browser tests.
+| Service | Live URL | Purpose |
+|---|---|---|
+| **Web Workspace (Vercel)** | `https://niduslabai.vercel.app` | Interactive chat UI, embedded PDF.js reader with quote highlights, inline table/figure cards, Light/Dark theme, synced anonymous history, and PDF/TXT/JSON export |
+| **Assessment API (cPanel FastAPI)** | `https://nidusapi.hpcalumniassociation.com/ask` | Exact assessment `POST /ask` endpoint (`{"question": "..."}` → `{"answer": "...", "sources": [...]}`) |
+| **Interactive Swagger API Docs** | `https://nidusapi.hpcalumniassociation.com/docs` | Browser UI to call `POST /ask`, `GET /health`, and `GET /` directly |
+| **Health & Build Marker** | `https://nidusapi.hpcalumniassociation.com/health` & `/` | Health check and live deployed build number |
 
-### Project structure
+### Required Submission Documents
+- **[ARCHITECTURE.md](ARCHITECTURE.md)** — End-to-end Mermaid diagrams & data flow (PDF → chunks → index → verified answer → production deployment)
+- **[TEST_REPORT.md](TEST_REPORT.md)** — 20 verified `POST /ask` test questions grouped by type (4 text, 4 tables, 4 figures, 4 calculations, 4 out-of-book), measured results (`20/20` live, `245` pytest), and 5 genuine mistakes with root causes & fixes
+- **[AI_USAGE.md](AI_USAGE.md)** — Honest AI usage disclosure (tools used, human vs. AI responsibilities, rejected AI ideas, and AI mistakes caught during testing)
+- **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** — Complete Vercel + cPanel NVMe + MySQL production deployment guide
+- **[PROJECT_STATUS.md](PROJECT_STATUS.md)** & **[CHANGELOG.md](CHANGELOG.md)** — Milestone register and full engineering log
 
-- `backend/` — FastAPI assessment API (`app/main.py`: `POST /ask`, `GET /health`), companion UI API (`ui_api.py`), PDF/table/figure extraction, chunking, embeddings, ChromaDB indexing, retrieval, evidence validation, grounded generation, Python calculations, Aiven chat history, and `tests/`.
-- `frontend/` — React research workspace (`src/`), local PDF reference reader with evidence highlighting, chat history and export controls, and Playwright end-to-end tests (`tests/`).
-- `docs/` — Phase documentation and verification reports indexed by [PROJECT_STATUS.md](PROJECT_STATUS.md).
+---
 
-## Project documentation
+## How to Call the Assessment API (`POST /ask`)
 
-Start with [project status and the phase register](PROJECT_STATUS.md) before
-working on the next phase. The canonical phase notes are in [docs/](docs/).
-See [architecture](ARCHITECTURE.md) for the system flow,
-[deployment guide](docs/DEPLOYMENT.md) for production Vercel + cPanel setup,
-[changelog](CHANGELOG.md) for the milestone history, and
-[AI usage](AI_USAGE.md) for the assessment disclosure.
+The assessment contract is served identically on both **local** (`http://127.0.0.1:8000/ask`) and **global** (`https://nidusapi.hpcalumniassociation.com/ask`):
 
-The approval register is maintained in PROJECT_STATUS.md. The documentation workflow is recorded in AGENTS.md.
+- **Request:** `{"question": "your question here"}`
+- **Response:**
+  ```json
+  {
+    "answer": "For an income above 40k, the decision tree checks whether the debt ratio is above 0.45, and since a debt ratio of 0.5 is above 0.45, the loan path leads to Reject.",
+    "sources": [
+      {
+        "section": "7.1 Decision Trees",
+        "page": 33,
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      }
+    ]
+  }
+  ```
+- `page`: 1-based PDF viewer page (`1–48`)
+- `type`: `text`, `table`, `figure`, or `formula`
+- `label`: Table/Figure identifier (e.g. `Figure 7.1.1`, `Table A.1.1`) or `""`
+- Unsupported / out-of-book questions return `"I don't know. This information is not available in the provided book."` with `"sources": []`.
+- Validation & error handling: empty/invalid/over-256-token inputs → `HTTP 422`; Gemini provider/verification failures → `HTTP 502`; missing/unreadable local index/files → `HTTP 503`.
 
-The Python API and PDF extraction live in `backend/`. The React research workspace lives in `frontend/`.
+### Quick API Test Commands (Global or Local)
 
-From the repository root, run these commands in PowerShell.
+**`curl` (Linux / macOS / Git Bash):**
+```bash
+# Global (replace with http://127.0.0.1:8000/ask for local)
+curl -X POST https://nidusapi.hpcalumniassociation.com/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question": "Loan tree: income above 40k, debt ratio 0.5. Approve?"}'
+```
 
+**Windows PowerShell:**
+```powershell
+# Local (replace with https://nidusapi.hpcalumniassociation.com/ask for global)
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/ask" `
+  -ContentType "application/json" `
+  -Body '{"question":"House-price model: 70 m², 5 years old. Price?"}' | ConvertTo-Json -Depth 5
+```
+
+---
+
+## Running Locally (Step-by-Step)
+
+### Prerequisites
+- Python **3.12** (recommended; 3.11+ supported)
+- Node.js **20+** (only needed if running the React frontend)
+- A Google Gemini API key (`GEMINI_API_KEY`)
+- Place the reference textbook PDF at `backend/data/Machine_Learning_Essentials.pdf` (not committed to Git)
+
+### 1. Configure Environment Variables
+Copy the placeholder template and add your local Gemini key (never commit `backend/.env`):
+```powershell
+Copy-Item backend\.env.example backend\.env
+```
+Minimum required in `backend/.env`:
+```ini
+GEMINI_API_KEY=your_actual_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+*(Optional `DB_*` fields enable persistent MySQL chat history for the companion web UI; `POST /ask` and `GET /health` work without any database.)*
+
+### 2. Install Backend Dependencies & Start FastAPI
+
+**Windows (PowerShell):**
 ```powershell
 Set-Location backend
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -c constraints-windows.txt
-.\.venv\Scripts\python.exe -m uvicorn app.main:app
+
+# Option A: Core assessment API only (POST /ask, GET /health, GET /)
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+# Option B: Full API including companion UI routes, book visuals & history (also exposes POST /ask unchanged)
+.\.venv\Scripts\python.exe -m uvicorn ui_api:app --host 127.0.0.1 --port 8000
 ```
 
-Open http://127.0.0.1:8000/health or http://127.0.0.1:8000/docs.
-Run the smoke test with `.\.venv\Scripts\python.exe -m pytest -q`.
-
-The reference PDF is in `backend/data/`. The assessment PDF is in the repository root. Keep both available locally.
-For the later Gemini integration, copy `backend/.env.example` to `backend/.env` and set
-GEMINI_API_KEY locally. The health endpoint requires no key.
-
-## Local research workspace
-
-Start FastAPI from the repository root:
-
-```powershell
-Set-Location backend
-./.venv/Scripts/python.exe -B -m uvicorn ui_api:app
+**Linux / macOS:**
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-In a separate PowerShell terminal, start the frontend:
+Open **`http://127.0.0.1:8000/docs`** (Swagger UI) or **`http://127.0.0.1:8000/health`**.
 
+### 3. Start the Local React Frontend (Optional Bonus Workspace)
+In a second terminal:
 ```powershell
 Set-Location frontend
 npm ci
 npm run dev
 ```
+Open **`http://127.0.0.1:5173`**. By default Vite proxies `/ask`, `/ui/*`, and `/reference/*` to `http://127.0.0.1:8000`. For a custom backend URL (such as Vercel → cPanel), set `VITE_API_BASE_URL` (see `frontend/.env.example` and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
-Open http://127.0.0.1:5173. The UI endpoint supplies verified quotes for highlights and keeps the assessment endpoint available. The frontend reads the original PDF through a fixed local route. For a different backend port, set `NIDUS_BACKEND_URL` before starting Vite. For the build and browser tests, see [Phase 12](docs/PHASE_12_FRONTEND_PDF_VIEWER.md).
+### 4. Run Automated Tests
+```powershell
+# Backend test suite (245 offline tests, 0 failures)
+Set-Location backend
+.\.venv\Scripts\python.exe -m pytest -q
 
-For permanent chat history, configure the `DB_*` placeholders from
-`backend/.env.example` in your local `backend/.env` and use the Aiven CA PEM
-file for `DB_CA_CERT_PATH`. Run `./.venv/Scripts/python.exe -B -m app.history_db`
-from `backend` to apply the migration before starting `ui_api:app`. The UI
-restores history through a secure browser cookie on the same origin. See the
-[chat-history phase notes](docs/PHASE_PERMANENT_CHAT_HISTORY.md).
+# Frontend production build check
+Set-Location ..\frontend
+npm run build
+```
 
-Use the three-dot menu beside a saved chat to rename or delete it, Settings
-to clear this browser's history, and Export in the conversation header to
-download PDF, TXT, or JSON, copy the whole conversation, or print it.
-[Chat management and export details](docs/PHASE_CHAT_MANAGEMENT_EXPORT.md).
+---
 
-Saved chats use the current question plus up to four prior completed turns
-to resolve follow-ups. Clarification prompts and replies remain available
-after reopening a chat. Book facts still require current verified sources.
-[Conversational context details](docs/PHASE_CONVERSATIONAL_CONTEXT.md).
+## Main Engineering Choices (Tables, Figures, Chunks, Search & Maths)
 
-## Agreed implementation requirements
+1. **Tables (`pdfplumber` + Structured Preservation):**
+   - All **15 tables** are extracted using grid-verified `pdfplumber` parsing so column headers, row labels, axis labels (e.g., confusion matrix `Table 5.3.1`), and unit scales (e.g., `($1000)` in `Table 1.2.1`) stay structurally intact instead of being flattened into one line.
+   - Each table stays as one complete, unsplit parent record with its `Table X.Y.Z` label, caption, section, and 1-based PDF page. Exact cell lookups (`backend/app/table_evidence.py`) and structured table JSON are provided to Gemini during synthesis.
 
-- Preserve the 1-based PDF viewer page and the printed page label separately.
-  Store a null printed label where the original page has none. The API source
-  `page` always uses the PDF viewer page number required by the assessment.
-- Use dedicated Python functions for each supported formula. Validate numeric
-  inputs, units, and formula-specific constraints before calculation.
-  Never evaluate strings as code or execute model-generated code.
+2. **Figures (Searchable Without Requiring a Vision Model at Runtime):**
+   - All **18 figures** in `Machine_Learning_Essentials.pdf` are vector-drawn directly onto the PDF canvas rather than embedded image files.
+   - During ingestion, each figure page was rendered via PyMuPDF (`backend/app/pdf_processor.py`), visually audited against the PDF, and combined with its caption, section, axes, labels, decision paths (e.g., `Figure 7.1.1` loan tree), and uncertainty flags into saved searchable descriptions committed in `backend/data/figure_annotations.json` (`backend/app/figure_verification.py`).
+   - Reviewers can run the full tool immediately **without needing a vision model** or re-running image captioning. In the companion UI, cropped renders of the original figure pages display inline beside answers and link directly to the cited PDF page.
 
-## Phase 3 PDF extraction
+3. **Section-Aware Chunking (`transcription-v2`):**
+   - Uses a two-level parent/child design (`backend/app/chunker.py`): **162 complete parent records** (citation-ready) linked to **177 searchable child segments** strictly bounded to MiniLM's **256-WordPiece** limit (including special tokens) with up to 24 WordPieces of overlap for prose.
+   - **Tables, figures, formulas, and worked examples are never cut in half.**
+   - A visual audit caught 5 flattened superscripts in the first extraction; those were fixed in a versioned snapshot (`backend/versions/transcription-v2/chunked/`) while keeping original snapshots preserved.
 
-From `backend/`, run:
+4. **Embeddings & Hybrid + Cross-Encoder Search:**
+   - Both document segments and queries use the exact same pinned local CPU embedder (`sentence-transformers/all-MiniLM-L6-v2`, 384d normalized float32, SHA-256 verified) indexed in persistent **ChromaDB** (cosine space, storing original float32 bytes for exact verification).
+   - Retrieval combines ChromaDB cosine similarity + metadata/lexical overlap (**Hybrid Search**) followed by a local **12-candidate Cross-Encoder reranker** (`cross-encoder/ms-marco-MiniLM-L6-v2`), bringing 42-question Recall@5 to **100%** (MRR **0.9127**).
+
+5. **Maths in Python (Never LLM Arithmetic or `eval()`):**
+   - Supported textbook calculations (`backend/app/calculator.py`) execute in dedicated, input-validated Python `Decimal` functions — showing the sourced formula, substitution, step-by-step working, exact result with units, and verified book citation:
+     - House-price linear model (`Section 3.2`, p. 16)
+     - Loan decision tree (`Figure 7.1.1`, p. 33)
+     - Gradient descent update (Eq. `2.3.1`, p. 13)
+     - General linear model (Eq. `3.1.1`, p. 15)
+     - Sigmoid function (Eq. `4.1.1`, p. 20) & Odds / Log-odds (p. 20)
+     - RMSE (p. 18), ROC AUC difference (`Figure 5.3.1`, p. 27), and Classification metrics (`Table 5.3.2`, p. 26: recall, precision, accuracy, specificity, F1).
+
+6. **Strict Grounding, `"I don't know"`, False-Premise Correction & Multi-Turn Context:**
+   - A server-side **evidence sufficiency gate** blocks unsupported and unlabelled-detail requests before Gemini is called.
+   - Gemini (`gemini-3.5-flash-lite`) outputs structured JSON referencing server-owned `(source_id, excerpt_id)` pairs; Python reconstructs verbatim quotes, verifies numbers and approximation qualifiers, and rejects any unverified citation.
+   - Companion chat supports up to the **5 most recent chronological Q&A turn pairs** isolated per conversation ID, dual-layer anonymous device sync (HttpOnly cookie + first-party `localStorage` + `X-Nidus-Device` header with user consent), and real measured per-stage timing traces (`pipeline_trace`).
+
+---
+
+## What Does Not Work Well Yet (Honest Limitations)
+
+1. **Unlabelled numerical coordinates inside plots:** Figures 3.4.1, 5.5.1, 8.2.1, and 9.3.1 contain curves without printed tick values for every point (e.g., exact negative-side slope of Leaky ReLU in Figure 8.2.1). The system intentionally refuses to guess those unprinted numbers.
+2. **External Gemini API availability & free-tier quota:** Non-calculator conceptual answers rely on Gemini (`gemini-3.5-flash-lite`). Free-tier keys have daily request limits (500 RPD) and occasional `503`/transport hiccups; the client uses bounded retries for transient socket/5xx failures and fast-fails on daily quota limits without wasted retries.
+3. **Calculator scope is intentionally bounded to textbook formulas:** Arbitrary arithmetic outside the textbook's explicit formulas/worked models is refused rather than evaluated dynamically, preventing hallucinated formulas or unsafe `eval()`.
+4. **Shared cPanel hosting cold boots & firewall sensitivity:** On `2 GB` RAM / `0.5` CPU shared hosting, a cold worker restart takes ~20–25 s before preloaded Copy-on-Write workers serve warm requests in `<50 ms` (mitigated via `wsgi_app.py` master preloading and a 1-minute `/health` cron). High-frequency automated bursts from a single IP can occasionally trigger shared hosting firewalls (Imunify360/ModSecurity).
+5. **Visual PDF text highlights on diagrams:** Text and table quotes highlight directly on the PDF.js text layer; purely vector-drawn figure descriptions open the exact PDF page and show the cropped figure card rather than highlighting nonexistent PDF text spans.
+
+---
+
+## Reproducing Offline Ingestion & Evaluation Pipelines (Optional)
+
+All pre-built verified artifacts (`transcription-v2`, saved figure annotations, 177 embeddings, and persistent ChromaDB index) are ready to run out of the box. If you wish to reproduce individual offline stages from `backend/`:
 
 ```powershell
+# Phase 3: PDF text, tables & page renders
 .\.venv\Scripts\python.exe -m app.pdf_processor
-.\.venv\Scripts\python.exe -m pytest -q
-```
 
-The command regenerates the JSON, TXT, and page renders in `backend/extracted/`.
-Use `--output` to write a separate copy. The table grids were checked against
-the rendered reference and are specific to this PDF's SHA-256. The report
-lists plain-text layout issues and figure content requiring manual review.
-`pdf_page` is the 1-based source citation page. `printed_page_label` is the
-visible folio, or null for the unnumbered cover.
-
-## Phase 4 figure verification
-
-After Phase 3 extraction, run from `backend/`:
-
-```powershell
+# Phase 4: Merge reviewed figure descriptions
 .\.venv\Scripts\python.exe -m app.figure_verification
-```
 
-This combines the reviewed annotations in `data/figure_annotations.json` with
-the original figure catalog. It writes `extracted/figures/verified_figures.json`,
-a searchable TXT companion, and `extracted/phase4_extraction_report.json`.
-The Phase 3 files and report are preserved. Review notes flag details that
-the figures do not establish exactly.
-
-In the research workspace, figure and table citations also show original book
-visuals beside the answer. Figures use crops of the existing extracted PDF
-page renders. Tables use their verified headings and rows when available or a
-crop from the original PDF. Click a card to open the cited PDF page. If the
-visual is unavailable, the PDF reference remains usable.
-
-## Phase 5 section-aware chunking
-
-Run after Phase 4 from `backend/`.
-
-```powershell
+# Phase 5: Section-aware chunking + audited v2 corrections
 .\.venv\Scripts\python.exe -m app.chunker
-```
-
-`chunked/records.jsonl` contains complete citation-ready records.
-`chunked/segments.jsonl` contains the searchable inputs with record IDs and
-character offsets. `chunked/source_pages.jsonl` preserves original text blocks,
-including non-searchable running headers and folios. The report checks exact
-block and segment coverage. The Phase 3 and Phase 4 artifacts stay in `extracted/`.
-
-Prose context targets 500 word-pieces with a 600-word-piece ceiling. Section and
-PDF page boundaries take priority. Search segments use recursive paragraph,
-sentence, line and word boundary selection, with up to 24 WordPieces of overlap
-to carry context across a cut. The 256-token MiniLM cap includes two special
-tokens. Tables, figures, formulas and worked examples currently fit in one
-segment each. An oversized structured record is reported for review.
-
-The local tokenizer is from
-https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
-and is checked by SHA-256. Chunking loads the tokenizer only.
-
-## Phase 6 local embeddings
-
-From `backend/`, after preparing the corrected chunk version below:
-
-```powershell
-.\.venv\Scripts\python.exe -m app.embeddings --download-model
-.\.venv\Scripts\python.exe -m pytest -q
-```
-
-Only the pinned model files are downloaded. Later runs can omit
-`--download-model` and use the local cache. The shared `LocalEmbedder.encode`
-method uses the same CPU float32 normalization, tokenizer and length validation
-for document segments and future queries. Inputs over 256 WordPieces including
-special tokens are rejected before inference.
-
-`embeddings/vectors.npy` stores one normalized vector per row. The matching
-`embeddings/references.jsonl` records the row, segment ID and complete record
-ID. `embeddings/embedding_report.json` records hashes, configuration,
-verification, timings and storage. This phase leaves ChromaDB untouched.
-
-## Phase 7 persistent cosine index
-
-Run from `backend/` after generating the Phase 6 embeddings.
-
-```powershell
-.\.venv\Scripts\python.exe -m app.vector_store --sample-searches
-.\.venv\Scripts\python.exe -m pytest -q
-```
-
-The collection `machine_learning_essentials` lives in `chroma_db/`. The
-command uses existing segment IDs for batched upserts. Pass `--rebuild`
-to stage and verify a replacement collection before publishing it. The prior
-collection is kept until the replacement passes verification after reopening.
-Index writers share a lock.
-
-Chroma's cosine index may renormalize some float32 vectors. Each record also
-stores its exact original float32 bytes in `original_vector_f32le` as Base64.
-The verifier checks those bytes against `vectors.npy` separately from the
-cosine index's numeric tolerance. An empty printed-page label denotes the
-unnumbered cover. The original artifacts keep a null label there.
-
-`chroma_db/index_report.json` records persistence and comparison results.
-With `--sample-searches`, it also contains the top three source records and
-cosine distances for each of five local sample queries. Lower distances
-indicate greater similarity.
-
-## Controlled transcription corrections
-
-The original Phase 3 and Phase 4 files remain in `backend/extracted/`, and
-the original Phase 5 artifacts remain in `backend/chunked/`. The active
-chunk version is `backend/versions/transcription-v2/chunked/`. Its correction
-log lists every approved superscript change and the affected IDs. The original
-embeddings and index are archived under `backend/versions/transcription-v1/`.
-The active embeddings and index remain in `backend/embeddings/` and
-`backend/chroma_db/`.
-
-To recreate the corrected chunk version after building the original Phase 5
-chunks, run from `backend/`:
-
-```powershell
 .\.venv\Scripts\python.exe -m app.transcription_corrections
-.\.venv\Scripts\python.exe -B audits/phase5/audit_corrections_v2.py new-content-audit.json
-```
 
-The correction command creates a new directory. Use `--output` to reproduce
-the version elsewhere if the default v2 already exists. Generate embeddings
-only after the content audit passes, then use `app.vector_store --rebuild`
-when replacing an existing index. The default embedding and indexing commands
-resolve the v2 chunk input.
+# Phase 6 & 7: Pinned local MiniLM embeddings + persistent ChromaDB cosine index
+.\.venv\Scripts\python.exe -m app.embeddings --download-model
+.\.venv\Scripts\python.exe -m app.vector_store --sample-searches
 
-## Phase 8 semantic retrieval
-
-`app.retriever` uses the active transcription-v2 child segments and resolves
-each hit to its complete parent. The default ranking is hybrid. It reorders
-the first 12 cosine candidates with explicit content-type cues and a small
-word-overlap bonus. `top_k`, ranking strategy, a content-type filter, and a
-raw cosine-distance cutoff can be supplied per request. The cutoff defaults
-to disabled because topical similarity alone does not establish answerability.
-
-From `backend/`, run:
-
-```powershell
+# Phase 8: Retrieval evaluation report
 .\.venv\Scripts\python.exe -m app.retrieval_evaluation
+
+# Optional cPanel / local MySQL schema migration (for companion chat history)
+.\.venv\Scripts\python.exe -m app.history_db
 ```
-
-The evaluation makes a temporary copy of the active Chroma index, verifies
-input hashes before and after, and writes `evaluation/retrieval_report.json`.
-The 38 questions are in `evaluation/retrieval_questions.json`. Recall and MRR
-use the 30 answerable questions and their designated source parents. The
-other eight questions measure how often a cutoff rejects unsupported queries.
-The report includes each question's top five hits, gold rank, and the complete
-threshold sweep. This is an in-sample diagnostic evaluation.
-
-## Full system QA
-
-See the [Phase 13 QA report](docs/PHASE_13_FULL_SYSTEM_TESTING.md) for the assessment question set, actual test results, performance measurements and known issues.
