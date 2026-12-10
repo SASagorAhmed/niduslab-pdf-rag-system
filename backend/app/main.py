@@ -19,6 +19,7 @@ from app.answer_generator import (
     GroundedAnswerGenerator, ProviderError, UNKNOWN, build_ranker, normalize,
     open_gemini, source_citation,
 )
+from app.cache import BoundedLRU, answer_cache_enabled, cache_key
 from app.config import CHROMA_DIR, TEMP_DIR
 from app.retriever import open_retriever
 from app.security import attach_production_security
@@ -255,6 +256,7 @@ def create_app(*, db=CHROMA_DIR, gemini_factory=open_gemini, rerank=None, attach
             pipeline.close()
 
     application = FastAPI(title="NidusLab PDF Chatbot", lifespan=lifespan)
+    ask_cache = BoundedLRU(128)
 
     @application.exception_handler(RequestValidationError)
     async def invalid_request(request, exc):
@@ -281,6 +283,13 @@ def create_app(*, db=CHROMA_DIR, gemini_factory=open_gemini, rerank=None, attach
         503: {"description": "Local retrieval unavailable"},
     })
     def ask(body: AskRequest, request: Request) -> AskResponse:
+        use_cache = answer_cache_enabled()
+        key = cache_key(body.question) if use_cache else None
+        if key is not None:
+            cached = ask_cache.get(key)
+            if cached is not None:
+                log.info("ask_cache=hit")
+                return cached
         generator = resolve_generator(request.app)
         values = {}
         token = timings.set(values)
@@ -292,6 +301,8 @@ def create_app(*, db=CHROMA_DIR, gemini_factory=open_gemini, rerank=None, attach
                 raise HTTPException(422, "The question exceeds the 256-word-piece limit.") from None
             result = generator.answer(body.question)
             response = project_answer(result, generator.retriever.parents)
+            if key is not None and result.status in {"answered", "calculation_missing_input", "calculation_invalid_input", "no_qualifying_parent", "insufficient_evidence", "requested_detail_unsupported"}:
+                ask_cache.set(key, response)
             log.info("answer_status=%s", result.status)
             return response
         except CitationError:

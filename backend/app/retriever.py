@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from math import isfinite
 
+from app.cache import BoundedLRU, cache_key, get_preloaded_embedder
 from app.config import ACTIVE_CHUNKED_DIR, CHROMA_DIR
 from app.embeddings import LocalEmbedder, OUTPUT_DIR
 from app.timing import measure
@@ -65,9 +66,24 @@ class SemanticRetriever:
         self.embedder = embedder
         self.parents = {record["id"]: record for record in records}
         self.segments = {segment["id"]: segment for segment in segments}
+        self._query_cache = BoundedLRU(256)
 
     def retrieve(self, question, **options):
-        return self.retrieve_many([question], **options)[0]
+        key = (
+            cache_key(question) if isinstance(question, str) else None,
+            options.get("top_k", 5),
+            options.get("strategy", DEFAULT_STRATEGY),
+            options.get("max_cosine_distance"),
+            options.get("content_type"),
+        )
+        if key[0] is not None:
+            cached = self._query_cache.get(key)
+            if cached is not None:
+                return list(cached)
+        hits = self.retrieve_many([question], **options)[0]
+        if key[0] is not None:
+            self._query_cache.set(key, tuple(hits))
+        return hits
 
     def retrieve_many(
         self, questions, *, top_k=5, strategy=DEFAULT_STRATEGY, max_cosine_distance=None, content_type=None,
@@ -139,6 +155,7 @@ def open_retriever(db=CHROMA_DIR, *, embedder=None):
                 or collection.metadata.get("model_revision") != report["model_revision"]
                 or collection.metadata.get("vectors_sha256") != report["artifact_sha256"]["vectors.npy"]):
             raise ValueError("Collection is not synchronized with the active transcription-v2 artifacts.")
-        yield SemanticRetriever(collection, embedder if embedder is not None else LocalEmbedder(), records, segments)
+        active_embedder = embedder if embedder is not None else (get_preloaded_embedder() or LocalEmbedder())
+        yield SemanticRetriever(collection, active_embedder, records, segments)
     finally:
         client.close()

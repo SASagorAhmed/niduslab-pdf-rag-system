@@ -958,14 +958,22 @@ class GroundedAnswerGenerator:
         return result
 
 def build_ranker(retriever):
+    from app.cache import BoundedLRU, cache_key, get_preloaded_cross_encoder
     from app.cross_encoder import load
     from app.retrieval_experiment import LexicalIndex, retrieve_cross_reranked
 
     lexical = LexicalIndex(retriever.segments.values())
-    cross = load()
+    cross = get_preloaded_cross_encoder() or load()
+    rank_cache = BoundedLRU(256)
 
     def ranker(question, *, top_k=5):
-        return retrieve_cross_reranked(retriever, cross, lexical, question, top_k=top_k)
+        key = (cache_key(question), top_k)
+        cached = rank_cache.get(key)
+        if cached is not None:
+            return list(cached)
+        hits = retrieve_cross_reranked(retriever, cross, lexical, question, top_k=top_k)
+        rank_cache.set(key, tuple(hits))
+        return hits
 
     return ranker
 

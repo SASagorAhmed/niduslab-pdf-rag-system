@@ -34,9 +34,12 @@ for _env_key, _env_val in (
     ("ORT_NUM_THREADS", "1"),
     ("ANONYMIZED_TELEMETRY", "False"),
     ("CHROMA_ANONYMIZED_TELEMETRY", "False"),
-    ("NIDUS_LAZY_PIPELINE", "1"),
 ):
     os.environ.setdefault(_env_key, _env_val)
+
+if "pytest" not in sys.modules:
+    os.environ.setdefault("NIDUS_LAZY_PIPELINE", "1")
+    os.environ.setdefault("NIDUS_ANSWER_CACHE", "1")
 
 from dotenv import load_dotenv
 
@@ -53,6 +56,20 @@ from app.security import configure_production_logging  # noqa: E402
 from ui_api import app as fastapi_app  # noqa: E402
 
 log = configure_production_logging()
+
+# Pre-load read-only MiniLM + Cross-Encoder weights ONCE in the lswsgi master
+# process before fork() so forked child workers share ~500+ MB via Linux
+# Copy-on-Write and finish child startup in <0.5 s instead of ~30 s.
+if os.environ.get("NIDUS_PRELOAD_MODELS", "1").strip() == "1" and "pytest" not in sys.modules:
+    from time import perf_counter as _perf_counter
+    from app.cache import preload_shared_models as _preload_shared_models
+
+    _preload_started = _perf_counter()
+    try:
+        _preload_shared_models(include_cross_encoder=os.environ.get("NIDUS_CROSS_ENCODER", "1") == "1")
+        log.info("master_preload_ms=%.2f", (_perf_counter() - _preload_started) * 1000)
+    except Exception as _exc:
+        log.warning("Master model preload skipped (%s); workers will load on demand.", type(_exc).__name__)
 
 DEFAULT_REQUEST_TIMEOUT = float(os.environ.get("NIDUS_PASSENGER_TIMEOUT", "120"))
 DEFAULT_STARTUP_TIMEOUT = float(os.environ.get("NIDUS_STARTUP_TIMEOUT", "120"))

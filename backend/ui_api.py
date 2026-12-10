@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 
 from app.book_followups import book_followups
 from app.book_visuals import attach_book_visuals
+from app.cache import BoundedLRU, answer_cache_enabled, cache_key
 from app.answer_generator import (
     AnswerResult, GroundedAnswerGenerator, ProviderError, normalize, numbers, source_citation, structured_table_answer,
 )
@@ -116,8 +117,17 @@ def original_visual(identifier, parents):
 def create_ui_app(**options):
     options.setdefault("attach_security", False)
     application = create_app(**options)
+    ui_answer_cache = BoundedLRU(128)
 
     def answer_question(body: AskRequest, request: Request, history=()):
+        use_cache = not history and answer_cache_enabled()
+        key = cache_key(body.question) if use_cache else None
+        if key is not None:
+            cached = ui_answer_cache.get(key)
+            if cached is not None:
+                cached_answer, cached_figures = cached
+                log.info("ui_answer_cache=hit")
+                return cached_answer.model_copy(deep=True), [dict(item) for item in cached_figures]
         generator = resolve_generator(request.app)
         values = {}
         token = timings.set(values)
@@ -152,7 +162,10 @@ def create_ui_app(**options):
             pending = bool(history and history[-1].clarification)
             route = decision.route
             if route == "GENERAL":
-                return ConversationAnswer(answer=decision.social_response, sources=[], evidence=[], route=route), []
+                general_reply = ConversationAnswer(answer=decision.social_response, sources=[], evidence=[], route=route)
+                if key is not None:
+                    ui_answer_cache.set(key, (general_reply.model_copy(deep=True), []))
+                return general_reply, []
             if route == "CLARIFICATION_REQUIRED":
                 if pending and (decision.continues_pending or decision.clarification == history[-1].clarification):
                     return ConversationAnswer(answer=FOLLOWUP_INSUFFICIENT, sources=[], evidence=[], route=route, insufficient=True), []
@@ -252,7 +265,10 @@ def create_ui_app(**options):
                         "pdf_page": ref.page,
                         "asset_reference": f"/reference/Machine_Learning_Essentials.pdf#page={ref.page}",
                     }
-            return answer, list(figures.values())
+            figures_list = list(figures.values())
+            if key is not None:
+                ui_answer_cache.set(key, (answer.model_copy(deep=True), [dict(item) for item in figures_list]))
+            return answer, figures_list
         except ProviderError as exc:
             if exc.daily_quota:
                 raise HTTPException(502, "Today's Gemini daily quota has been reached. Please try again after the quota resets.") from None

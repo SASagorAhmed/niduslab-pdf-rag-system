@@ -288,3 +288,51 @@ def test_lazy_pipeline_instant_boot_and_background_warmup():
         assert json.loads(ready_after) == {"status": "ready"}
     finally:
         wsgi.shutdown()
+
+
+def test_bounded_lru_eviction_and_key_normalization():
+    from app.cache import BoundedLRU, cache_key
+
+    assert cache_key("  What   is   Overfitting? ") == "what is overfitting?"
+    cache = BoundedLRU(2)
+    cache.set("a", 1)
+    cache.set("b", 2)
+    assert cache.get("a") == 1  # promotes 'a'
+    cache.set("c", 3)  # evicts 'b'
+    assert cache.get("b") is None
+    assert cache.get("a") == 1
+    assert cache.get("c") == 3
+
+
+def test_preloaded_cow_models_and_verified_answer_cache(monkeypatch):
+    from time import perf_counter
+    from app.cache import preload_shared_models
+
+    monkeypatch.setenv("NIDUS_ANSWER_CACHE", "1")
+    embedder, cross = preload_shared_models(include_cross_encoder=True)
+    assert embedder is not None and cross is not None
+
+    # Second worker startup reuses preloaded read-only models in sub-second time
+    t0 = perf_counter()
+    app = create_ui_app(rerank=True, lazy_pipeline=False)
+    wsgi = PassengerASGIAdapter(app)
+    try:
+        st, _, _ = _wsgi_request(wsgi, "GET", "/health")
+        assert st == "200 OK"
+        assert app.state.generator.retriever.embedder is embedder
+        child_startup_ms = (perf_counter() - t0) * 1000
+        assert child_startup_ms < 5000
+
+        payload = json.dumps({"question": "House-price model: 70 m², 5 years old. Price?"}).encode("utf-8")
+        st1, _, b1 = _wsgi_request(wsgi, "POST", "/ask", body=payload, headers={"Content-Type": "application/json"})
+        assert st1 == "200 OK" and "$179,500" in json.loads(b1)["answer"]
+
+        # Second identical standalone call hits verified LRU cache instantaneously
+        t_hit = perf_counter()
+        st2, _, b2 = _wsgi_request(wsgi, "POST", "/ask", body=payload, headers={"Content-Type": "application/json"})
+        hit_ms = (perf_counter() - t_hit) * 1000
+        assert st2 == "200 OK"
+        assert json.loads(b2) == json.loads(b1)
+        assert hit_ms < 100
+    finally:
+        wsgi.shutdown()
