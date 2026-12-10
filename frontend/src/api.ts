@@ -30,7 +30,7 @@ export async function ask(question: string, saved?: { conversation: string; turn
   try {
     const options: RequestInit = { method: saved ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
-      body: JSON.stringify({ question }), signal: AbortSignal.timeout(60000) }
+      body: JSON.stringify({ question }), signal: AbortSignal.timeout(90000) }
     const context = history.filter(turn => turn.answer).slice(-5).map(turn => ({
       question: turn.question.slice(0, 4096),
       answer: [turn.answer!.conversational_reply, turn.answer!.answer].filter(Boolean).join('\n').slice(0, 4096),
@@ -85,18 +85,31 @@ export async function ask(question: string, saved?: { conversation: string; turn
     suggested_questions: linked(suggested_questions, item => item.question) }
 }
 
-async function historyRequest<T>(path = '', method = 'GET', body?: object): Promise<T> {
-  const response = await fetch(apiUrl('/ui/history' + path), {
-    method, cache: 'no-store', credentials: 'include', signal: AbortSignal.timeout(15000),
-    headers: body ? { 'Content-Type': 'application/json' } : undefined,
-    body: body ? JSON.stringify(body) : undefined,
-  })
+async function historyRequest<T>(path = '', method = 'GET', body?: object, timeoutMs = 15000): Promise<T> {
+  let response: Response
+  try {
+    response = await fetch(apiUrl('/ui/history' + path), {
+      method, cache: 'no-store', credentials: 'include', signal: AbortSignal.timeout(timeoutMs),
+      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+    })
+  } catch {
+    throw new Error('Chat history is temporarily unavailable. Please try again.')
+  }
   if (!response.ok) throw new Error('Chat history is temporarily unavailable.')
   return response.status === 204 ? undefined as T : await response.json() as T
 }
 
 export const history = {
-  list: (query = '') => historyRequest<ChatSummary[]>('?q=' + encodeURIComponent(query)),
+  list: async (query = ''): Promise<ChatSummary[]> => {
+    try {
+      return await historyRequest<ChatSummary[]>('?q=' + encodeURIComponent(query), 'GET', undefined, 12000)
+    } catch (firstError) {
+      if (query) throw firstError
+      await new Promise(resolve => setTimeout(resolve, 600))
+      return historyRequest<ChatSummary[]>('?q=', 'GET', undefined, 15000)
+    }
+  },
   restore: (id: string) => historyRequest<Chat>('/' + id),
   create: (id: string) => historyRequest<void>('/' + id, 'PUT'),
   rename: (id: string, title: string) => historyRequest<void>('/' + id, 'PATCH', { title }),

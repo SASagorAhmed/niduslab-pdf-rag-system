@@ -40,6 +40,19 @@ const proxy = {
 
 export default defineConfig({
   plugins: [reference],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined
+          if (id.includes('/react-dom/') || id.includes('/react/') || id.includes('/scheduler/')) return 'react-vendor'
+          if (id.includes('/lucide-react/')) return 'ui-icons'
+          if (id.includes('/katex/') || id.includes('/react-markdown/') || id.includes('/remark-') || id.includes('/rehype-') || id.includes('/micromark') || id.includes('/mdast') || id.includes('/hast') || id.includes('/unist')) return 'markdown-math'
+          return undefined
+        },
+      },
+    },
+  },
   server: { host: '127.0.0.1', proxy },
   preview: { host: '127.0.0.1', proxy },
 })

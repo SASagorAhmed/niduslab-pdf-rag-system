@@ -1,9 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, Copy, Download, Ellipsis, FileText, FlaskConical, FunctionSquare, Image as ImageIcon, Menu, MessageSquare, Moon, Pencil, Plus, Settings, Sun, Table2, Trash2, X } from 'lucide-react'
 import { flushSync } from 'react-dom'
-import ReactMarkdown from 'react-markdown'
-import remarkMath from 'remark-math'
-import rehypeKatex from 'rehype-katex'
 import book from './page-labels.json'
 import { ask, history, PDF_URL } from './api'
 import type { Answer, Chat, Source, Turn } from './api'
@@ -15,6 +12,7 @@ type Selection = { key: string; source: Source; quotes: string[] }
 type HistoryAction = { kind: 'rename' | 'delete'; target: Chat } | { kind: 'clear' }
 type ExportAction = 'pdf' | 'txt' | 'json' | 'copy' | 'print'
 const Reader = lazy(() => import("./Reader"))
+const MarkdownAnswer = lazy(() => import("./MarkdownAnswer"))
 const id = () => crypto.randomUUID()
 const blank = (): Chat => ({ id: id(), title: 'New conversation', created_at: new Date().toISOString(), turns: [], draft: true })
 const prompts = [
@@ -71,9 +69,14 @@ export default function App() {
   })
   const [copy, setCopy] = useState('')
   const inFlight = useRef(false)
+  const userInteracted = useRef(false)
+  const modeRef = useRef<'loading' | 'server' | 'local'>('loading')
+  const initPromise = useRef<Promise<'server' | 'local'>>(Promise.resolve('server'))
   const scroll = useRef<HTMLDivElement>(null)
   const textarea = useRef<HTMLTextAreaElement>(null)
   const chat = chats.find(c => c.id === active) ?? chats[0]
+
+  useEffect(() => { modeRef.current = mode }, [mode])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -82,32 +85,46 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false
-    async function initialize() {
+    async function initialize(): Promise<'server' | 'local'> {
       let entries: Awaited<ReturnType<typeof history.list>>
       try { entries = await history.list() }
       catch {
-        if (cancelled) return
-        const local = restore()
-        setChats(local); setActive(local[0].id); setMode('local')
+        if (cancelled) return 'local'
+        if (!userInteracted.current) {
+          const local = restore()
+          setChats(local); setActive(local[0].id)
+        }
+        modeRef.current = 'local'
+        setMode('local')
         setHistoryNotice('Server history unavailable. New messages stay in this browser.')
-        return
+        return 'local'
       }
-      if (cancelled) return
+      if (cancelled) return 'server'
       const first = entries[0]
       if (first) {
-        let initial: Chat
-        try { initial = await history.restore(first.id) }
-        catch {
-          initial = { ...first, turns: [] }
-          if (!cancelled) setHistoryNotice('Could not open the latest conversation. Select it to retry.')
+        if (userInteracted.current) {
+          setChats(current => [...current, ...entries.map(c => ({ ...c, turns: [] }))])
+        } else {
+          let initial: Chat
+          try { initial = await history.restore(first.id) }
+          catch {
+            initial = { ...first, turns: [] }
+            if (!cancelled) setHistoryNotice('Could not open the latest conversation. Select it to retry.')
+          }
+          if (cancelled) return 'server'
+          if (userInteracted.current) {
+            setChats(current => [...current, initial, ...entries.slice(1).map(c => ({ ...c, turns: [] }))])
+          } else {
+            setChats([initial, ...entries.slice(1).map(c => ({ ...c, turns: [] }))])
+            setActive(first.id)
+          }
         }
-        if (cancelled) return
-        setChats([initial, ...entries.slice(1).map(c => ({ ...c, turns: [] }))])
-        setActive(first.id)
       }
+      modeRef.current = 'server'
       setMode('server')
+      return 'server'
     }
-    void initialize()
+    initPromise.current = initialize()
     return () => { cancelled = true }
   }, [])
   useEffect(() => {
@@ -228,20 +245,24 @@ export default function App() {
   }
   async function send(value: string) {
     const question = value.trim()
-    if (!question || inFlight.current || historyBusy || mode === 'loading') return
+    if (!question || inFlight.current || historyBusy) return
+    userInteracted.current = true
     inFlight.current = true
     setPending(true)
     setInput('')
     const turn = { id: id(), question, created_at: new Date().toISOString() }
     const target = chat.id
+    const priorTurns = chat.turns
+    const wasDraft = !!chat.draft
     setChats(cs => cs.map(c => c.id === target ? { ...c, title: c.turns.length || c.title !== 'New conversation' ? c.title : question.slice(0, 255), turns: [...c.turns, turn] } : c))
     let result: Pick<Turn, 'answer' | 'error'>
     try {
-      if (mode === 'server' && chat.draft) {
+      const resolvedMode = modeRef.current === 'loading' ? await initPromise.current : modeRef.current
+      if (resolvedMode === 'server' && wasDraft) {
         await history.create(target)
         setChats(cs => cs.map(c => c.id === target ? { ...c, draft: false } : c))
       }
-      result = { answer: await ask(question, mode === 'server' ? { conversation: target, turn: turn.id } : undefined, chat.turns) }
+      result = { answer: await ask(question, resolvedMode === 'server' ? { conversation: target, turn: turn.id } : undefined, priorTurns) }
       setSearchVersion(v => v + 1)
     }
     catch (error) { result = { error: error instanceof Error ? error.message : 'The question could not be sent.' } }
@@ -257,7 +278,7 @@ export default function App() {
     catch { setCopy(turn.id + '-error') }
   }
 
-  const busy = pending || historyBusy || mode === 'loading'
+  const busy = pending || historyBusy
   const canExport = mode === 'server' ? !chat.draft : chat.turns.length > 0
   const historyEntries = chats.filter(c => mode === 'server' ? !c.draft : c.turns.length)
   const visibleHistory = historyEntries.filter(c => !search.trim() || (mode === 'server' && matches
@@ -309,11 +330,7 @@ export default function App() {
         </div>
       </header>
       <div className="conversation" ref={scroll} aria-label="Conversation">
-        {mode === 'loading' ? <section className="page-loader" role="status" aria-live="polite">
-          <div className="loader-ring" aria-hidden="true"><BookOpen size={26}/></div>
-          <h2>Loading NidusLab…</h2>
-          <p>Preparing your research workspace and textbook references.</p>
-        </section> : chat.turns.length === 0 ? <section className="welcome">
+        {chat.turns.length === 0 ? <section className="welcome">
           <div className="welcome-icon"><BookOpen strokeWidth={1.65} size={36}/></div>
           <h1>Ask the book.</h1>
           <p>Explore <em>Machine Learning Essentials</em> with answers you can trace back to the original page.</p>
@@ -334,7 +351,7 @@ export default function App() {
                     </section>
                     <h3 className="book-followup-heading">NIDUSLAB EXPLANATION</h3>
                   </>}
-                  <div className="markdown"><ReactMarkdown allowedElements={['p','br','strong','em','code','pre','ul','ol','li','blockquote','h1','h2','h3','span','div','math','semantics','mrow','mi','mn','mo','mtext','msup','msub','msubsup','mfrac','msqrt','mroot','munder','mover','munderover','mtable','mtr','mtd','mstyle','mpadded','mspace','mphantom','annotation','svg','path']} unwrapDisallowed remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>{turn.answer.answer.replace(/\n(?=Substitute:|Step \d+:|Result:)/g, '\n\n')}</ReactMarkdown></div>
+                  <div className="markdown"><Suspense fallback={<p>{turn.answer.answer}</p>}><MarkdownAnswer content={turn.answer.answer.replace(/\n(?=Substitute:|Step \d+:|Result:)/g, '\n\n')}/></Suspense></div>
                   {turn.answer.sources.some(source => source.type === 'figure' || source.type === 'table') &&
                     <div className="book-visuals" aria-label="Original book visuals">
                       {turn.answer.sources.map((source, index) => {
@@ -378,7 +395,7 @@ export default function App() {
         </div>}
       </div>
       <footer className="composer-wrap">
-        <form className="composer" onSubmit={e => { e.preventDefault(); void send(input) }}><textarea ref={textarea} aria-label="Question" placeholder="Ask a question about the book…" rows={1} maxLength={4096} disabled={mode === 'loading'} value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => {
+        <form className="composer" onSubmit={e => { e.preventDefault(); void send(input) }}><textarea ref={textarea} aria-label="Question" placeholder="Ask a question about the book…" rows={1} maxLength={4096} value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => {
           if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(input) }
         }}/><button type="submit" aria-label="Send question" disabled={busy || !input.trim()}><ArrowUp size={21}/></button></form>
         <small>Answers use Machine Learning Essentials. Open a reference to check the source.</small>
