@@ -95,11 +95,11 @@ In **cPanel → Setup Python App → Create Application**:
 | **Python version** | `3.12` (recommended; matches local development) |
 | **Application root** | `niduslab-backend` (i.e. `/home/hpcalumn/niduslab-backend`) |
 | **Application URL** | Dedicated HTTPS subdomain recommended: `https://api.yourdomain.com` (URI `/`) |
-| **Application startup file** | `passenger_wsgi.py` |
+| **Application startup file** | `wsgi_app.py` *(prevents cPanel from overwriting our entrypoint on Save/Restart)* |
 | **Application Entry point** | `application` |
 | **Passenger log file** | `/home/hpcalumn/logs/passenger.log` |
 
-> **Why `passenger_wsgi.py`?** cPanel uses Phusion Passenger (WSGI), whereas FastAPI is ASGI. `backend/passenger_wsgi.py` wraps `ui_api:app` in a thread-safe `PassengerASGIAdapter` that runs FastAPI's full ASGI `lifespan` startup/shutdown once per worker, preserves multiple `Set-Cookie` headers, streams binary PDF/PNG files cleanly, handles `SCRIPT_NAME` and `X-Forwarded-Proto`, and closes the MySQL connection pool cleanly on worker exit.
+> **Why `wsgi_app.py`?** cPanel CloudLinux Python Selector automatically owns and rewrites `passenger_wsgi.py` whenever you Save/Start/Restart in cPanel UI. Setting `wsgi_app.py` as the startup file makes cPanel's `passenger_wsgi.py` delegate cleanly to `wsgi_app.application` so cPanel never overwrites our FastAPI Passenger bridge. `wsgi_app.py` also caps native thread pools (`OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `TOKIO_WORKER_THREADS`, `RAYON_NUM_THREADS`, `anyio` workers) for CloudLinux LVE `NPROC` safety and manages FastAPI's full ASGI `lifespan` startup/shutdown cleanly.
 
 ### 3.3 Install Python Dependencies (CPU-Only PyTorch Recommended)
 
