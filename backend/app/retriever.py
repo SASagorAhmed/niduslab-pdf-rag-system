@@ -128,7 +128,10 @@ class SemanticRetriever:
 @contextmanager
 def open_retriever(db=CHROMA_DIR, *, embedder=None):
     records, segments, _, report = load_index_inputs(ACTIVE_CHUNKED_DIR, OUTPUT_DIR)
-    client = chromadb.PersistentClient(path=str(db))
+    client = chromadb.PersistentClient(
+        path=str(db),
+        settings=chromadb.config.Settings(anonymized_telemetry=False),
+    )
     try:
         collection = open_collection(client)
         if (collection.count() != len(segments)

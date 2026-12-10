@@ -15,6 +15,27 @@ from pathlib import Path
 import sys
 from threading import Lock, Thread
 
+# Cap native thread pools BEFORE importing numpy/torch/tokenizers/chromadb so
+# shared CloudLinux/cPanel LVE NPROC thread limits are never exhausted.
+for _env_key, _env_val in (
+    ("OMP_NUM_THREADS", "1"),
+    ("OPENBLAS_NUM_THREADS", "1"),
+    ("MKL_NUM_THREADS", "1"),
+    ("NUMEXPR_NUM_THREADS", "1"),
+    ("BLIS_NUM_THREADS", "1"),
+    ("VECLIB_MAXIMUM_THREADS", "1"),
+    ("TORCH_NUM_THREADS", "1"),
+    ("TORCH_NUM_INTEROP_THREADS", "1"),
+    ("NIDUS_CPU_THREADS", "1"),
+    ("TOKENIZERS_PARALLELISM", "false"),
+    ("RAYON_NUM_THREADS", "1"),
+    ("TOKIO_WORKER_THREADS", "1"),
+    ("ORT_NUM_THREADS", "1"),
+    ("ANONYMIZED_TELEMETRY", "False"),
+    ("CHROMA_ANONYMIZED_TELEMETRY", "False"),
+):
+    os.environ.setdefault(_env_key, _env_val)
+
 from dotenv import load_dotenv
 
 BACKEND_DIR = Path(__file__).resolve().parent
@@ -144,6 +165,12 @@ class PassengerASGIAdapter:
             self._started = True
 
     async def _start_lifespan(self) -> None:
+        try:
+            import anyio.to_thread
+            max_workers = max(1, int(os.environ.get("NIDUS_MAX_WORKERS", "4")))
+            anyio.to_thread.current_default_thread_limiter().total_tokens = max_workers
+        except Exception:
+            pass
         self._lifespan_in = asyncio.Queue()
         self._lifespan_out = asyncio.Queue()
         scope = {"type": "lifespan", "asgi": {"version": "3.0", "spec_version": "2.0"}}

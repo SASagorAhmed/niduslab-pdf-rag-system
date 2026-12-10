@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
@@ -41,7 +42,12 @@ class LocalEmbedder:
         prepare_model(directory)
         if file_sha256(directory / "tokenizer.json") != TOKENIZER_HASH:
             raise ValueError("The model tokenizer differs from the verified chunking tokenizer.")
-        torch.set_num_threads(CPU_THREADS)
+        threads = max(1, int(os.environ.get("NIDUS_CPU_THREADS", str(CPU_THREADS))))
+        torch.set_num_threads(threads)
+        try:
+            torch.set_num_interop_threads(1)
+        except RuntimeError:
+            pass
         torch.use_deterministic_algorithms(True)
         self.model = SentenceTransformer(
             str(directory), device="cpu", local_files_only=True, trust_remote_code=False,
