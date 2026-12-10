@@ -14,6 +14,7 @@ from app.history_db import connect
 from app.conversation_context import ContextTurn, WINDOW_SIZE
 from app.history_pdf import conversation_pdf
 from app.main import AskRequest, StrictModel, log
+from app.security import allowed_cors_origins, cookie_samesite
 
 COOKIE = "__Host-nidus-device"
 COOKIE_SECONDS = 365 * 24 * 60 * 60
@@ -24,9 +25,9 @@ class Title(StrictModel):
 
 
 @contextmanager
-def session():
+def session(*, readonly=False):
     try:
-        with connect() as cursor:
+        with connect(readonly=readonly) as cursor:
             yield cursor
     except (pymysql.MySQLError, OSError, ValueError, KeyError) as exc:
         log.warning("Chat history database unavailable (%s)", type(exc).__name__)
@@ -71,21 +72,61 @@ def dated_chat(row):
     return {**row, **{key: timestamp(row[key]) for key in ("created_at", "updated_at")}}
 
 
+def load_sources_bulk(cursor, message_ids):
+    if not message_ids:
+        return {}
+    placeholders = ",".join(["%s"] * len(message_ids))
+    cursor.execute(
+        f"SELECT message_id, section, page, type, label FROM message_sources WHERE message_id IN ({placeholders}) ORDER BY id",
+        tuple(message_ids),
+    )
+    grouped = {mid: [] for mid in message_ids}
+    for row in cursor.fetchall():
+        mid = row.pop("message_id")
+        grouped[mid].append(row)
+    return grouped
+
+
+def load_figures_bulk(cursor, message_ids):
+    if not message_ids:
+        return {}
+    placeholders = ",".join(["%s"] * len(message_ids))
+    cursor.execute(
+        f"""SELECT message_id, figure_number, caption, pdf_page, asset_reference
+            FROM message_figures WHERE message_id IN ({placeholders}) ORDER BY id""",
+        tuple(message_ids),
+    )
+    grouped = {mid: [] for mid in message_ids}
+    for row in cursor.fetchall():
+        mid = row.pop("message_id")
+        grouped[mid].append(row)
+    return grouped
+
+
 def load_conversation(request, conversation):
-    with session() as cursor:
+    with session(readonly=True) as cursor:
         chat = owned_conversation(cursor, request, conversation)
         cursor.execute(
             """SELECT id, turn_id, role, content, answer_details, created_at FROM messages
                WHERE conversation_id=%s ORDER BY id""",
             (conversation,),
         )
+        rows = cursor.fetchall()
+        assistant_ids = [row["id"] for row in rows if row["role"] == "assistant"]
+        sources_by_msg = load_sources_bulk(cursor, assistant_ids)
+        figures_by_msg = load_figures_bulk(cursor, assistant_ids)
         turns = {}
-        for row in cursor.fetchall():
+        for row in rows:
             turn_id = row["turn_id"]
             if row["role"] == "user":
                 turns[turn_id] = {"id": turn_id, "question": row["content"], "created_at": timestamp(row["created_at"])}
             else:
-                turns[turn_id]["answer"] = load_answer(cursor, row)
+                turns[turn_id]["answer"] = {
+                    **json.loads(row["answer_details"]),
+                    "answer": row["content"],
+                    "sources": sources_by_msg.get(row["id"], []),
+                    "figures": figures_by_msg.get(row["id"], []),
+                }
                 turns[turn_id]["answered_at"] = timestamp(row["created_at"])
     return {**dated_chat(chat), "turns": list(turns.values())}
 
@@ -120,11 +161,13 @@ def recent_context(cursor, conversation, before_id):
            ORDER BY u.id DESC LIMIT %s""",
         (conversation, before_id, WINDOW_SIZE),
     )
+    rows = list(reversed(cursor.fetchall()))
+    sources_by_msg = load_sources_bulk(cursor, [row["id"] for row in rows])
     results = []
-    for row in reversed(cursor.fetchall()):
+    for row in rows:
         details = json.loads(row["answer_details"])
         results.append(ContextTurn(
-            question=row["question"], sources=tuple(load_sources(cursor, row["id"])),
+            question=row["question"], sources=tuple(sources_by_msg.get(row["id"], [])),
             clarification=details.get("clarification"),
             search_interpretation=details.get("search_interpretation"),
             insufficient=details.get("insufficient", False),
@@ -138,8 +181,12 @@ def attach_history(application, answer_question):
     async def history_response(request, call_next):
         if not request.url.path.startswith("/ui/history"):
             return await call_next(request)
-        if request.headers.get("sec-fetch-site") not in (None, "same-origin", "none"):
-            return Response(status_code=403, headers={"Cache-Control": "no-store"})
+        if request.method != "OPTIONS":
+            sec_fetch_site = request.headers.get("sec-fetch-site")
+            origin = (request.headers.get("origin") or "").rstrip("/")
+            if sec_fetch_site not in (None, "same-origin", "none"):
+                if not origin or origin not in allowed_cors_origins():
+                    return Response(status_code=403, headers={"Cache-Control": "no-store"})
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
         return response
@@ -164,7 +211,9 @@ def attach_history(application, answer_question):
                 (user["id"], q, q, q),
             )
             rows = cursor.fetchall()
-        response.set_cookie(COOKIE, device, max_age=COOKIE_SECONDS, secure=True, httponly=True, samesite="strict")
+        response.set_cookie(
+            COOKIE, device, max_age=COOKIE_SECONDS, secure=True, httponly=True, samesite=cookie_samesite()
+        )
         return [dated_chat(row) for row in rows]
 
     @application.delete("/ui/history", status_code=204)

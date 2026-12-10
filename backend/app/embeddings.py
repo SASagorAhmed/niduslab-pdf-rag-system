@@ -10,10 +10,10 @@ from time import perf_counter
 import numpy as np
 
 from app.chunker import MODEL, MODEL_LIMIT, REVISION, TOKENIZER_HASH
-from app.config import ACTIVE_CHUNKED_DIR, BACKEND_DIR
+from app.config import ACTIVE_CHUNKED_DIR, BACKEND_DIR, EMBEDDINGS_DIR
 from app.model_assets import FILES, MODEL_DIR, prepare_model
 
-OUTPUT_DIR = BACKEND_DIR / "embeddings"
+OUTPUT_DIR = EMBEDDINGS_DIR
 DIMENSIONS = 384
 BATCH_SIZE = 16
 CPU_THREADS = 2

@@ -19,8 +19,9 @@ from app.answer_generator import (
     GroundedAnswerGenerator, ProviderError, UNKNOWN, build_ranker, normalize,
     open_gemini, source_citation,
 )
-from app.config import CHROMA_DIR
+from app.config import CHROMA_DIR, TEMP_DIR
 from app.retriever import open_retriever
+from app.security import attach_production_security
 from app.timing import timings
 
 log = logging.getLogger("uvicorn.error")
@@ -137,14 +138,18 @@ def project_answer(result, parents):
     return AskResponse(answer=result.answer, sources=list(unique.values()))
 
 
-def create_app(*, db=CHROMA_DIR, gemini_factory=open_gemini, rerank=None):
+def create_app(*, db=CHROMA_DIR, gemini_factory=open_gemini, rerank=None, attach_security=True):
     @asynccontextmanager
     async def lifespan(application):
         started = perf_counter()
         use_reranker = rerank if rerank is not None else os.getenv("NIDUS_CROSS_ENCODER", "1") == "1"
         with ExitStack() as resources:
             try:
-                temporary = Path(resources.enter_context(TemporaryDirectory(prefix="nidus-api-")))
+                temp_parent = None
+                if TEMP_DIR is not None:
+                    TEMP_DIR.mkdir(parents=True, exist_ok=True)
+                    temp_parent = str(TEMP_DIR)
+                temporary = Path(resources.enter_context(TemporaryDirectory(prefix="nidus-api-", dir=temp_parent)))
                 index = shutil.copytree(db, temporary / "index")
                 retriever = resources.enter_context(open_retriever(index))
                 ranker = build_ranker(retriever) if use_reranker else None
@@ -158,6 +163,11 @@ def create_app(*, db=CHROMA_DIR, gemini_factory=open_gemini, rerank=None):
                 yield
             finally:
                 del application.state.generator
+                try:
+                    from app.history_db import reset_pool
+                    reset_pool()
+                except Exception:
+                    pass
 
     application = FastAPI(title="NidusLab PDF Chatbot", lifespan=lifespan)
 
@@ -205,6 +215,9 @@ def create_app(*, db=CHROMA_DIR, gemini_factory=open_gemini, rerank=None):
             values["request_ms"] = (perf_counter() - started) * 1000
             log.info("ask_timings %s", " ".join(f"{name}={value:.2f}" for name, value in sorted(values.items())))
             timings.reset(token)
+
+    if attach_security:
+        attach_production_security(application)
 
     return application
 

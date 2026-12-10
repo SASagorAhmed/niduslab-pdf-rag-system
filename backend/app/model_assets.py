@@ -6,9 +6,9 @@ from pathlib import Path
 from urllib.request import urlopen
 
 from app.chunker import MODEL, REVISION
-from app.config import BACKEND_DIR
+from app.config import MODELS_DIR
 
-MODEL_DIR = BACKEND_DIR / ".models" / "all-MiniLM-L6-v2" / REVISION
+MODEL_DIR = MODELS_DIR / "all-MiniLM-L6-v2" / REVISION
 FILES = {
     "1_Pooling/config.json": (190, "d1514c3162bbe87b343f565fadc62e6c06f04f03"),
     "config.json": (612, "72b987fd805cfa2b58c4c8c952b274a11bfd5a00"),

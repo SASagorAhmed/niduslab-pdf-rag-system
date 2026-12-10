@@ -4,12 +4,12 @@ import tempfile
 from pathlib import Path
 from urllib.request import urlopen
 
-from app.config import BACKEND_DIR
+from app.config import MODELS_DIR
 from app.model_assets import valid_file
 
 MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
 REVISION = "233902d25c440f23af6f7d6e94d2946bac0bee0a"
-DIRECTORY = BACKEND_DIR / ".models" / "ms-marco-MiniLM-L6-v2" / REVISION
+DIRECTORY = MODELS_DIR / "ms-marco-MiniLM-L6-v2" / REVISION
 ASSETS = {
     "config.json": (794, "88bc4f74b33a2073abc9a66cb532b889448ac3ed"),
     "model.safetensors": (90870598, "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae"),

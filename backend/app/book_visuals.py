@@ -6,10 +6,13 @@ from typing import Literal
 
 import pymupdf
 from fastapi import HTTPException, Query, Request, Response
+from fastapi.responses import FileResponse
 
 from app.config import EXTRACTED_DIR, REFERENCE_PDF
 from app.main import log
 from app.pdf_processor import SOURCE_SHA256
+
+_VERIFIED_PDF_SIG: tuple[int, int] | None = None
 
 VisualKind = Literal["figure", "table"]
 
@@ -80,7 +83,35 @@ def table_png(source):
         return page.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=bounds).tobytes("png")
 
 
+def verified_reference_pdf():
+    global _VERIFIED_PDF_SIG
+    stat = REFERENCE_PDF.stat()
+    signature = (stat.st_mtime_ns, stat.st_size)
+    if _VERIFIED_PDF_SIG != signature:
+        digest = hashlib.sha256(REFERENCE_PDF.read_bytes()).hexdigest()
+        if digest != SOURCE_SHA256:
+            raise ValueError("Unexpected reference PDF.")
+        _VERIFIED_PDF_SIG = signature
+    return REFERENCE_PDF, stat.st_size
+
+
 def attach_book_visuals(application):
+    @application.api_route("/reference/Machine_Learning_Essentials.pdf", methods=["GET", "HEAD"])
+    def reference_book(request: Request):
+        try:
+            pdf_path, size = verified_reference_pdf()
+        except (OSError, ValueError) as exc:
+            log.warning("Reference PDF unavailable (%s)", type(exc).__name__)
+            raise HTTPException(404, "Reference book unavailable.") from None
+        headers = {
+            "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "public, max-age=86400",
+            "Content-Length": str(size),
+        }
+        if request.method == "HEAD":
+            return Response(status_code=200, media_type="application/pdf", headers=headers)
+        return FileResponse(pdf_path, media_type="application/pdf", headers=headers)
+
     @application.get("/ui/book-visual")
     def book_visual(
         request: Request, kind: VisualKind, page: int = Query(ge=1, le=48),

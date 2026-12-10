@@ -11,7 +11,7 @@ from app.answer_generator import (
     AnswerResult, GroundedAnswerGenerator, ProviderError, normalize, numbers, source_citation, structured_table_answer,
 )
 from app.chat_intent import ChatIntent
-from app.calculator import calculation_intent
+from app.calculator import SUPPORTED_CALCULATIONS, calculation_intent
 from app.conversation_context import ContextTurn, INSUFFICIENT, WINDOW_SIZE, catalog_visual
 from app.evidence_evaluation import CURVE_REQUESTS, FIELDS
 from app.evidence_sufficiency import required_fields
@@ -21,6 +21,7 @@ from app.main import (
     AskRequest, AskResponse, CitationError, create_app, log, project_answer,
     verified_references,
 )
+from app.security import attach_production_security
 from app.timing import timings
 from app.ui_normalization import variants
 from app.scenario_reasoning import LABEL, METHOD_METADATA, scenario_answer
@@ -60,10 +61,45 @@ class LocalTurn(BaseModel):
     question: str = Field(max_length=4096)
     answer: str = Field(max_length=4096)
     clarification: str | None = Field(default=None, max_length=400)
+    sources: list[dict] = Field(default_factory=list, max_length=10)
 
 
 class LocalAsk(AskRequest):
     context: list[LocalTurn] = Field(default_factory=list, max_length=WINDOW_SIZE)
+
+
+def prior_parent_ids_for(context, parents):
+    """Resolve verified parent record IDs from a related prior turn across all content types."""
+    if not context or not getattr(context, "sources", None):
+        return ()
+    context_words = set(re.findall(r"[^\W_]+", f"{context.question} {context.assistant}".casefold()))
+    resolved = []
+    for ref in context.sources:
+        if not isinstance(ref, dict):
+            continue
+        matches = [
+            (pid, parent) for pid, parent in parents.items()
+            if parent["section"] == ref.get("section")
+            and parent["pdf_page"] == ref.get("page")
+            and parent["citation_type"] == ref.get("type")
+            and parent["label"] == ref.get("label")
+        ]
+        if not matches:
+            continue
+        if len(matches) == 1:
+            pid = matches[0][0]
+            if pid not in resolved:
+                resolved.append(pid)
+            continue
+        ranked = sorted(
+            matches,
+            key=lambda item: len(context_words & set(re.findall(r"[^\W_]+", item[1]["text"].casefold()))),
+            reverse=True,
+        )
+        for pid, _ in ranked[:2]:
+            if pid not in resolved:
+                resolved.append(pid)
+    return tuple(resolved[:3])
 
 
 def original_visual(identifier, parents):
@@ -78,6 +114,7 @@ def original_visual(identifier, parents):
 
 
 def create_ui_app(**options):
+    options.setdefault("attach_security", False)
     application = create_app(**options)
 
     def answer_question(body: AskRequest, request: Request, history=()):
@@ -103,13 +140,13 @@ def create_ui_app(**options):
                     return ConversationAnswer(
                         answer=INSUFFICIENT, sources=[], evidence=[], insufficient=True, route="BOOK_RELATED",
                     ), []
-            if not history and (exact_table is not None or intent in {"house_price", "roc_auc_difference"}):
+            if not history and (exact_table is not None or intent in SUPPORTED_CALCULATIONS):
                 decision = ChatIntent(route="BOOK_RELATED", book_query=body.question)
             else:
                 try:
                     decision = generator.gemini.decide_intent(body.question, history, normalization_hints=hints)
                 except ProviderError:
-                    if exact_table is None and (history or intent not in {"house_price", "roc_auc_difference"}):
+                    if exact_table is None and (history or intent not in SUPPORTED_CALCULATIONS):
                         raise
                     decision = ChatIntent(route="BOOK_RELATED", book_query=body.question)
             pending = bool(history and history[-1].clarification)
@@ -122,12 +159,12 @@ def create_ui_app(**options):
                 return ConversationAnswer(answer=decision.clarification, sources=[], evidence=[],
                                           route=route, clarification=decision.clarification), []
 
-            query = body.question if intent in {"house_price", "roc_auc_difference"} else decision.book_query
+            query = body.question if intent in SUPPORTED_CALCULATIONS else decision.book_query
             context = history[decision.context_turn - 1] if decision.context_turn and decision.context_turn <= len(history) else None
             result = exact_table
             scenario = decision.scenario_method
-            if result is None and scenario and (intent not in {"house_price", "roc_auc_difference"}
-                             or (intent == scenario == "house_price" and context)):
+            if result is None and scenario and (intent not in SUPPORTED_CALCULATIONS
+                             or (intent == scenario and context)):
                 page, _, section, kind, label = METHOD_METADATA[scenario]
                 matching = {"section": section, "page": page, "type": kind, "label": label}
                 prior = []
@@ -151,7 +188,7 @@ def create_ui_app(**options):
                 visual_labels = {ref["label"] for ref in context.sources if ref["type"] in {"figure", "table"}}
                 if len(visual_labels) == 1 and not decision.visual_label and not LABEL.search(query):
                     query = f"{query.rstrip()} Reference: {next(iter(visual_labels))}."
-            if result is None and calculation_intent(query) in {"house_price", "roc_auc_difference"} and query != body.question:
+            if result is None and calculation_intent(query) in SUPPORTED_CALCULATIONS and query != body.question:
                 supplied = numbers(body.question)
                 if pending:
                     supplied |= numbers(history[-1].question)
@@ -175,7 +212,11 @@ def create_ui_app(**options):
                 if identifier:
                     result = original_visual(identifier, parents)
             if result is None:
-                result = generator.answer(query, expand_search=True, conversation=(body.question, history))
+                prior_ids = prior_parent_ids_for(context, parents) if context else ()
+                answer_kwargs = {"expand_search": True, "conversation": (body.question, history)}
+                if prior_ids:
+                    answer_kwargs["prior_parent_ids"] = prior_ids
+                result = generator.answer(query, **answer_kwargs)
             response = project_answer(result, parents)
             insufficient = result.status not in {"answered", "calculation_missing_input", "calculation_invalid_input"}
             if scenario and pending and result.status == "calculation_missing_input":
@@ -217,7 +258,7 @@ def create_ui_app(**options):
                 raise HTTPException(502, "Today's Gemini daily quota has been reached. Please try again after the quota resets.") from None
             raise HTTPException(502, "The conversation provider could not determine how to respond.") from None
         except CitationError:
-            log.warning("UI answer rejected by citation validation")
+            log.warning("UI answer rejected by citation validation (%s)", getattr(locals().get("result"), "status", "projection"))
             raise HTTPException(502, "The answer could not be verified.") from None
         except HTTPException:
             raise
@@ -231,12 +272,15 @@ def create_ui_app(**options):
 
     @application.post("/ui/ask", response_model=ConversationAnswer)
     def ask_with_evidence(body: LocalAsk, request: Request) -> ConversationAnswer:
-        history = tuple(ContextTurn(turn.question, clarification=turn.clarification, assistant=turn.answer)
-                        for turn in body.context)
+        history = tuple(
+            ContextTurn(turn.question, sources=tuple(turn.sources), clarification=turn.clarification, assistant=turn.answer)
+            for turn in body.context
+        )
         return answer_question(body, request, history)[0]
 
     attach_history(application, answer_question)
     attach_book_visuals(application)
+    attach_production_security(application)
     return application
 
 
